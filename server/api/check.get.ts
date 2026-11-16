@@ -48,7 +48,7 @@ export default defineEventHandler(async (event) => {
   const rows = await db.select({ id: d.id, parentId: d.parentId, slug: d.slug, nameAr: d.nameAr, sortOrder: d.sortOrder }).from(d)
   const counts = dialectProgress(rows, new Map(tallies.map(t => [t.id, t])))
   const found = counts.find(c => c.slug === slug) ?? null
-  const dialect = found ?? (slug ? { slug, nameAr: rows.find(r => r.slug === slug)?.nameAr ?? slug, depth: 0, n: 0, checked: 0, total: 0 } : null)
+  const dialect = found ?? (slug ? { slug, nameAr: rows.find(r => r.slug === slug)?.nameAr ?? slug, depth: 0, n: 0, checked: 0, total: 0, heading: false } : null)
   if (!found?.n) return { counts, dialect, items: [] }
 
   // More than a batch, since the visitor's own answers are filtered out below.

@@ -38,6 +38,14 @@ describe('the dialect list', () => {
     const list = dialectProgress(rows, new Map([[2, t(1, 0, 1)]]))
     expect(list.map(d => d.slug)).toEqual(['d1', 'd2'])
     expect(list[0]!.total).toBe(0)
+    expect(list[0]!.heading).toBe(true)
+  })
+
+  it('shows a main dialect thinner than its largest sub-dialect as a heading, and no other', () => {
+    const rows = [row(1, null, 1), row(2, 1, 1), row(3, 1, 2), row(4, null, 2), row(5, 4, 1), row(6, null, 3)]
+    const tallies = new Map([[1, t(0, 5, 5)], [2, t(9, 20, 30)], [3, t(1, 2, 3)], [4, t(2, 30, 40)], [5, t(1, 3, 4)], [6, t(0, 7, 7)]])
+    const heading = Object.fromEntries(dialectProgress(rows, tallies).map(d => [d.slug, d.heading]))
+    expect(heading).toEqual({ d1: true, d2: false, d3: false, d4: false, d5: false, d6: false })
   })
 
   it('lists a dialect whose parent is missing as a main one, and survives a loop', () => {

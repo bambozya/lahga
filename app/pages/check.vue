@@ -235,12 +235,12 @@ useSeo({
       <p v-if="!total">لا شيء ينتظر التحقق الآن. شكراً لكل من أجاب.</p>
       <p v-else class="legend"><small>الشريط: ما أكّده متحدّثون من كلمات كل لهجة.</small></p>
       <ol class="dialects">
-        <li v-for="c in counts" :key="c.slug" :style="{ '--depth': c.depth }" :class="{ heading: !c.total }">
+        <li v-for="c in counts" :key="c.slug" :style="{ '--depth': c.depth }" :class="{ heading: c.heading }">
           <span class="name">
             <NuxtLink v-if="c.n" :to="{ query: { dialect: c.slug } }" @click.prevent="choose(c.slug)">{{ c.nameAr }}</NuxtLink>
             <template v-else>{{ c.nameAr }}</template>
           </span>
-          <template v-if="c.total">
+          <template v-if="!c.heading">
             <progress :value="c.checked" :max="c.total" :aria-label="`${c.nameAr}: أُكّد ${barLabel(c.checked, c.total)}`"></progress>
             <small class="count">{{ barLabel(c.checked, c.total) }}</small>
           </template>

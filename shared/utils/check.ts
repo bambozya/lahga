@@ -60,6 +60,8 @@ export type DialectProgress = {
   checked: number
   /** All its forms. */
   total: number
+  /** Shown as a plain heading over the dialects under it, without a bar (see dialectProgress). */
+  heading: boolean
 }
 
 type Row = { id: number, parentId: number | null, slug: string, nameAr: string, sortOrder: number }
@@ -68,8 +70,14 @@ type Tally = { n: number, checked: number, total: number }
 /**
  * The dialects as one list, each main dialect followed by the ones under it,
  * in sort order. A dialect is listed when it has forms, or when one under it
- * does (then it is a heading: total 0). A dialect whose parent is missing is
- * listed as a main one rather than lost.
+ * does. A dialect whose parent is missing is listed as a main one rather
+ * than lost.
+ *
+ * A dialect with others under it is a heading, not a bar, when it has fewer
+ * forms of its own than the largest of them (#54): «مغاربي» with five forms
+ * over four dialects with thousands would otherwise show a full bar that
+ * reads as «the Maghreb is done». «مصري», which carries most of its forms
+ * itself, keeps its bar.
  */
 export function dialectProgress(rows: Row[], tallies: Map<number, Tally>): DialectProgress[] {
   const ids = new Set(rows.map(r => r.id))
@@ -84,7 +92,9 @@ export function dialectProgress(rows: Row[], tallies: Map<number, Tally>): Diale
       const under = walk(r.id, depth + 1, new Set(path).add(r.id))
       const t = tallies.get(r.id) ?? { n: 0, checked: 0, total: 0 }
       if (!t.total && !under.length) return []
-      return [{ slug: r.slug, nameAr: r.nameAr, depth, n: t.n, checked: t.checked, total: t.total }, ...under]
+      const largestUnder = Math.max(0, ...under.filter(u => u.depth === depth + 1).map(u => u.total))
+      const heading = under.length > 0 && t.total < largestUnder
+      return [{ slug: r.slug, nameAr: r.nameAr, depth, n: t.n, checked: t.checked, total: t.total, heading }, ...under]
     })
   return walk(null, 0, new Set())
 }
