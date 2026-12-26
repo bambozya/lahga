@@ -346,6 +346,9 @@ is seen, so «لا» and «لا أعرف» move the round on exactly as «نعم
 points, no leaderboard. On `/games` the entry reads as the third thing to do
 each day, with an icon that can be read (`rule`: a check and a cross, #53).
 Left as an idea: showing how others answered, after you answer.
+A main dialect with fewer forms of its own than its largest sub-dialect is a
+heading without a bar (#54, shipped 2026-11-16): «مغاربي», five forms over
+four dialects with thousands, no longer shows a full bar above them.
 
 ### Next
 
@@ -494,6 +497,11 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-11-16. /check list (#54): `heading` on a row of dialectProgress when a
+  dialect has others under it and fewer forms of its own than the largest
+  of them; the page draws no bar or count for it, and keeps the link while
+  it has drafts to ask about. Summing sub-dialects into the main bar stays
+  decided against.
 - 2026-11-15. «هل تُقال هكذا؟» as rounds (D6, #51) shipped: CHECK_ROUND = 10,
   a round kept in the browser through useGameProgress (`lahga-check`), one
   finished round a day for the streak; /api/check returns every dialect with
