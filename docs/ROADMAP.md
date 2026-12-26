@@ -174,7 +174,7 @@ limit lasts an hour, and `?limit=-5` answers 400 instead of 500.
 divergence score and guess matching once B1 has pulled them out. One smoke
 test boots the app on PGlite and fetches six pages. A GitHub Action runs
 typecheck and tests on every push. *Done when:* a failing test is visible
-before a deploy. (Blocking the deploy itself is in *Next*.)
+before a deploy. (Blocking the deploy itself shipped as #9, 2026-12-27.)
 
 **A7. A guess knows its day** (2 to 3 hours). The client sends the puzzle's
 date with each guess; the server checks the guess against that day's word and
@@ -187,8 +187,6 @@ drops under 14 days.
 
 ### Next
 
-- **Deploys wait for tests.** Coolify deploys from a CI step instead of the
-  GitHub push webhook. Only after A6 has been quiet for two weeks.
 - **Precomputed rankings.** Divergence scores, dialect pairs and group counts
   move into a table refreshed after imports and hourly. The sitemap is cached
   on the server.
@@ -497,6 +495,12 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-27. Deploys wait for tests (#9) shipped: CI's `deploy` job runs on
+  a push to main once `check` passes, asks Coolify's API to deploy (repository
+  secret `COOLIFY_TOKEN`, deploy and read only), waits for the build and
+  checks /api/health; it skips when main has moved on, since Coolify builds
+  the latest main. The GitHub push webhook to Coolify is switched off, not
+  deleted. First run on 748ede0 finished in about 45 seconds.
 - 2026-11-16. /check list (#54): `heading` on a row of dialectProgress when a
   dialect has others under it and fewer forms of its own than the largest
   of them; the page draws no bar or count for it, and keeps the link while
