@@ -153,12 +153,15 @@ with [Coolify](https://coolify.io), a self-hosted dashboard at
 `https://coolify.lahga.fyi`. The domain is registered at Cloudflare, which also
 serves its DNS.
 
-- **Deploys.** Every push to `main` triggers a GitHub webhook. Coolify pulls the
-  repository, builds the `Dockerfile` on the server, waits for `/api/health` to
-  answer, then swaps the running container. A failed build leaves the old
-  version running. In parallel, GitHub Actions (`.github/workflows/ci.yml`)
-  typechecks, tests, builds and smoke-tests every push; a red mark on the
-  commit means something broke. The deploy does not wait for it yet (roadmap #9).
+- **Deploys.** GitHub Actions (`.github/workflows/ci.yml`) typechecks, tests,
+  builds and smoke-tests every push. On `main`, once all of that passes, its
+  `deploy` job asks Coolify's API to deploy (#9). Coolify pulls the repository,
+  builds the `Dockerfile` on the server, waits for `/api/health` to answer,
+  then swaps the running container. The job waits for the result and checks
+  the live site. A red run never deploys, and a failed build leaves the old
+  version running. The job needs the repository secret `COOLIFY_TOKEN`, a
+  Coolify API token with the deploy and read permissions. Coolify's own push
+  webhook is switched off.
 - **Database.** PostgreSQL 17 runs in its own container next to the app and is
   not reachable from the internet. The app gets its address through the
   `DATABASE_URL` variable, set in Coolify.

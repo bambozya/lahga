@@ -1,8 +1,11 @@
 # The safety net (docs/ROADMAP.md A6): every push and pull request is
 # typechecked, unit-tested, built, and the build is booted and its pages
 # fetched. A failure shows on the commit in GitHub before anyone opens the
-# site. It does not block the deploy yet: Coolify deploys from its own webhook,
-# and making it wait for this run is roadmap item #9.
+# site.
+#
+# Deploys wait for it (#9): a push to main goes live only from the `deploy`
+# job below, after `check` has passed. Coolify's own push webhook is switched
+# off, so a red run never reaches lahga.fyi.
 name: CI
 
 on:
@@ -24,3 +27,72 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run test:smoke
+
+  # Asks Coolify to build and swap the app, waits for the result, then checks
+  # the live site answers. Needs the repository secret COOLIFY_TOKEN: a Coolify
+  # API token with the "deploy" and "read" permissions.
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # One deploy at a time; a newer push waits for the running one to finish.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      COOLIFY_URL: https://coolify.lahga.fyi
+      APP_UUID: 91qrekijelvervnnm1uqyxdx
+      COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+    steps:
+      - name: Skip if main has moved on
+        # Coolify builds whatever main is now, not this commit. If a newer push
+        # landed while these tests ran, deploying here would ship that newer
+        # commit untested; its own run deploys it once its tests pass.
+        id: head
+        run: |
+          head=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
+          if [ "$head" != "${{ github.sha }}" ]; then
+            echo "main is now at $head, not ${{ github.sha }}: leaving the deploy to that run."
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy
+        if: steps.head.outputs.stale != 'true'
+        run: |
+          if [ -z "$COOLIFY_TOKEN" ]; then
+            echo "::error::The COOLIFY_TOKEN secret is not set."
+            exit 1
+          fi
+          res=$(curl -sS -X POST -w '\n%{http_code}' \
+            -H "Authorization: Bearer $COOLIFY_TOKEN" \
+            "$COOLIFY_URL/api/v1/deploy?uuid=$APP_UUID&force=false")
+          code=$(echo "$res" | tail -n1); body=$(echo "$res" | sed '$d')
+          echo "Coolify answered $code: $body"
+          [ "$code" = 200 ] || exit 1
+          id=$(echo "$body" | jq -r '.deployments[0].deployment_uuid // empty')
+          [ -n "$id" ] || { echo "::error::No deployment id in the answer."; exit 1; }
+
+          # Wait for the build: up to 20 minutes, checking every 15 seconds.
+          for _ in $(seq 80); do
+            sleep 15
+            status=$(curl -sS -H "Authorization: Bearer $COOLIFY_TOKEN" \
+              "$COOLIFY_URL/api/v1/deployments/$id" | jq -r '.status // "unknown"')
+            echo "deployment $id: $status"
+            case "$status" in
+              finished) exit 0 ;;
+              failed|cancelled*) echo "::error::Coolify reports the deployment $status."; exit 1 ;;
+            esac
+          done
+          echo "::error::The deployment did not finish in 20 minutes."
+          exit 1
+
+      - name: Check the live site
+        if: steps.head.outputs.stale != 'true'
+        run: |
+          for _ in $(seq 12); do
+            curl -fsS https://lahga.fyi/api/health && exit 0
+            sleep 10
+          done
+          echo "::error::https://lahga.fyi/api/health does not answer after the deploy."
+          exit 1
