@@ -60,7 +60,7 @@ export default defineNuxtConfig({
       }],
       title: 'لهجة - معجم اللهجات العربية',
       meta: [
-        { name: 'description', content: 'لهجة - معجم اللهجات العربية. اكتشف وشارك كلمات ومصطلحات من مختلف اللهجات العربية.' },
+        { name: 'description', content: 'لهجة - معجم اللهجات العربية: كيف تُقال الكلمة الواحدة في كل لهجة. كثير من كلماته مسودات آلية يصحّحها المتحدثون بلهجاتهم.' },
         // Pages set their own through useSeo(); these are the fallbacks.
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },

@@ -64,7 +64,9 @@ const placeholder = computed(() => size.ready.value
       <AppLogo />
       <p>
         لهجة هو معجم إلكتروني للمصطلحات اليومية المستخدمة في اللهجات العربية المختلفة في أنحاء الوطن العربي.
-        هذا الموقع يتيح الفرصة للجمهور بإضافة المزيد من المواد وتصحيح ما هو موجود.
+        <!-- The open statement (#59, docs/REFERENCE.md): on every page, in so many words. -->
+        كثير من كلماته مسودات صاغها نموذج لغوي، ويصحّحها المتحدثون بلهجاتهم؛
+        <NuxtLink to="/about#status">ما تعنيه علامة كل كلمة</NuxtLink>.
       </p>
       <!-- rel="license" says to a crawler what the sentence says to a reader. -->
       <p>
