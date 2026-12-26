@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm'
 import { useDb, schema } from '../db'
-import { normalizeArabic } from '../../shared/utils/arabic'
+import { searchKey } from '../../shared/utils/arabic'
 import { RATE_LIMITS } from '../../shared/config/rules'
 
 /**
@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
   assertRateLimit(`search-report:${clientIp(event)}`, RATE_LIMITS.searchReport)
   const body = await readBody<{ q?: unknown }>(event)
   const raw = searchTerm(body?.q)
-  const term = normalizeArabic(raw)
+  const term = searchKey(raw)
   if (term.length < 2) throw createError({ statusCode: 400, statusMessage: 'الكلمة قصيرة جداً' })
 
   const db = await useDb()

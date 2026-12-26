@@ -2,7 +2,7 @@ import type { H3Event } from 'h3'
 import { and, desc, eq, ilike, or, sql } from 'drizzle-orm'
 import type { AnyColumn, SQL } from 'drizzle-orm'
 import { useDb, schema } from '../../db'
-import { looseArabicPattern, normalizeArabic } from '../../../shared/utils/arabic'
+import { looseArabicPattern, searchKey } from '../../../shared/utils/arabic'
 import { RATE_LIMITS } from '../../../shared/config/rules'
 
 /**
@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
   const { q, limit, fuzzy, random } = getQuery(event)
   const max = limitParam(limit, 20, 50)
   const raw = searchTerm(q)
-  const term = normalizeArabic(raw)
+  const term = searchKey(raw)
 
   // Two limits, because the two halves of this route cost very different things.
   // Both are also spent by the home page rendering on the server — that render

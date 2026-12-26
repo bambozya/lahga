@@ -53,14 +53,50 @@ export function normalizeArabic(input: string): string {
 }
 
 /**
+ * Letters a Persian or Urdu keyboard types where Arabic has its own (#60):
+ * the same letter to a reader, a different code point to the index, so «کوخ»
+ * typed in Tehran or Karachi missed «كوخ». NFKC leaves them alone.
+ */
+const KEYBOARD_LETTERS: Record<string, string> = {
+  'ک': 'ك', // U+06A9 keheh, the Persian kaf
+  'ڪ': 'ك', // U+06AA swash kaf
+  'ی': 'ي', // U+06CC Farsi yeh
+  'ې': 'ي', // U+06D0
+  'ے': 'ي', // U+06D2 Urdu yeh barree
+  'ھ': 'ه', // U+06BE Urdu heh doachashmee
+  'ە': 'ه', // U+06D5 ae
+  'ۀ': 'ه', // U+06C0 heh with yeh above, the Persian ezafe ending
+}
+const KEYBOARD_RE = new RegExp(`[${Object.keys(KEYBOARD_LETTERS).join('')}]`, 'g')
+
+export function foldKeyboardLetters(input: string): string {
+  return input.replace(KEYBOARD_RE, c => KEYBOARD_LETTERS[c]!)
+}
+
+/**
+ * What a typed search is matched and logged by (server/api/words, the miss
+ * reports): normalizeArabic() after the keyboard letters are folded. Only the
+ * search folds them; stored forms keep normalizeArabic() alone, so no index
+ * key changes, and the two forms the site holds with such letters (Gulf
+ * «کمبل», Moroccan «الغاردیان») are a matter for their pages.
+ */
+export function searchKey(input: string): string {
+  return normalizeArabic(foldKeyboardLetters(input))
+}
+
+/** The letters /g/ is written with: ق where it comes from a qaf, and the dialect letters گ ڭ ڨ ݣ. */
+const GAF_CLASS = '[قگڭڨݣ]'
+
+/**
  * A forgiving second try for a search that found nothing (server/api/words).
  * Turns a normalised term into a regular expression that also accepts the
  * spellings people drift between when they write a dialect word:
  *
  *   - a leading ال (or وال، بال، فال، كال، لل) is dropped from each word, so
  *     «الغريب» finds «غريب»; the substring match already covers the reverse;
- *   - ت/ث, د/ذ, ض/ظ and ق/گ count as one letter: كمترة is how Cairo spells كمثرة,
- *     گريب how Baghdad spells قريب;
+ *   - ت/ث, د/ذ, ض/ظ count as one letter, and so do ق گ ڭ ڨ ݣ: كمترة is how
+ *     Cairo spells كمثرة, گريب how Baghdad spells قريب, منڨالة how Tunis
+ *     spells منقالة, and Morocco writes its g as گ، ڭ or ݣ;
  *   - a word-final ا، ي، ه count as one letter (normalizeArabic has already made
  *     ى into ي and ة into ه), so كمترا، كمترى and كمترة meet.
  *
@@ -71,7 +107,10 @@ export function looseArabicPattern(term: string): string | null {
   // ال comes off only if three letters stay: «الله» is not «ال» + «له».
   const words = term.split(' ').map(w => w.replace(/^(?:[وفبك]?ال|لل)(?=...)/, ''))
   if (!words.every(w => w.length >= 2)) return null
-  const letter: Record<string, string> = { ت: '[تث]', ث: '[تث]', د: '[دذ]', ذ: '[دذ]', ض: '[ضظ]', ظ: '[ضظ]', ق: '[قگ]', گ: '[قگ]' }
+  const letter: Record<string, string> = {
+    ت: '[تث]', ث: '[تث]', د: '[دذ]', ذ: '[دذ]', ض: '[ضظ]', ظ: '[ضظ]',
+    ق: GAF_CLASS, گ: GAF_CLASS, ڭ: GAF_CLASS, ڨ: GAF_CLASS, ݣ: GAF_CLASS,
+  }
   const escape = (c: string) => /[\\^$.|?*+()[\]{}-]/.test(c) ? `\\${c}` : c
   const pattern = words.map(w => [...w].map((c, i) => {
     // A two-letter word keeps its last letter: «لا» and «له» are different words.
@@ -87,7 +126,7 @@ export function looseArabicPattern(term: string): string | null {
  * «كمترة» and «كمثرى» share a key; «بندورة» and «طماطم» do not.
  */
 export function looseArabicKey(normalized: string): string {
-  const letter: Record<string, string> = { ث: 'ت', ذ: 'د', ظ: 'ض', گ: 'ق' }
+  const letter: Record<string, string> = { ث: 'ت', ذ: 'د', ظ: 'ض', گ: 'ق', ڭ: 'ق', ڨ: 'ق', ݣ: 'ق' }
   return normalized.split(' ')
     .map(w => w.replace(/^(?:[وفبك]?ال|لل)(?=...)/, ''))
     .map(w => [...w].map((c, i) => {

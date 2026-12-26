@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  arabicDigits, bareForm, formKey, hasDiacritics, isArabicOnly, looseArabicKey, looseArabicPattern, normalizeArabic, slugify, splitForm,
+  arabicDigits, bareForm, formKey, hasDiacritics, isArabicOnly, looseArabicKey, looseArabicPattern, normalizeArabic, searchKey, slugify, splitForm,
 } from '../../shared/utils/arabic'
 
 describe('normalizeArabic', () => {
@@ -87,6 +87,48 @@ describe('looseArabicPattern', () => {
     expect(p.test(normalizeArabic('كمترا'))).toBe(true)
     expect(p.test(normalizeArabic('كمثرى'))).toBe(true)
     expect(p.test(normalizeArabic('كمون'))).toBe(false)
+  })
+})
+
+describe('searchKey (#60)', () => {
+  it('reads Persian and Urdu keyboard letters as the Arabic ones', () => {
+    expect(searchKey('کوخ')).toBe(normalizeArabic('كوخ'))
+    expect(searchKey('ڪوخ')).toBe(normalizeArabic('كوخ'))
+    expect(searchKey('کرمال')).toBe(normalizeArabic('كرمال'))
+    expect(searchKey('کنزة الصوف')).toBe(normalizeArabic('كنزة الصوف'))
+    expect(searchKey('الغاردیان')).toBe(normalizeArabic('الغارديان'))
+    expect(searchKey('مستشفی')).toBe(normalizeArabic('مستشفى'))
+    expect(searchKey('بیت')).toBe(normalizeArabic('بيت'))
+    expect(searchKey('ڪبيرے')).toBe(normalizeArabic('كبيري'))
+    expect(searchKey('ھنا')).toBe(normalizeArabic('هنا'))
+    expect(searchKey('خانە')).toBe(normalizeArabic('خانه'))
+    expect(searchKey('خانۀ')).toBe(normalizeArabic('خانه'))
+  })
+
+  it('leaves Arabic letters and the dialect g letters alone', () => {
+    expect(searchKey('كوخ')).toBe(normalizeArabic('كوخ'))
+    expect(searchKey('گاع')).toBe('گاع')
+    expect(searchKey('منڨالة')).toBe(normalizeArabic('منڨالة'))
+  })
+})
+
+describe('the five letters of /g/', () => {
+  const loose = (term: string) => new RegExp(`^${looseArabicPattern(normalizeArabic(term))}$`)
+
+  it('meet in the loose search', () => {
+    expect(loose('منقالة').test(normalizeArabic('منڨالة'))).toBe(true)
+    expect(loose('گميدة').test(normalizeArabic('ݣميدة'))).toBe(true)
+    expect(loose('ݣميدة').test(normalizeArabic('گميدة'))).toBe(true)
+    expect(loose('گاع').test(normalizeArabic('ڭاع'))).toBe(true)
+    expect(loose('ڭاع').test(normalizeArabic('قاع'))).toBe(true)
+    expect(loose('گاع').test(normalizeArabic('كاع'))).toBe(false)
+  })
+
+  it('share a loose key', () => {
+    const key = (s: string) => looseArabicKey(normalizeArabic(s))
+    expect(key('ڭاع')).toBe(key('گاع'))
+    expect(key('منڨالة')).toBe(key('منقالة'))
+    expect(key('ݣميدة')).toBe(key('گميدة'))
   })
 })
 
