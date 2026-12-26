@@ -12,13 +12,19 @@
  * and --commit stops at the first file that fails. Authentication is the
  * IMPORT_TOKEN from .env (or --token); the importer accepts it as a bearer
  * token and files the content under the site account «لهجة».
+ *
+ * Every file names its source at the top (#55, docs/seed/FORMAT.md): a file
+ * without one is refused before anything is sent. The dry run says which
+ * source the file's new links will get, and whether the site has it yet.
  */
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { seedSource, type SeedSource } from '../shared/utils/sources'
 
 const CHUNK = 500 // the importer's limit per request
 
 type Report = {
+  source: { slug: string, kind: string, name: string, isNew: boolean } | null,
   wordsCreated: number, wordsMerged: number, entriesCreated: number,
   entriesMerged: number, entriesLinked: number, entriesFilled: number,
   examplesCreated: number, examplesSkipped: number,
@@ -53,19 +59,30 @@ function die(message: string): never {
   process.exit(1)
 }
 
-async function send(words: unknown[], dryRun: boolean, bearer: string): Promise<Report> {
+async function send(source: SeedSource, words: unknown[], dryRun: boolean, bearer: string): Promise<Report> {
   const res = await fetch(`${url}/api/admin/import`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${bearer}` },
-    body: JSON.stringify({ words, dryRun }),
+    body: JSON.stringify({ source, words, dryRun }),
   })
   const body = await res.text()
   if (!res.ok) {
     const message = (() => { try { return JSON.parse(body).statusMessage ?? body } catch { return body } })()
+    // A 400 is about this file (its source, its shape): say so and go on to the next.
+    if (res.status === 400) throw new FileError(message)
     die(`${url} answered ${res.status}: ${message}`)
   }
   return JSON.parse(body) as Report
 }
+
+class FileError extends Error {}
+
+/**
+ * Sources this run has defined so far, by slug. A dry run saves nothing, so a
+ * source the first file defines does not exist yet when the second file names
+ * it by slug; the second file is checked against the definition instead.
+ */
+const defined = new Map<string, Exclude<SeedSource, string>>()
 
 const line = (r: Report) =>
   `${r.wordsCreated} new, ${r.wordsMerged} merged, ${r.entriesCreated} entries `
@@ -81,37 +98,54 @@ console.log(`\n  ${commit ? 'Importing into' : 'Checking against'} ${url}\n`)
 
 for (const file of files) {
   let words: unknown[]
+  let parsed: unknown
   try {
-    const parsed = JSON.parse(await readFile(resolve(process.cwd(), file), 'utf8'))
-    words = Array.isArray(parsed) ? parsed : parsed.words
-    if (!Array.isArray(words)) throw new Error('expected { "words": [...] }')
+    parsed = JSON.parse(await readFile(resolve(process.cwd(), file), 'utf8'))
+    words = Array.isArray(parsed) ? parsed : (parsed as { words?: unknown[] }).words!
+    if (!Array.isArray(words)) throw new Error('expected { "source": …, "words": [...] }')
   } catch (e) {
     die(`${file}: ${(e as Error).message}`)
   }
+  const found = seedSource(parsed)
+  if (!found.ok) {
+    console.log(`  ✗ ${file}: ${found.message}`)
+    total.errors++
+    continue
+  }
+  const source = typeof found.source === 'string' ? (defined.get(found.source) ?? found.source) : found.source
 
-  for (let i = 0; i < words.length; i += CHUNK) {
-    const chunk = words.slice(i, i + CHUNK)
-    const part = words.length > CHUNK ? ` [${i + 1}–${i + chunk.length}]` : ''
-    const check = await send(chunk, true, bearer)
-    if (check.errors.length) {
-      console.log(`  ✗ ${file}${part}: ${check.errors.length} problem(s)`)
-      for (const e of check.errors.slice(0, 10)) console.log(`      #${e.index + 1} ${e.headword ?? ''}: ${e.message}`)
-      if (check.errors.length > 10) console.log(`      …and ${check.errors.length - 10} more`)
-      total.errors += check.errors.length
-      continue // a file with errors is never saved; the rest still get checked
+  try {
+    for (let i = 0; i < words.length; i += CHUNK) {
+      const chunk = words.slice(i, i + CHUNK)
+      const part = words.length > CHUNK ? ` [${i + 1}–${i + chunk.length}]` : ''
+      const check = await send(source, chunk, true, bearer)
+      if (i === 0 && check.source) console.log(`  · ${file}: new links get the source ${check.source.slug} «${check.source.name}» (${check.source.kind}${check.source.isNew ? ', new to the site' : ''})`)
+      if (check.errors.length) {
+        console.log(`  ✗ ${file}${part}: ${check.errors.length} problem(s)`)
+        for (const e of check.errors.slice(0, 10)) console.log(`      #${e.index + 1} ${e.headword ?? ''}: ${e.message}`)
+        if (check.errors.length > 10) console.log(`      …and ${check.errors.length - 10} more`)
+        total.errors += check.errors.length
+        continue // a file with errors is never saved; the rest still get checked
+      }
+      if (!commit) {
+        console.log(`  ✓ ${file}${part}: ${chunk.length} words ready`)
+        total.words += chunk.length
+        continue
+      }
+      const saved = await send(source, chunk, false, bearer)
+      console.log(`  ✓ ${file}${part}: ${line(saved)}`)
+      total.words += saved.wordsCreated
+      total.entries += saved.entriesCreated
+      total.examples += saved.examplesCreated
+      total.merged += saved.entriesMerged + saved.entriesLinked
+      total.errors += saved.errors.length
     }
-    if (!commit) {
-      console.log(`  ✓ ${file}${part}: ${chunk.length} words ready`)
-      total.words += chunk.length
-      continue
-    }
-    const saved = await send(chunk, false, bearer)
-    console.log(`  ✓ ${file}${part}: ${line(saved)}`)
-    total.words += saved.wordsCreated
-    total.entries += saved.entriesCreated
-    total.examples += saved.examplesCreated
-    total.merged += saved.entriesMerged + saved.entriesLinked
-    total.errors += saved.errors.length
+    // Remembered only once the site has taken it: a refused definition must not stand in for later files.
+    if (typeof source !== 'string') defined.set(source.slug, source)
+  } catch (e) {
+    if (!(e instanceof FileError)) throw e
+    console.log(`  ✗ ${file}: ${e.message}`)
+    total.errors++
   }
 }
 

@@ -14,7 +14,9 @@ const { busy, error, run } = useForm(async () => {
   try { data = JSON.parse(text.value) } catch { throw new Error('الملف ليس JSON صالحاً') }
   const words = Array.isArray(data) ? data : data?.words
   if (!Array.isArray(words)) throw new Error('المتوقع قائمة كلمات أو كائن فيه حقل words')
-  report.value = await $fetch('/api/admin/import', { method: 'POST', body: { words, dryRun: mode.value === 'dry' } })
+  // The file's own source (#55); a file without one is refused by the server.
+  const source = Array.isArray(data) ? undefined : data?.source
+  report.value = await $fetch('/api/admin/import', { method: 'POST', body: { source, words, dryRun: mode.value === 'dry' } })
 })
 const check = () => { mode.value = 'dry'; run() }
 const doImport = () => { if (confirm('استيراد الكلمات إلى الموقع؟')) { mode.value = 'real'; run() } }
@@ -26,7 +28,7 @@ const doImport = () => { if (confirm('استيراد الكلمات إلى ال�
     <h1>الإدارة</h1>
     <AdminNav />
     <h2>استيراد كلمات</h2>
-    <p>ألصق ملف JSON بالصيغة الموضحة في <code dir="ltr">docs/seed/FORMAT.md</code> أو اختره من جهازك. «تحقق» يفحص دون حفظ؛ «استيراد» يحفظ باسم حساب الموقع «لهجة».</p>
+    <p>ألصق ملف JSON بالصيغة الموضحة في <code dir="ltr">docs/seed/FORMAT.md</code> أو اختره من جهازك. يحتاج الملف إلى مفتاح <code dir="ltr">source</code> في أعلاه يقول من أين جاءت كلماته. «تحقق» يفحص دون حفظ؛ «استيراد» يحفظ باسم حساب الموقع «لهجة».</p>
     <form @submit.prevent="check">
       <fieldset :disabled="busy">
         <legend>الملف</legend>
@@ -43,6 +45,7 @@ const doImport = () => { if (confirm('استيراد الكلمات إلى ال�
       <h3>{{ mode === 'dry' ? 'نتيجة التحقق' : 'تم الاستيراد' }}</h3>
       <table>
         <tbody>
+          <tr v-if="report.source"><th>مصدر الروابط الجديدة</th><td>{{ report.source.name }} <code dir="ltr">{{ report.source.slug }}</code><template v-if="report.source.isNew"> (مصدر جديد يُضاف)</template></td></tr>
           <tr><th>كلمات جديدة</th><td>{{ report.wordsCreated }}</td></tr>
           <tr><th>كلمات مدمجة في موجودة</th><td>{{ report.wordsMerged }}</td></tr>
           <tr><th>مداخل</th><td>{{ report.entriesCreated }}</td></tr>

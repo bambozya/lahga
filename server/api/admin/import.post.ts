@@ -4,6 +4,7 @@ import { useDb, schema } from '../../db'
 import { readBody$ } from '../../utils/validate'
 import { fields } from '../../utils/contribute'
 import { normalizeArabic, splitForm } from '../../../shared/utils/arabic'
+import { NO_SOURCE, SeedSource } from '../../../shared/utils/sources'
 
 /**
  * Bulk import of seed content (admin only). The body is a list of words, each
@@ -17,6 +18,11 @@ import { normalizeArabic, splitForm } from '../../../shared/utils/arabic'
  * A form that already exists in the same dialect under another headword is
  * linked to this word too, rather than stored twice. Everything is attributed to the
  * system account «لهجة» unless `authorId` is given. `dryRun` validates only.
+ *
+ * `source` is the file's own (#55): the slug of a source the site has, or its
+ * full definition (shared/utils/sources.ts). It is required, and every link
+ * this import creates points at it. A link that is already there keeps the
+ * source it has: a file repeating a form says nothing about where it came from.
  */
 const Example = v.object({ text: fields.text, gloss: fields.gloss })
 // `review: true` marks a language-model draft: the link lands on the review
@@ -24,16 +30,22 @@ const Example = v.object({ text: fields.text, gloss: fields.gloss })
 // never clears it — a checked form stays checked when a draft file repeats it.
 const Entry = v.object({ dialect: fields.dialect, form: fields.form, spellings: fields.spellings, meaning: fields.meaning, notes: fields.notes, examples: v.optional(v.array(Example), []), review: v.optional(v.boolean(), false) })
 const Word = v.object({ headword: fields.headword, definition: fields.definition, kind: fields.kind, entries: v.pipe(v.array(Entry), v.minLength(1, 'كل كلمة تحتاج إلى مدخل واحد على الأقل')) })
-const Body = v.object({ words: v.pipe(v.array(v.unknown()), v.minLength(1, 'القائمة فارغة'), v.maxLength(500, '500 كلمة كحد أقصى في المرة الواحدة')), dryRun: v.optional(v.boolean(), false), authorId: v.optional(v.number()) })
+// `source` is required; optional here only so its absence gets NO_SOURCE, not valibot's «Invalid key».
+const Body = v.object({ source: v.optional(SeedSource), words: v.pipe(v.array(v.unknown()), v.minLength(1, 'القائمة فارغة'), v.maxLength(500, '500 كلمة كحد أقصى في المرة الواحدة')), dryRun: v.optional(v.boolean(), false), authorId: v.optional(v.number()) })
 
 export default defineEventHandler(async (event) => {
   const admin = await requireImporter(event)
   const body = await readBody$(event, Body)
   const db = await useDb()
-  const report = { wordsCreated: 0, wordsMerged: 0, entriesCreated: 0, entriesMerged: 0, entriesLinked: 0, entriesFilled: 0, examplesCreated: 0, examplesSkipped: 0, errors: [] as { index: number, headword?: string, message: string }[] }
+  const report = { source: null as null | Omit<Awaited<ReturnType<typeof resolveSource>>, 'id'>, wordsCreated: 0, wordsMerged: 0, entriesCreated: 0, entriesMerged: 0, entriesLinked: 0, entriesFilled: 0, examplesCreated: 0, examplesSkipped: 0, errors: [] as { index: number, headword?: string, message: string }[] }
   const dialects = await db.query.dialects.findMany({ where: eq(schema.dialects.active, 1) })
   const bySlug = new Map(dialects.map(d => [d.slug, d]))
   const authorId = body.dryRun ? 0 : (body.authorId ?? await systemUserId(db))
+  // Before any word, so a source that cannot be used stops the whole request.
+  if (!body.source) throw createError({ statusCode: 400, statusMessage: NO_SOURCE })
+  const source = await resolveSource(db, body.source, { create: !body.dryRun })
+  const sourceId = source.id
+  report.source = { slug: source.slug, kind: source.kind, name: source.name, isNew: source.isNew }
 
   for (const [index, raw] of body.words.entries()) {
     const parsed = v.safeParse(Word, raw)
@@ -109,9 +121,9 @@ export default defineEventHandler(async (event) => {
           with: { examples: true },
         })
         if (shared) {
-          const [link] = await tx.insert(schema.wordEntryLinks).values({ wordId: word.id, entryId: shared.id, createdBy: authorId, needsReview: e.review })
+          const [link] = await tx.insert(schema.wordEntryLinks).values({ wordId: word.id, entryId: shared.id, createdBy: authorId, needsReview: e.review, sourceId })
             .onConflictDoNothing().returning()
-          if (link) await recordRevision(tx, 'link', link.id, { wordId: word.id, entryId: shared.id }, authorId, 'استيراد')
+          if (link) await recordRevision(tx, 'link', link.id, { wordId: word.id, entryId: shared.id, sourceId }, authorId, 'استيراد')
           report.entriesLinked++
           await fillGaps(shared, e)
           if (e.examples.length) await addExamples(shared.id, e.examples, shared.examples)
@@ -123,8 +135,8 @@ export default defineEventHandler(async (event) => {
         const [entry] = await tx.insert(schema.entries).values({ dialectId: dialect.id, form, formVocalized, formNormalized, meaning, notes: e.notes || null, createdBy: authorId }).returning()
         const spellings = await replaceSpellings(tx, entry!.id, entry!.form, e.spellings)
         await recordRevision(tx, 'entry', entry!.id, { dialect: dialect.slug, form: entry!.form, formVocalized: entry!.formVocalized, spellings, meaning: entry!.meaning, notes: entry!.notes }, authorId, 'استيراد')
-        const [link] = await tx.insert(schema.wordEntryLinks).values({ wordId: word.id, entryId: entry!.id, createdBy: authorId, needsReview: e.review }).returning()
-        await recordRevision(tx, 'link', link!.id, { wordId: word.id, entryId: entry!.id }, authorId, 'استيراد')
+        const [link] = await tx.insert(schema.wordEntryLinks).values({ wordId: word.id, entryId: entry!.id, createdBy: authorId, needsReview: e.review, sourceId }).returning()
+        await recordRevision(tx, 'link', link!.id, { wordId: word.id, entryId: entry!.id, sourceId }, authorId, 'استيراد')
         report.entriesCreated++
         // Keep the in-memory picture current, so a form repeated later in the same
         // file is recognised as the duplicate it is.

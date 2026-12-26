@@ -39,6 +39,7 @@ import { createInterface } from 'node:readline'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { normalizeArabic, isArabicOnly } from '../../shared/utils/arabic'
+import { KNOWN_SOURCES } from '../../shared/utils/sources'
 import { capImportedForms, MAX_IMPORTED_FORMS_PER_DIALECT } from './cap'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -258,7 +259,7 @@ async function main() {
   }
 
   await mkdir(dirname(REVIEW), { recursive: true })
-  await writeFile(OUT, JSON.stringify({ words }, null, 2) + '\n')
+  await writeFile(OUT, JSON.stringify({ source: KNOWN_SOURCES.wiktionary, words }, null, 2) + '\n')
   await writeFile(ALL, ['# Every Wiktionary cluster that became (part of) a word: atom|pos, headword, how the headword was chosen, dialect forms.', '# To reject or redirect one, add its key to wiktionary-headwords.json.', '', ...all].join('\n') + '\n')
   await writeFile(REVIEW, [
     '# Wiktionary concept clusters whose MSA headword needs a human pick (2026-09-25).',

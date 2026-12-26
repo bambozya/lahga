@@ -2,7 +2,7 @@
  * Turns a language-model draft (ChatGPT, Claude, anyone) into a seed file,
  * and refuses what breaks the content rules before a human even reads it.
  *
- *   npm run seed:draft -- docs/seed/drafts/chatgpt-01.txt
+ *   npm run seed:draft -- docs/seed/drafts/chatgpt-01.txt --source ChatGPT
  *   npm run seed:draft -- docs/seed/drafts/*.txt --source ChatGPT --review-all
  *
  * The draft is one word per line (docs/seed/chatgpt/BRIEF.md explains it to the model):
@@ -28,6 +28,10 @@
  * those examples would show on the new page too. Read that list and drop the
  * forms whose meaning differs (Gulf «يدّة» is a handle and a grandmother).
  *
+ * --source names the model that drafted it; the file's `source` becomes that
+ * model in this month («ChatGPT، كانون الأول ٢٠٢٦», modelSource in
+ * shared/utils/sources.ts), which the importer requires (#55).
+ *
  * Writes docs/seed/<name>.json for each ## section, and the unsure forms as
  * lines for docs/seed/LLM-REVIEW.md (printed; --review-log FILE appends them).
  * Then run the usual gates: check-variety, check-collisions, import dry run.
@@ -36,16 +40,17 @@ import { readFile, writeFile, appendFile } from 'node:fs/promises'
 import { resolve, basename } from 'node:path'
 import { readdirSync } from 'node:fs'
 import { isArabicOnly, normalizeArabic } from '../shared/utils/arabic'
+import { modelSource } from '../shared/utils/sources'
 
 const args = process.argv.slice(2)
 const flag = (name: string) => { const i = args.indexOf(`--${name}`); return i === -1 ? undefined : args[i + 1] }
 const url = (flag('url') ?? 'https://lahga.fyi').replace(/\/$/, '')
-const source = flag('source') ?? 'language model'
+const source = flag('source')
 const reviewAll = args.includes('--review-all')
 const reviewLog = flag('review-log')
 const files = args.filter((a, i) => a.endsWith('.txt') && !['--review-log'].includes(args[i - 1] ?? ''))
-if (!files.length) {
-  console.error('\n  Usage: npm run seed:draft -- <draft.txt…> [--source ChatGPT] [--review-all] [--review-log docs/seed/LLM-REVIEW.md] [--url https://lahga.fyi]\n')
+if (!files.length || !source) {
+  console.error('\n  Usage: npm run seed:draft -- <draft.txt…> --source ChatGPT [--review-all] [--review-log docs/seed/LLM-REVIEW.md] [--url https://lahga.fyi]\n')
   process.exit(1)
 }
 
@@ -201,7 +206,7 @@ const review: string[] = []
 for (const [name, list] of out) {
   if (!list.length) continue
   const file = resolve(seedDir, `${name}.json`)
-  await writeFile(file, JSON.stringify({ words: list }, null, 1) + '\n')
+  await writeFile(file, JSON.stringify({ source: modelSource(source!), words: list }, null, 1) + '\n')
   const n = list.reduce((s, w) => s + w.entries.length, 0)
   words += list.length; forms += n
   console.log(`  ✓ docs/seed/${name}.json: ${list.length} words, ${n} forms, ${unsure.get(name)!.length} with an unsure form`)

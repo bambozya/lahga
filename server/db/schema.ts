@@ -2,6 +2,7 @@ import {
   pgTable, pgEnum, serial, bigserial, integer, smallint, text, boolean, timestamp, jsonb, uniqueIndex, index,
 } from 'drizzle-orm/pg-core'
 import { relations } from 'drizzle-orm'
+import { SOURCE_KINDS } from '../../shared/utils/sources'
 
 // ---------- enums ----------
 
@@ -14,6 +15,7 @@ export const wordKind = pgEnum('word_kind', ['word', 'phrase', 'proverb'])
 export const flagResolution = pgEnum('flag_resolution', ['dismissed', 'hidden', 'deleted'])
 export const proposalKind = pgEnum('proposal_kind', ['dialect_description', 'new_dialect'])
 export const proposalStatus = pgEnum('proposal_status', ['pending', 'approved', 'rejected'])
+export const sourceKind = pgEnum('source_kind', SOURCE_KINDS)
 
 // ---------- users ----------
 
@@ -159,6 +161,27 @@ export const entrySpellings = pgTable('entry_spellings', {
   index('entry_spellings_form_normalized_idx').on(t.formNormalized),
 ])
 
+// ---------- sources: where a line came from ----------
+
+/**
+ * One row per source (#55, R1.1 in docs/REFERENCE.md): an open lexicon, a
+ * wiki, a language model in a given month, or the site's own contributors
+ * (shared/utils/sources.ts). Every link made from now on points at one; a seed
+ * file names its source at the top, and the importer refuses one that does
+ * not. `slug` is how a seed file refers to a row already here.
+ */
+export const sources = pgTable('sources', {
+  id: serial('id').primaryKey(),
+  slug: text('slug').notNull().unique(),
+  kind: sourceKind('kind').notNull(),
+  name: text('name').notNull(), // as a reader sees it: «Claude، أيلول ٢٠٢٦»
+  url: text('url'),
+  licence: text('licence'),
+  model: text('model'), // kind 'model' only: Claude, ChatGPT …
+  draftedOn: text('drafted_on'), // kind 'model' only: 'YYYY-MM' or 'YYYY-MM-DD', as daily_puzzles.date is a string
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 // ---------- links: the cross-dialect graph ----------
 
 export const wordEntryLinks = pgTable('word_entry_links', {
@@ -180,10 +203,14 @@ export const wordEntryLinks = pgTable('word_entry_links', {
   // counting half, guestVotes) or by an admin or moderator
   // (/api/links/[id]/confirm). Everything else counts as checked.
   needsReview: boolean('needs_review').notNull().default(false),
+  // Where the claim came from (schema.sources). Null only on links older than
+  // #55, until R1.2 fills them in; every code path that creates a link sets it.
+  sourceId: integer('source_id').references(() => sources.id),
 }, t => [
   uniqueIndex('word_entry_links_unique').on(t.wordId, t.entryId),
   index('word_entry_links_entry_idx').on(t.entryId),
   index('word_entry_links_review_idx').on(t.needsReview),
+  index('word_entry_links_source_idx').on(t.sourceId),
 ])
 
 // ---------- examples ----------
@@ -483,6 +510,11 @@ export const entrySpellingsRelations = relations(entrySpellings, ({ one }) => ({
 export const wordEntryLinksRelations = relations(wordEntryLinks, ({ one }) => ({
   word: one(words, { fields: [wordEntryLinks.wordId], references: [words.id] }),
   entry: one(entries, { fields: [wordEntryLinks.entryId], references: [entries.id] }),
+  source: one(sources, { fields: [wordEntryLinks.sourceId], references: [sources.id] }),
+}))
+
+export const sourcesRelations = relations(sources, ({ many }) => ({
+  links: many(wordEntryLinks),
 }))
 
 export const examplesRelations = relations(examples, ({ one }) => ({

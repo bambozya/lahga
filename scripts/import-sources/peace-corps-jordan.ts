@@ -28,6 +28,7 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { glob } from 'node:fs/promises'
 import { normalizeArabic } from '../../shared/utils/arabic'
+import { KNOWN_SOURCES } from '../../shared/utils/sources'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '../..')
@@ -105,8 +106,8 @@ async function main() {
 
   await mkdir(dirname(OUT_ENRICH), { recursive: true })
   await mkdir(dirname(OUT_CANDIDATES), { recursive: true })
-  await writeFile(OUT_ENRICH, JSON.stringify({ words: [...enriched.values()] }, null, 2) + '\n')
-  await writeFile(OUT_CANDIDATES, JSON.stringify({ words: [...candidates.values()] }, null, 2) + '\n')
+  await writeFile(OUT_ENRICH, JSON.stringify({ source: KNOWN_SOURCES.peaceCorpsJordan, words: [...enriched.values()] }, null, 2) + '\n')
+  await writeFile(OUT_CANDIDATES, JSON.stringify({ source: KNOWN_SOURCES.peaceCorpsJordan, words: [...candidates.values()] }, null, 2) + '\n')
 
   console.log(`words enriched: ${enriched.size}`)
   console.log(`candidates held back: ${candidates.size}`)

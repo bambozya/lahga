@@ -90,6 +90,7 @@ The cross-dialect graph.
 | score       | int          |                                       |
 | status      | enum         |                                       |
 | needs_review | boolean     | true: a language-model draft nobody has checked yet |
+| source_id   | int fk sources | where the claim came from; null only on links older than #55 |
 | unique (word_id, entry_id) |
 
 `needs_review` sits on the link, not the entry, because the same form can be
@@ -99,9 +100,37 @@ counting half, see `guest_votes`), as does a «yes» from an admin, a moderator
 or an expert in that dialect (`dialect_experts`). Drafts show an outlined dot
 and are listed at `/review`.
 
+`source_id` is set by every path that creates a link: the importer gives
+each new link the source the seed file names at the top, and a link made on
+the site gets the `contributors` row, with `created_by` naming the account. A
+link that already exists keeps its source when a later file repeats it.
+
 A word page shows the entries of its active links, grouped by top-level
 dialect and ordered as described under Ranking. A score threshold with a
 collapsed "suggested" section was planned and is not built.
+
+### sources
+Where a line came from (#55, R1.1 in `docs/REFERENCE.md`). One row per
+source; the rules live in `shared/utils/sources.ts`.
+
+| column     | type        | notes |
+|------------|-------------|-------|
+| id         | int pk      | |
+| slug       | text unique | how a seed file names a source already here: `maknuune`, `claude-2026-09` |
+| kind       | enum        | `dictionary`, `wiki`, `model`, `contributor`, `unknown` |
+| name       | text        | as a reader sees it: «Claude، أيلول ٢٠٢٦» |
+| url        | text        | optional |
+| licence    | text        | required for a dictionary or a wiki |
+| model      | text        | `model` only: Claude, ChatGPT |
+| drafted_on | text        | `model` only: `YYYY-MM` or `YYYY-MM-DD` |
+| created_at | timestamptz | |
+
+A seed file's `source` is a slug of a row here, or a full definition the
+importer adds the first time it sees it; a definition that disagrees with the
+stored row is refused. One row per model per month (`modelSource`), so every
+file drafted with the same model that month shares a label. `contributors`
+is created by migration 0021 and is for the site's own links only; seed files
+may not use it or `unknown`.
 
 ### examples
 

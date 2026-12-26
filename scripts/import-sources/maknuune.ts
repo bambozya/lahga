@@ -27,6 +27,7 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { glob } from 'node:fs/promises'
 import { normalizeArabic } from '../../shared/utils/arabic'
+import { KNOWN_SOURCES } from '../../shared/utils/sources'
 import { capImportedForms, MAX_IMPORTED_FORMS_PER_DIALECT } from './cap'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -146,8 +147,8 @@ async function main() {
 
   await mkdir(dirname(OUT_ENRICH), { recursive: true })
   await mkdir(dirname(OUT_CANDIDATES), { recursive: true })
-  await writeFile(OUT_ENRICH, JSON.stringify({ words: [...enriched.values()] }, null, 2) + '\n')
-  await writeFile(OUT_CANDIDATES, JSON.stringify({ words: [...candidates.values()] }, null, 2) + '\n')
+  await writeFile(OUT_ENRICH, JSON.stringify({ source: KNOWN_SOURCES.maknuune, words: [...enriched.values()] }, null, 2) + '\n')
+  await writeFile(OUT_CANDIDATES, JSON.stringify({ source: KNOWN_SOURCES.maknuune, words: [...candidates.values()] }, null, 2) + '\n')
 
   console.log(`rows read: ${rows.length}`)
   console.log(`skipped, no usable GLOSS_MSA: ${skippedNoGloss}`)
