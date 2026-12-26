@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // The review list: forms a language model drafted and no speaker has confirmed
 // yet (schema.wordEntryLinks.needsReview), one dialect at a time. Meant to be
-// sent as a link — /review?dialect=libyan — to someone who speaks it. Staff
-// only for now: ordinary readers are not shown which forms are drafts.
+// sent as a link — /review?dialect=libyan — to someone who speaks it. The
+// list is for staff only; the draft mark itself is shown to every reader.
 definePageMeta({ middleware: 'staff' })
 const route = useRoute()
 const dialect = computed(() => typeof route.query.dialect === 'string' ? route.query.dialect : '')
@@ -28,9 +28,10 @@ useSeo({
     <BreadCrumbs :trail="current ? [{ label: 'بحاجة إلى تحقق', to: '/review' }, { label: current.nameAr }] : [{ label: 'بحاجة إلى تحقق' }]" />
     <h1>بحاجة إلى تحقق</h1>
     <p>
-      بعض الأشكال في المعجم مسودات لم يؤكّدها متحدّث بعد. يراها المشرفون وحدهم الآن
-      بنقطة مفرغة بعد الكلمة في صفحتها. افتح الكلمة وأكّدها إن كانت صحيحة، أو صحّحها
-      أو احذفها إن كانت خطأ. جوابان بـ«نعم» من المشرفين يكفيان أيضاً.
+      بعض الأشكال في المعجم مسودات لم يؤكّدها متحدّث بعد، وتحمل في صفحتها نقطة
+      مفرغة بعد الكلمة يراها كل زائر. افتح الكلمة وأكّدها إن كانت صحيحة، أو صحّحها
+      أو احذفها إن كانت خطأ. و«نعم» واحدة من مشرف تكفي لتأكيدها، وكذلك «نعم» من
+      خبير في لهجتها.
     </p>
 
     <p>
