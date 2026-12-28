@@ -174,7 +174,7 @@ export const sources = pgTable('sources', {
   id: serial('id').primaryKey(),
   slug: text('slug').notNull().unique(),
   kind: sourceKind('kind').notNull(),
-  name: text('name').notNull(), // as a reader sees it: «Claude، أيلول ٢٠٢٦»
+  name: text('name').notNull(), // as a reader sees it: «ذكاء اصطناعي، أيلول ٢٠٢٦»
   url: text('url'),
   licence: text('licence'),
   model: text('model'), // kind 'model' only: Claude, ChatGPT …

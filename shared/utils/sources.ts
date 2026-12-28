@@ -24,6 +24,19 @@ export type SourceSpec = {
 /** The one row every link made on the site points at; `created_by` names the account. */
 export const CONTRIBUTOR_SOURCE = { slug: 'contributors', kind: 'contributor', name: 'مساهمو لهجة' } as const satisfies SourceSpec
 
+/**
+ * For a link nobody can trace (#56): made by the importer, yet in no seed
+ * file. Only the source backfill files links here; seed files may not.
+ */
+export const UNKNOWN_SOURCE = { slug: 'unknown', kind: 'unknown', name: 'مصدر غير معروف' } as const satisfies SourceSpec
+
+/**
+ * What a reader sees for any language model's lines (decided 2026-12-27, #56):
+ * the same plain label for every model. Which model it was stays in the
+ * `model` column, for anyone who downloads the data.
+ */
+export const AI_NAME = 'ذكاء اصطناعي'
+
 /** The open lexicons the seed content was converted from (docs/seed/SOURCES.md). */
 export const KNOWN_SOURCES = {
   maknuune: {
@@ -44,9 +57,9 @@ const MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'نيسان',
 const arabicDigits = (s: string) => s.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]!)
 
 /**
- * A language model's drafts from one month: «Claude، أيلول ٢٠٢٦», slug
- * `claude-2026-09`. A month, not a day, so every file drafted with the same
- * model that month shares one row and one label on the page.
+ * A language model's drafts from one month: slug `claude-2026-09`, shown as
+ * «ذكاء اصطناعي، أيلول ٢٠٢٦» (AI_NAME). A month, not a day, so every file
+ * drafted with the same model that month shares one row and one label.
  */
 export function modelSource(model: string, date: Date | string = new Date()): SourceSpec {
   const month = (typeof date === 'string' ? date : date.toISOString()).slice(0, 7)
@@ -55,7 +68,7 @@ export function modelSource(model: string, date: Date | string = new Date()): So
   const slug = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${month}`
   if (!/^[a-z]/.test(slug)) throw new Error(`a model name needs Latin letters for its slug: ${model}`)
   const [year, m] = month.split('-')
-  return { slug, kind: 'model', name: `${name}، ${MONTHS[Number(m) - 1]} ${arabicDigits(year!)}`, model: name, draftedOn: month }
+  return { slug, kind: 'model', name: `${AI_NAME}، ${MONTHS[Number(m) - 1]} ${arabicDigits(year!)}`, model: name, draftedOn: month }
 }
 
 /** Left out, or a non-empty string that passes `check`. */

@@ -18,6 +18,7 @@
     "test:smoke": "vitest run tests/smoke",
     "import": "tsx scripts/import.ts",
     "mark-review": "tsx scripts/mark-review.ts",
+    "backfill-sources": "tsx scripts/backfill-sources.ts",
     "hf:build": "tsx scripts/hf-dataset/build.ts",
     "review:batch": "tsx scripts/review-batch.ts",
     "add-examples": "tsx scripts/add-examples.ts",

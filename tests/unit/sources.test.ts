@@ -70,7 +70,7 @@ describe('SeedSource definitions', () => {
 
 describe('modelSource', () => {
   it('is one row per model and month', () => {
-    expect(modelSource('Claude', '2026-09-24')).toEqual({ slug: 'claude-2026-09', kind: 'model', name: 'Claude، أيلول ٢٠٢٦', model: 'Claude', draftedOn: '2026-09' })
+    expect(modelSource('Claude', '2026-09-24')).toEqual({ slug: 'claude-2026-09', kind: 'model', name: 'ذكاء اصطناعي، أيلول ٢٠٢٦', model: 'Claude', draftedOn: '2026-09' })
     expect(modelSource('ChatGPT', new Date('2026-12-26T10:00:00Z')).slug).toBe('chatgpt-2026-12')
     expect(modelSource('GPT 5.5', '2027-01-02').slug).toBe('gpt-5-5-2027-01')
   })

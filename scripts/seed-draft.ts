@@ -29,8 +29,9 @@
  * forms whose meaning differs (Gulf «يدّة» is a handle and a grandmother).
  *
  * --source names the model that drafted it; the file's `source` becomes that
- * model in this month («ChatGPT، كانون الأول ٢٠٢٦», modelSource in
- * shared/utils/sources.ts), which the importer requires (#55).
+ * model in this month (slug `chatgpt-2026-12`, shown as «ذكاء اصطناعي، كانون
+ * الأول ٢٠٢٦»; modelSource in shared/utils/sources.ts), which the importer
+ * requires (#55).
  *
  * Writes docs/seed/<name>.json for each ## section, and the unsure forms as
  * lines for docs/seed/LLM-REVIEW.md (printed; --review-log FILE appends them).

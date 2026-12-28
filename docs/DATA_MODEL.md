@@ -118,7 +118,7 @@ source; the rules live in `shared/utils/sources.ts`.
 | id         | int pk      | |
 | slug       | text unique | how a seed file names a source already here: `maknuune`, `claude-2026-09` |
 | kind       | enum        | `dictionary`, `wiki`, `model`, `contributor`, `unknown` |
-| name       | text        | as a reader sees it: «Claude، أيلول ٢٠٢٦» |
+| name       | text        | as a reader sees it: «ذكاء اصطناعي، أيلول ٢٠٢٦» for any model |
 | url        | text        | optional |
 | licence    | text        | required for a dictionary or a wiki |
 | model      | text        | `model` only: Claude, ChatGPT |
@@ -130,7 +130,13 @@ importer adds the first time it sees it; a definition that disagrees with the
 stored row is refused. One row per model per month (`modelSource`), so every
 file drafted with the same model that month shares a label. `contributors`
 is created by migration 0021 and is for the site's own links only; seed files
-may not use it or `unknown`.
+may not use it or `unknown`. A model's lines read «ذكاء اصطناعي» whatever the
+model (`AI_NAME`, decided 2026-12-27); `model` keeps which one it was. Links
+older than #55 were filed by `npm run backfill-sources` (#56): a line an open
+lexicon lists in its own raw data goes to that lexicon, even when an AI file
+drafted it first; every other line from the seed files, or made by the
+importer, as drafted by AI (`claude`, `chatgpt`, undated); a person's own line
+under `contributors`; and what nothing explains under `unknown`.
 
 ### examples
 
