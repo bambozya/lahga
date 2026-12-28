@@ -495,6 +495,15 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-28. Status rule shipped (#57, R1.3, 8613ef7). `claimStatus` in
+  shared/utils/claims.ts works out each line's status. The word, form and
+  dialect APIs and the data export carry the status and source of every line.
+  The importer now takes the draft mark from the source kind. Form pages stay
+  indexable with drafts (decision 12), which spared about 6,400 of the 8,052
+  indexed /f/ pages. `claim-marks --commit` marked 18,536 live AI lines that
+  nobody had confirmed and took the mark off 12 Wiktionary lines. Live lines
+  afterwards: draft 24,421 (89%), cited 2,935, confirmed 17, disputed 0. The
+  quiz pool fell from 1,883 words to about 243, and the /check bars to near zero.
 - 2026-12-28. The three #57 decisions (R1.3) are taken as recommended, and
   recorded as decisions 13 to 15 in REFERENCE.md: lexicon lines are cited at
   once; the thresholds stay at two net to confirm and 2+2 to dispute; AI
