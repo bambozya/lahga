@@ -495,6 +495,11 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-28. The #58 decisions (R1.4) are taken as recommended, and recorded
+  as decisions 16 to 19 in REFERENCE.md: the ticket's wording for the
+  statuses; drafts stay quiet while checked lines are labelled; a
+  half-filled nuqta marks a disputed line; the source opens under the
+  status in a `<details>`.
 - 2026-12-28. Status rule shipped (#57, R1.3, 8613ef7). `claimStatus` in
   shared/utils/claims.ts works out each line's status. The word, form and
   dialect APIs and the data export carry the status and source of every line.

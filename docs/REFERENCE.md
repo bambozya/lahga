@@ -94,6 +94,21 @@ drafts give them something to correct, and the confirmations are the product.
     with no review mark counted as checked; it now reads «مسودة آلية». The
     maintainer reading a draft does not confirm it. On the day this was
     decided, that made about 24,400 of the 27,373 live lines drafts.
+16. **The statuses read as the ticket wrote them** (2026-12-28, #58):
+    «مسودة آلية», «أكّدها متحدثون (٣)», «موثّقة: ويكاموس», «مختلف عليها».
+    A line that staff or an expert confirmed without votes reads «أكّدها
+    متحدث موثوق».
+17. **Drafts stay quiet, and checked lines are labelled** (2026-12-28, #58).
+    Most lines are drafts, so a draft keeps its hollow nuqta and one small
+    line, «مسودة آلية · هل تُقال هكذا في …؟ نعم / لا». A confirmed or cited
+    line gets a full nuqta and a short label in the same place.
+18. **A disputed line gets a half-filled nuqta** (2026-12-28, #58). Hollow
+    means draft and full means confirmed or cited. Half means speakers
+    answered both ways.
+19. **The source opens under the status** (2026-12-28, #58). The status
+    words open a short panel under the line: the source's name, link and
+    licence, and for an AI draft its month. It uses the browser's own
+    `<details>`, so it works without JavaScript and sits in the cached page.
 
 ## The claim
 
@@ -250,6 +265,7 @@ To settle before or inside the tickets:
 - **Where guest proposals are stored.** The `proposals` table needs an author
   account; guests need another home, with rate limits and the usual Arabic-only
   check.
-- **The Arabic wording** of the statuses, the answers and the open statement.
+- **The Arabic wording** of the answers and the open statement. The statuses
+  are settled (decision 16).
 - **The privacy page**, for what the browser keeps (your dialect, the answers
   you sent) and what the server does not.
