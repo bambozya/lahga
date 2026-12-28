@@ -25,9 +25,11 @@ import { NO_SOURCE, SeedSource } from '../../../shared/utils/sources'
  * source it has: a file repeating a form says nothing about where it came from.
  */
 const Example = v.object({ text: fields.text, gloss: fields.gloss })
-// `review: true` marks a language-model draft: the link lands on the review
-// list (schema.wordEntryLinks.needsReview). The import only ever sets the mark,
-// never clears it — a checked form stays checked when a draft file repeats it.
+// `review` is still read, and no longer decides anything: the file's source
+// does (#57, decisions 13 and 15 in docs/REFERENCE.md). Every new line from a
+// `model` source is a draft (schema.wordEntryLinks.needsReview), and a line
+// from a lexicon never is. A line already on the site keeps its own source and
+// standing when a file repeats it.
 const Entry = v.object({ dialect: fields.dialect, form: fields.form, spellings: fields.spellings, meaning: fields.meaning, notes: fields.notes, examples: v.optional(v.array(Example), []), review: v.optional(v.boolean(), false) })
 const Word = v.object({ headword: fields.headword, definition: fields.definition, kind: fields.kind, entries: v.pipe(v.array(Entry), v.minLength(1, 'كل كلمة تحتاج إلى مدخل واحد على الأقل')) })
 // `source` is required; optional here only so its absence gets NO_SOURCE, not valibot's «Invalid key».
@@ -45,6 +47,7 @@ export default defineEventHandler(async (event) => {
   if (!body.source) throw createError({ statusCode: 400, statusMessage: NO_SOURCE })
   const source = await resolveSource(db, body.source, { create: !body.dryRun })
   const sourceId = source.id
+  const draft = source.kind === 'model'
   report.source = { slug: source.slug, kind: source.kind, name: source.name, isNew: source.isNew }
 
   for (const [index, raw] of body.words.entries()) {
@@ -107,7 +110,6 @@ export default defineEventHandler(async (event) => {
           && l.entry.dialectId === dialect.id && l.entry.formNormalized === formNormalized)
         if (dup) {
           report.entriesMerged++
-          if (e.review && !dup.needsReview) await tx.update(schema.wordEntryLinks).set({ needsReview: true }).where(eq(schema.wordEntryLinks.id, dup.id))
           await fillGaps(dup.entry, e)
           if (e.examples.length) await addExamples(dup.entry.id, e.examples, dup.entry.examples)
           continue
@@ -121,7 +123,7 @@ export default defineEventHandler(async (event) => {
           with: { examples: true },
         })
         if (shared) {
-          const [link] = await tx.insert(schema.wordEntryLinks).values({ wordId: word.id, entryId: shared.id, createdBy: authorId, needsReview: e.review, sourceId })
+          const [link] = await tx.insert(schema.wordEntryLinks).values({ wordId: word.id, entryId: shared.id, createdBy: authorId, needsReview: draft, sourceId })
             .onConflictDoNothing().returning()
           if (link) await recordRevision(tx, 'link', link.id, { wordId: word.id, entryId: shared.id, sourceId }, authorId, 'استيراد')
           report.entriesLinked++
@@ -135,7 +137,7 @@ export default defineEventHandler(async (event) => {
         const [entry] = await tx.insert(schema.entries).values({ dialectId: dialect.id, form, formVocalized, formNormalized, meaning, notes: e.notes || null, createdBy: authorId }).returning()
         const spellings = await replaceSpellings(tx, entry!.id, entry!.form, e.spellings)
         await recordRevision(tx, 'entry', entry!.id, { dialect: dialect.slug, form: entry!.form, formVocalized: entry!.formVocalized, spellings, meaning: entry!.meaning, notes: entry!.notes }, authorId, 'استيراد')
-        const [link] = await tx.insert(schema.wordEntryLinks).values({ wordId: word.id, entryId: entry!.id, createdBy: authorId, needsReview: e.review, sourceId }).returning()
+        const [link] = await tx.insert(schema.wordEntryLinks).values({ wordId: word.id, entryId: entry!.id, createdBy: authorId, needsReview: draft, sourceId }).returning()
         await recordRevision(tx, 'link', link!.id, { wordId: word.id, entryId: entry!.id, sourceId }, authorId, 'استيراد')
         report.entriesCreated++
         // Keep the in-memory picture current, so a form repeated later in the same

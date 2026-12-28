@@ -44,7 +44,11 @@ export default defineEventHandler(async (event) => {
 
   // A cache-warming request (docs/REACH.md, Phase R6) has no one real viewer.
   const { user } = event.context.cache ? { user: undefined } : await getUserSession(event)
-  const mine = await myVotes(db, user?.id, 'entry', entries.map(e => e.id))
+  const [mine, lines] = await Promise.all([
+    myVotes(db, user?.id, 'entry', entries.map(e => e.id)),
+    // The status and source of each line (#57): one per word the form says.
+    linesFor(db, entries.flatMap(e => e.links.filter(l => l.status === 'active'))),
+  ])
   const lastApproved = await db.query.proposals.findFirst({
     where: and(eq(schema.proposals.kind, 'dialect_description'), eq(schema.proposals.targetId, dialect.id), eq(schema.proposals.status, 'approved')),
     orderBy: desc(schema.proposals.decidedAt), with: { author: true },
@@ -57,7 +61,10 @@ export default defineEventHandler(async (event) => {
     entries: entries.map(e => ({
       id: e.id, form: e.form, formVocalized: e.formVocalized, meaning: e.meaning, score: e.score, myVote: mine[e.id] ?? 0, createdBy: e.createdBy,
       dialect: { slug: e.dialect.slug, nameAr: e.dialect.nameAr },
-      words: e.links.filter(l => l.status === 'active').map(l => ({ id: l.word.id, slug: l.word.slug, headword: l.word.headword })),
+      words: e.links.filter(l => l.status === 'active').map(l => ({
+        id: l.word.id, slug: l.word.slug, headword: l.word.headword,
+        claim: claimOf(lines.get(l.id)!), source: lines.get(l.id)!.source,
+      })),
     })),
   }
 })

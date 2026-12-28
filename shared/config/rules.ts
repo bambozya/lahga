@@ -72,6 +72,13 @@ export const CONFIRM_SCORE = 2
 export const GUEST_WEIGHT = 0.5
 
 /**
+ * Weighted «yes» and weighted «no» a line needs, both at once, to be
+ * «مختلف عليها» (shared/utils/claims.ts, decision 14 in docs/REFERENCE.md).
+ * Lower calls a line disputed on less disagreement; it never hides the line.
+ */
+export const DISPUTE_VOTES = 2
+
+/**
  * «هل تُقال هكذا؟» (/check): drafts handed out per request. Small, so a
  * visitor who stops after three has not reserved thirty; the page asks again
  * before it runs dry.

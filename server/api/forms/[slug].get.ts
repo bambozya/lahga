@@ -1,6 +1,8 @@
 import { and, desc, eq, ilike, inArray, or, sql } from 'drizzle-orm'
 import { useDb, schema } from '../../db'
 import { formKey } from '../../../shared/utils/arabic'
+import type { Claim } from '../../../shared/utils/claims'
+import type { LineSource } from '../../utils/claims'
 import { FORM_PAGE_OTHERS, FORM_PAGE_PHRASES, RATE_LIMITS } from '../../../shared/config/rules'
 
 /**
@@ -39,11 +41,14 @@ export default defineEventHandler(async (event) => {
     draft: boolean
     entries: {
       id: number, form: string, formVocalized: string | null, pronunciation: string | null, spellings: string[], meaning: string | null, notes: string | null, draft: boolean, rank: number, score: number
+      claim: Claim, source: LineSource | null
       dialect: { slug: string, nameAr: string, top: boolean }
       examples: { id: number, text: string, gloss: string | null }[]
     }[]
   }
   const senses = new Map<number, Sense>()
+  // The status and source of each line (#57).
+  const lines = await linesFor(db, rows.flatMap(e => e.links.filter(l => l.status === 'active' && l.word.status === 'active')))
   for (const e of rows) {
     for (const l of e.links) {
       if (l.status !== 'active' || l.word.status !== 'active') continue
@@ -55,6 +60,7 @@ export default defineEventHandler(async (event) => {
       if (!l.needsReview) s.draft = false
       s.entries.push({
         id: e.id, form: e.form, formVocalized: e.formVocalized, pronunciation: e.pronunciation, spellings: e.spellings.map(s => s.form), meaning: e.meaning, notes: e.notes, draft: l.needsReview,
+        claim: claimOf(lines.get(l.id)!), source: lines.get(l.id)!.source,
         rank: wilson(e.upvotes, e.downvotes), score: e.score,
         // A region (مصري) is named before a city inside it (قاهري).
         dialect: { slug: e.dialect.slug, nameAr: e.dialect.nameAr, top: e.dialect.parentId === null },
@@ -125,7 +131,7 @@ export default defineEventHandler(async (event) => {
     // The title with its harakat, from the first entry of that spelling to carry them.
     formVocalized: all.find(e => e.form === form && e.formVocalized)?.formVocalized ?? null,
     slug: formSlug(form),
-    indexable: isIndexable(key, ordered.map(s => ({ headword: s.word.headword, draft: s.draft }))),
+    indexable: isIndexable(key, ordered.map(s => s.word.headword)),
     senses: ordered.map(s => ({
       ...s,
       others: [...(others.get(s.word.id)?.values() ?? [])]

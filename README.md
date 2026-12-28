@@ -218,7 +218,8 @@ then the app is redeployed.
   flags the first before an import; the importer refuses the second
   (`echoesWord` in `server/utils/contribute.ts`). A dialect form's page is
   offered to search engines only if it says something its MSA word does not
-  and a speaker has checked it (`server/utils/forms.ts`).
+  (`server/utils/forms.ts`). Drafts count: they are marked on the page, not
+  hidden from search engines (decision 12 in `docs/REFERENCE.md`).
 
 ## Licence
 

@@ -90,12 +90,14 @@ The cross-dialect graph.
 | score       | int          |                                       |
 | status      | enum         |                                       |
 | needs_review | boolean     | true: a language-model draft nobody has checked yet |
-| source_id   | int fk sources | where the claim came from; null only on links older than #55 |
+| source_id   | int fk sources | where the claim came from; every link has one since #56 |
 | unique (word_id, entry_id) |
 
 `needs_review` sits on the link, not the entry, because the same form can be
-right under one headword and a guess under another. The importer or
-`/api/admin/review-marks` sets it; two net upvotes clear it (a guest's answer
+right under one headword and a guess under another. The importer sets it on
+every new link from a `model` source and on none from a lexicon (#57);
+`/api/admin/review-marks` and `/api/admin/claim-marks` set it on links
+already there; two net upvotes clear it (a guest's answer
 counting half, see `guest_votes`), as does a «yes» from an admin, a moderator
 or an expert in that dialect (`dialect_experts`). Drafts show an outlined dot
 and are listed at `/review`.
@@ -104,6 +106,12 @@ and are listed at `/review`.
 each new link the source the seed file names at the top, and a link made on
 the site gets the `contributors` row, with `created_by` naming the account. A
 link that already exists keeps its source when a later file repeats it.
+
+A link's status (draft, confirmed, cited, disputed or retired) is not stored.
+`claimStatus` in `shared/utils/claims.ts` works it out from the source's
+kind, `needs_review`, `status` and the votes and guest votes on the link.
+The word, form and dialect APIs return it with the source on every line,
+and so does the data export (`status`, `line_source`).
 
 A word page shows the entries of its active links, grouped by top-level
 dialect and ordered as described under Ranking. A score threshold with a

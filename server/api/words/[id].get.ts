@@ -29,12 +29,14 @@ export default defineEventHandler(async (event) => {
   // visitor will be served, and every myVote below is left at its 0 default.
   const { user } = event.context.cache ? { user: undefined } : await getUserSession(event)
   const activeLinks = word.links.filter(l => l.status === 'active' && l.entry.status === 'active')
-  // Which forms are drafts (needsReview) is left out on purpose: for now only
-  // staff see it, and this response is cached for everyone. They fetch it
-  // separately from /api/words/[id]/drafts.
-  const [entryVotes, exampleVotes] = await Promise.all([
+  // The viewer's own answers on the drafts are left out: this response is
+  // cached for everyone, so the page fetches them from /api/words/[id]/drafts.
+  // The status and source of each line (#57) are the same for every viewer,
+  // so they belong in this cached response.
+  const [entryVotes, exampleVotes, lines] = await Promise.all([
     myVotes(db, user?.id, 'entry', activeLinks.map(l => l.entry.id)),
     myVotes(db, user?.id, 'example', activeLinks.flatMap(l => l.entry.examples.map(x => x.id))),
+    linesFor(db, activeLinks),
   ])
 
   const entries = word.links
@@ -42,6 +44,8 @@ export default defineEventHandler(async (event) => {
     .map(l => ({
       linkId: l.id,
       linkScore: l.score,
+      claim: claimOf(lines.get(l.id)!),
+      source: lines.get(l.id)!.source,
       id: l.entry.id,
       form: l.entry.form,
       formVocalized: l.entry.formVocalized,

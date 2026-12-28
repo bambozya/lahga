@@ -37,14 +37,15 @@ export const formSlug = (form: string) => slugify(form)
 
 /**
  * Whether a form page may be offered to search engines (the content rule,
- * README.md): only if at least one of its meanings is a spelling
- * the MSA word does not already have — «معنى أرجوحة: أرجوحة» says nothing —
- * and has been checked by a speaker, since an unconfirmed language-model
- * draft is shown on the site with a mark but must not be what a stranger's
- * search lands on. Everything else still answers, as `noindex`.
+ * README.md): only if at least one of its meanings is a spelling the MSA
+ * word does not already have, since «معنى أرجوحة: أرجوحة» says nothing.
+ * Everything else still answers, as `noindex`. A draft counts like any other
+ * line: every page stays open to search engines, and a draft is marked on the
+ * page, not hidden from them (decision 12 in docs/REFERENCE.md, applied
+ * 2026-12-28 with #57, when most lines became drafts again).
  */
-export function isIndexable(key: string, senses: { headword: string, draft: boolean }[]) {
-  return senses.some(s => !s.draft && formKey(s.headword) !== key)
+export function isIndexable(key: string, headwords: string[]) {
+  return headwords.some(h => formKey(h) !== key)
 }
 
 type Db = Awaited<ReturnType<typeof useDb>>
@@ -55,7 +56,6 @@ export async function indexableForms(db: Db) {
     form: schema.entries.form,
     score: schema.entries.score,
     headword: schema.words.headword,
-    draft: schema.wordEntryLinks.needsReview,
   })
     .from(schema.wordEntryLinks)
     .innerJoin(schema.entries, eq(schema.entries.id, schema.wordEntryLinks.entryId))
@@ -74,6 +74,6 @@ export async function indexableForms(db: Db) {
     list.push(r)
   }
   return [...byKey.entries()]
-    .filter(([key, list]) => isIndexable(key, list))
+    .filter(([key, list]) => isIndexable(key, list.map(r => r.headword)))
     .map(([, list]) => formSlug(canonicalForm(list)))
 }
