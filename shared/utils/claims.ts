@@ -1,5 +1,6 @@
 import { CONFIRM_SCORE, DISPUTE_VOTES, GUEST_WEIGHT } from '../config/rules'
-import type { SourceKind } from './sources'
+import { shortName, type SourceKind } from './sources'
+import { arabicDigits } from './arabic'
 
 /**
  * How far a line has been confirmed (#57, R1.3; «The claim» in
@@ -68,4 +69,23 @@ export function claimStatus(f: ClaimFacts): Claim {
     : cited ? 'cited'
     : 'draft'
   return { status, confirmed, cited, people }
+}
+
+/**
+ * The words a line's status reads as (#58, decision 16 in docs/REFERENCE.md).
+ * A confirmed line names how many said «yes». One person or none can only
+ * have confirmed it on their own word, as staff or an expert in the dialect
+ * (claimStatus needs CONFIRM_SCORE otherwise), so it reads «متحدث موثوق».
+ * A line both confirmed and cited says both.
+ */
+export function claimLabel(claim: Pick<Claim, 'status' | 'confirmed' | 'cited' | 'people'>, source: { slug: string, name: string } | null): string {
+  const cited = claim.cited && source ? `موثّقة: ${shortName(source)}` : 'موثّقة'
+  const confirmed = claim.people > 1 ? `أكّدها متحدثون (${arabicDigits(claim.people)})` : 'أكّدها متحدث موثوق'
+  switch (claim.status) {
+    case 'retired': return 'سُحبت'
+    case 'disputed': return 'مختلف عليها'
+    case 'confirmed': return claim.cited ? `${confirmed} · ${cited}` : confirmed
+    case 'cited': return cited
+    default: return 'مسودة آلية'
+  }
 }

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
- * The one quiet line under a draft form (schema.wordEntryLinks.needsReview),
- * shown to every reader. Anyone can answer whether the dialect says it so,
+ * The question after a draft's status (schema.wordEntryLinks.needsReview),
+ * inside LineStatus: «مسودة آلية · هل تُقال هكذا في …؟ نعم / لا» (#58).
+ * Shown to every reader. Anyone can answer whether the dialect says it so,
  * signed in or not: a verified member's answer is an ordinary vote on the
  * link, anyone else's counts half, and two net «yes» take the mark off
  * (PUT /api/links/[id]/answer). Admins and moderators can also simply confirm it.
@@ -36,15 +37,13 @@ const confirmIt = async () => {
 </script>
 
 <template>
-  <p class="review"><small>
-    <NuxtLink v-if="moderator" :to="{ path: '/review', query: { dialect: dialect.slug } }">لم يتحقق منها متحدّث بعد</NuxtLink>
-    <template v-else>لم يتحقق منها متحدّث بعد</template>
+  <small class="review">
     · هل تُقال هكذا في {{ dialect.nameAr }}؟
     <button type="button" :aria-pressed="mine === 1" :disabled="busy" @click="answer(1)">نعم</button>/
     <button type="button" :aria-pressed="mine === -1" :disabled="busy" @click="answer(-1)">لا</button>
-    <template v-if="moderator"> · <button type="button" :disabled="busy" @click="confirmIt">تأكيد</button></template>
+    <template v-if="moderator"> · <button type="button" :disabled="busy" @click="confirmIt">تأكيد</button> · <NuxtLink :to="{ path: '/review', query: { dialect: dialect.slug } }">المراجعة</NuxtLink></template>
     <span v-if="error" role="alert"> · {{ error }}</span>
-  </small></p>
+  </small>
 </template>
 
 <style scoped>

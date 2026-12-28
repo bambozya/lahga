@@ -53,6 +53,18 @@ export const KNOWN_SOURCES = {
   },
 } as const satisfies Record<string, SourceSpec>
 
+/**
+ * What the status label calls a lexicon: «موثّقة: ويكاموس» (#58, decision 16).
+ * The full name stays in the panel under it. A source not listed here is
+ * called by its full name.
+ */
+export const SHORT_NAMES: Record<string, string> = {
+  [KNOWN_SOURCES.maknuune.slug]: 'مكنونة',
+  [KNOWN_SOURCES.wiktionary.slug]: 'ويكاموس',
+  [KNOWN_SOURCES.peaceCorpsJordan.slug]: 'هيئة السلام',
+}
+export const shortName = (s: { slug: string, name: string }) => SHORT_NAMES[s.slug] ?? s.name
+
 const MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول']
 const arabicDigits = (s: string) => s.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]!)
 

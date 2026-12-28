@@ -18,7 +18,7 @@ const heads = computed(() => page.value?.senses.map(s => s.word.headword) ?? [])
 // With two meanings or more, each names who means it (whoSays, app/utils/forms.ts).
 const multi = computed(() => (page.value?.senses.length ?? 0) > 1)
 const lang = computed(() => dialectTag(page.value?.senses[0]?.entries[0]?.dialect.slug))
-const draftTitle = 'لم يتحقق منها متحدّث بعد'
+const draftTitle = 'مسودة آلية'
 
 useSeo({
   // «معنى X» first: it is the whole of what people type.
@@ -75,11 +75,13 @@ useSeo({
       <p v-if="s.word.definition">{{ s.word.definition }}</p>
       <dl>
         <div v-for="e in s.entries" :key="e.id">
-          <dt :data-draft="e.draft || undefined" :title="e.draft ? draftTitle : undefined">
+          <dt :data-claim="e.claim.status">
             <b :lang="dialectTag(e.dialect.slug)">{{ e.form }}</b>
             <NuxtLink :to="`/d/${e.dialect.slug}`" rel="tag">{{ e.dialect.nameAr }}</NuxtLink>
           </dt>
-          <dd v-if="e.spellings.length || e.pronunciation || e.meaning || e.notes || e.examples.length">
+          <dd>
+            <!-- Each line's status and source (#58). Answering a draft is the word page's job. -->
+            <LineStatus :claim="e.claim" :source="e.source" />
             <p v-if="e.spellings?.length" class="spellings"><small>وتُكتب أيضاً: {{ e.spellings.join('، ') }}</small></p>
             <Pronunciation v-if="e.pronunciation" :value="e.pronunciation" />
             <p v-if="e.meaning">{{ e.meaning }}</p>

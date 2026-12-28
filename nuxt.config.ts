@@ -76,6 +76,13 @@ export default defineNuxtConfig({
       ],
     },
   },
+  // The page's data stays inside the HTML, as for any server-rendered page.
+  // With cached (swr) routes Nuxt would otherwise fetch it from a separate
+  // `<page>/_payload.json`, whose address it double-encodes for an Arabic
+  // slug (/w/%25D9…). That request 404s, the page hydrates without its data
+  // and renders twice, and on a word page the drafts' «هل تُقال هكذا؟» never
+  // loads. Found and fixed with #58 (2026-12-28).
+  experimental: { payloadExtraction: false },
   routeRules: {
     // Security headers on every response. HSTS makes browsers use https for a year
     // once they have seen the site over https; browsers ignore it on plain http.

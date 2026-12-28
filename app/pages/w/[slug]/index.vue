@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Claim } from '~~/shared/utils/claims'
+
 const route = useRoute()
 const { loggedIn, user } = useUserSession()
 // The param is an id or a slug (docs/REACH.md, Phase R5) — the API resolves
@@ -15,11 +17,11 @@ if (error.value) throw createError({ statusCode: error.value.statusCode ?? 404, 
 if (word.value && word.value.slug !== param) {
   await navigateTo(`/w/${word.value.slug}`, { redirectCode: 301 })
 }
-// Drafts — forms a language model wrote and nobody has confirmed yet — are
-// shown to every reader, who can answer whether the dialect says it so. This
-// page is cached for everyone and each reader's own answer is theirs alone, so
-// the marks are never part of it: the page asks for them once it has loaded
-// (/api/words/[id]/drafts), and again when the reader signs in or out.
+// Each line's status and source are in the cached page itself (#58, `claim`
+// and `source` from the API). What is not: the question under a draft that
+// can still be answered, with the reader's own answer, which is theirs alone.
+// The page asks for those once it has loaded (/api/words/[id]/drafts), and
+// again when the reader signs in or out.
 const drafts = ref(new Map<number, number>()) // linkId -> the viewer's answer on it
 const loadDrafts = async () => {
   if (!word.value) { drafts.value = new Map(); return }
@@ -32,9 +34,15 @@ const loadDrafts = async () => {
 onMounted(loadDrafts)
 watch(() => user.value?.id, loadDrafts)
 const isDraft = (e: { linkId: number }) => drafts.value.has(e.linkId)
+// A draft this reader's answer just confirmed reads confirmed at once, though
+// the cached page will only say so once it is refreshed.
+const settled = ref(new Set<number>())
+type Line = { linkId: number, claim: Claim }
+const claimOf = (e: Line): Claim => settled.value.has(e.linkId) ? { ...e.claim, status: 'confirmed', confirmed: true } : e.claim
+const onConfirmed = (e: Line) => { settled.value = new Set(settled.value).add(e.linkId); loadDrafts() }
 
 // The same glance a result card shows: each form once, with everyone who says it.
-const forms = computed(() => formsOf((word.value?.groups.flatMap(g => g.entries) ?? []).map(e => ({ ...e, needsReview: isDraft(e) }))))
+const forms = computed(() => formsOf((word.value?.groups.flatMap(g => g.entries) ?? []).map(e => ({ ...e, needsReview: claimOf(e).status === 'draft' }))))
 const tagged = computed(() => {
   const seen = new Set<string>()
   const out: { '@value': string, '@language': string }[] = []
@@ -128,7 +136,7 @@ const removeWord = async () => {
     <p v-if="forms.length" class="glance">
       <span>تُقال:</span>
       <template v-for="(f, i) in forms" :key="f.form">
-        <template v-if="i">، </template><span :data-draft="f.draft || undefined" :title="f.draft ? 'لم يتحقق منها متحدّث بعد' : undefined"><a :href="`#entry-${f.entryId}`"><b>{{ shown(f) }}</b></a> <small>{{ f.dialects.join('، ') }}</small></span>
+        <template v-if="i">، </template><span :data-draft="f.draft || undefined" :title="f.draft ? 'مسودة آلية' : undefined"><a :href="`#entry-${f.entryId}`"><b>{{ shown(f) }}</b></a> <small>{{ f.dialects.join('، ') }}</small></span>
       </template>
     </p>
 
@@ -141,7 +149,7 @@ const removeWord = async () => {
       <h2><NuxtLink :to="`/d/${g.slug}`">{{ g.nameAr }}</NuxtLink></h2>
       <dl>
         <div v-for="e in g.entries" :id="`entry-${e.id}`" :key="e.id">
-          <dt :data-draft="isDraft(e) || undefined" :title="isDraft(e) ? 'لم يتحقق منها متحدّث بعد' : undefined">
+          <dt :data-claim="claimOf(e).status">
             <NuxtLink :to="formPath(e.form)"><b :lang="dialectTag(e.dialect.slug)">{{ shown(e) }}</b></NuxtLink>
             <NuxtLink v-if="e.dialect.slug !== g.slug" :to="`/d/${e.dialect.slug}`" rel="tag">{{ e.dialect.nameAr }}</NuxtLink>
           </dt>
@@ -150,7 +158,9 @@ const removeWord = async () => {
               <EntryForm :word-id="word.id" :entry="e" @done="done" @cancel="open = null" />
             </template>
             <template v-else>
-              <ReviewMark v-if="isDraft(e)" :link-id="e.linkId" :my-vote="drafts.get(e.linkId) ?? 0" :dialect="e.dialect" @confirmed="loadDrafts()" />
+              <LineStatus :claim="claimOf(e)" :source="e.source">
+                <ReviewMark v-if="isDraft(e) && !settled.has(e.linkId)" :link-id="e.linkId" :my-vote="drafts.get(e.linkId) ?? 0" :dialect="e.dialect" @confirmed="onConfirmed(e)" />
+              </LineStatus>
               <p v-if="e.spellings?.length" class="spellings"><small>وتُكتب أيضاً: {{ e.spellings.join('، ') }}</small></p>
               <Pronunciation v-if="e.pronunciation" :value="e.pronunciation" />
               <p v-if="e.meaning">{{ e.meaning }}</p>
