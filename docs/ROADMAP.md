@@ -495,6 +495,14 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-28. Sources backfilled (#56, R1.2): `backfill-sources --commit`
+  ran against lahga.fyi and gave all 30,799 open links a source (18 had one
+  already), so no link is left without one. Live lines: Claude 24,352,
+  Wiktionary 2,159, Maknuune 758, ChatGPT 64, Peace Corps Jordan 18,
+  contributors 3, unknown 1. 2,943 links that are in no seed file and no
+  lexicon count as AI; 27 are `unknown` because several files have the
+  form, and only one of them is live (عصفور · palestinian, #9149). The
+  report is in docs/seed/candidates/backfill-sources-2026-12-28.txt, local only.
 - 2026-12-27. Deploys wait for tests (#9) shipped: CI's `deploy` job runs on
   a push to main once `check` passes, asks Coolify's API to deploy (repository
   secret `COOLIFY_TOKEN`, deploy and read only), waits for the build and
