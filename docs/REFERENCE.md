@@ -81,6 +81,19 @@ drafts give them something to correct, and the confirmations are the product.
 12. **Every page stays open to search engines.** Drafts are marked, not
     hidden. Hiding unconfirmed pages would cost most of the little search
     visibility the site has.
+13. **A line from a published lexicon is «موثّقة» at once** (2026-12-28,
+    #57). The lexicon is the citation: Maknuune, Wiktionary and Peace Corps
+    Jordan alike. A cited line carries no draft mark, even when an AI file
+    had it first.
+14. **The thresholds stay as they are** (2026-12-28, #57). Two net weighted
+    votes, or one yes from a dialect expert or staff, confirm a line. A line
+    is disputed at weighted yes ≥ 2 and weighted no ≥ 2. The number of
+    speakers is shown next to «أكّدها متحدثون», so a reader or a machine can
+    judge for itself.
+15. **AI lines nobody confirmed are drafts** (2026-12-28, #57). An AI line
+    with no review mark counted as checked; it now reads «مسودة آلية». The
+    maintainer reading a draft does not confirm it. On the day this was
+    decided, that made about 24,400 of the 27,373 live lines drafts.
 
 ## The claim
 
@@ -231,13 +244,6 @@ tracks A to E.
 
 To settle before or inside the tickets:
 
-- **How many speakers make «أكّدها متحدثون»?** Today two net upvotes clear a
-  draft. A status meant for machines to trust may need more, or a count shown
-  next to it so the reader can judge.
-- **When is a line disputed** rather than simply losing?
-- **Lines with no known source and no mark.** Today everything not marked
-  counts as checked. Filling in sources will show how many of those were
-  drafts after all; they should then read «مسودة آلية».
 - **Examples hang off the entry, not the claim.** When one form has two
   meanings, an example cannot say which one it shows. Citations will sit on
   the claim; whether examples move there too is left open.

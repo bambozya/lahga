@@ -495,6 +495,12 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-28. The three #57 decisions (R1.3) are taken as recommended, and
+  recorded as decisions 13 to 15 in REFERENCE.md: lexicon lines are cited at
+  once; the thresholds stay at two net to confirm and 2+2 to dispute; AI
+  lines nobody confirmed become drafts. Live counts that day: 2,935 lexicon
+  lines, 24,434 AI lines (5,885 marked), 17 lines with any vote, 15 staff
+  confirmations.
 - 2026-12-28. Sources backfilled (#56, R1.2): `backfill-sources --commit`
   ran against lahga.fyi and gave all 30,799 open links a source (18 had one
   already), so no link is left without one. Live lines: Claude 24,352,
