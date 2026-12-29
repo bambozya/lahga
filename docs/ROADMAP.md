@@ -192,9 +192,10 @@ drops under 14 days.
   on the server.
 - **Content-Security-Policy,** report-only first, enforced when the report is
   clean.
-- **Small debts:** `tidy` writes revisions; trigram indexes declared in
-  `schema.ts`; timing-safe token comparison; a password reset ends other
-  sessions; pagination on dialect pages.
+- **Small debts** (pulled into *Now* in the 2026-12-29 review, #12): `tidy`
+  writes revisions; trigram indexes declared in `schema.ts`; timing-safe
+  token comparison; a password reset ends other sessions; pagination on
+  dialect pages.
 
 ### Later, with triggers
 
@@ -255,8 +256,10 @@ months from now.
 
 Goal: every page that exists is complete, and new pages answer real demand.
 The content rule stands: a word earns a page only if dialects say it
-differently, no line repeats the word it hangs under, and nothing is
-AI-written.
+differently, and no line repeats the word it hangs under. «Nothing is
+AI-written» no longer holds: since 2026-12-26 lines start as openly labelled
+AI drafts that speakers correct (docs/REFERENCE.md), and decision 11 there
+stops new drafting waves until correcting is used.
 
 ### Now
 
@@ -350,15 +353,16 @@ four dialects with thousands, no longer shows a full bar above them.
 
 ### Next
 
-**D2. «كيف تقولها في لهجتك؟»** (2 to 3 days). On a word page, a visitor picks
+**D2. «كيف تقولها في لهجتك؟»** (closed in the 2026-12-29 review, #28: it
+continues as part of R2 in docs/REFERENCE.md, guest proposals and «نقول بدلها»). On a word page, a visitor picks
 their dialect once (remembered in the browser). If that dialect has no entry
 for the word, the page asks for it with one field. The form comes first and
 the account second: what they typed is kept through login or registration and
 submitted after. *Done when:* a signed-out stranger can go from a word page to
 a submitted entry without retyping anything.
 
-**D3. The workshop** (3 to 4 days, needs D1 to show there is anyone to use
-it). The Palestinian-only candidates become a queue at a `noindex` page:
+**D3. The workshop** (3 to 4 days; moved to *Later* in the 2026-12-29 review,
+#29, trigger: 20 contributors. D1 showed 2 contributors ever). The Palestinian-only candidates become a queue at a `noindex` page:
 «الفلسطيني يقول كذا، فكيف تقولها أنت؟». A candidate is promoted to a real word
 automatically once it has three different forms from different groups. First,
 filter out the 3,043 candidates whose form equals the headword, which are
@@ -385,12 +389,12 @@ Nothing here is *Now*. The site has enough features for its content.
 
 - **Installable** (half a day): a web manifest and icons, so the daily game
   can sit on a home screen. No service worker yet.
-- **My dialect** (comes with D2): the chosen dialect is listed first on word
-  pages.
+- **My dialect** (closed in the 2026-12-29 review, #35: continues as part of
+  R3 in docs/REFERENCE.md): the chosen dialect is listed first on word pages.
 - **Midnight where you are** (half a day on top of A7): the game rolls over at
   the player's local midnight instead of 02:00 or 03:00 in Cairo and Riyadh.
-  The server accepts today's date plus or minus one. A product decision; see
-  "Needs from you".
+  The server accepts today's date plus or minus one. Decided «not now» in
+  the 2026-12-29 review: moved to *Later*, trigger: players ask (#36).
 - **One spelling per form, following CODA\*** (shipped 2026-11-15 as code; the review pass is content work; two evenings plus a review
   pass over weeks, #46): a one-screen Arabic house-style page with the
   handful of CODA\* rules (etymological ق ث ذ ض ظ, ة kept, clitics attached,
@@ -464,9 +468,10 @@ If a week goes missing, nothing breaks. Pick up the next item in any track.
 2. **Where the uptime check runs.** It must be outside the netcup server. A
    hosted service you are comfortable with, or the smallest VPS elsewhere
    running Uptime Kuma.
-3. **Local midnight for the games:** yes or no.
-4. **The workshop (D3):** whether incomplete words may be shown to visitors at
-   all, even on a page search engines cannot see.
+3. **Local midnight for the games:** not now (2026-12-29 review; #36 waits in
+   *Later* for players to ask).
+4. **The workshop (D3):** decided when D3's trigger fires (2026-12-29 review;
+   #29 waits in *Later* for 20 contributors).
 
 None of these blocks A2 to A8 or Track B.
 
@@ -495,6 +500,29 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-29. First review (#41), three months after the roadmap was written,
+  and without Umami. Figures over the last four weeks:
+  - 7 accounts besides the maintainer's and the site's; 1 new.
+  - 2 contributors ever, with 2 entries; none in the four weeks.
+  - 0 member votes, and 0 guest answers ever.
+  - No flags or proposals.
+  - The miss list was handled once (269 misses, the week of 12-21), not
+    weekly.
+  - 2,311 words: 1,454 without an example, 135 without a definition.
+
+  No *Later* trigger fired. Tracks A, B and D had an empty *Now*.
+  Decisions:
+  - R5 «What machines get» goes into *Now* as an umbrella (#62), to be split
+    into tickets; R2 stays in *Next*.
+  - Small debts (#12) goes into *Now*.
+  - D2 and «My dialect» are closed and continue in R2 and R3 (#28, #35).
+  - D3 moves to *Later*, trigger: 20 contributors (#29).
+  - Local midnight: not now, *Later*, trigger: players ask (#36).
+  - #40 is closed.
+  - Track C's «nothing is AI-written» is retired.
+
+  Credential rotation is due: a quarter has passed. Next review around
+  2027-01-26.
 - 2026-12-29. Status and source on every line shipped (#58, R1.4; 9af08d3,
   8c5b7f4). Word and form pages mark each line with a hollow, full or
   half-filled nuqta and a short label. The source opens in a `<details>`
