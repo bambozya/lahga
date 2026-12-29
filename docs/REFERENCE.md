@@ -107,8 +107,10 @@ drafts give them something to correct, and the confirmations are the product.
     answered both ways.
 19. **The source opens under the status** (2026-12-28, #58). The status
     words open a short panel under the line: the source's name, link and
-    licence, and for an AI draft its month. It uses the browser's own
-    `<details>`, so it works without JavaScript and sits in the cached page.
+    licence, and for an AI draft just «صاغها نموذج لغوي.» (shortened
+    2026-12-29 by the maintainer; the model and month stay in the data
+    export). It uses the browser's own `<details>`, so it works without
+    JavaScript and sits in the cached page.
 
 ## The claim
 

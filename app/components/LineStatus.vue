@@ -23,7 +23,7 @@ const label = computed(() => claimLabel(props.claim, props.source))
       <summary><small>{{ label }}</small></summary>
       <p><small>
         <template v-if="!source">مصدرها غير معروف.</template>
-        <template v-else-if="source.kind === 'model'">صاغها نموذج لغوي ({{ source.name }})، والنموذج لا يذكر من أين أخذها.</template>
+        <template v-else-if="source.kind === 'model'">صاغها نموذج لغوي.</template>
         <template v-else-if="source.kind === 'contributor'">أضافها أحد مساهمي لهجة.</template>
         <template v-else-if="source.kind === 'unknown'">مصدرها غير معروف.</template>
         <template v-else>
