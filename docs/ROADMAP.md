@@ -495,6 +495,15 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-29. Status and source on every line shipped (#58, R1.4; 9af08d3,
+  8c5b7f4). Word and form pages mark each line with a hollow, full or
+  half-filled nuqta and a short label. The source opens in a `<details>`
+  under the label; for an AI draft it reads «صاغها نموذج لغوي.», shortened
+  by the maintainer. Fixed on the way: Nuxt fetched a `_payload.json` for
+  cached pages at a double-encoded Arabic address, which 404'd. Pages then
+  hydrated without their data, and the yes/no question never appeared on a
+  word page opened directly. `payloadExtraction` is now off. With #55 to #59
+  done, R1 is finished.
 - 2026-12-28. The #58 decisions (R1.4) are taken as recommended, and recorded
   as decisions 16 to 19 in REFERENCE.md: the ticket's wording for the
   statuses; drafts stay quiet while checked lines are labelled; a
