@@ -288,9 +288,19 @@ answers, 274 spellings written to the live site, 177 forms on the keep list
 before applying. 127 flags are left. 7 are forms the reviewer could not
 settle («گطف»، «دنگة»، «لوگي»، «ينگ»، «يگمبز»، «گرنة»، «يگدم»), now for a
 person too. 120 are for a person: the 70 on cited or confirmed lines, 39
-merges where the dialect already has the new spelling (check «ديب»/«ذيب»,
-jackal or wolf, before merging), and a few forms whose harakat or shadda
-must be redone by hand. Left: that person part, on the word pages.
+merges where the dialect already has the new spelling, and a few forms whose
+harakat or shadda must be redone by hand. Left: that person part, on the word
+pages.
+
+*C6.1 (#70). Link an entry to another word, and fold a duplicate into it.* Of
+the 39 merges, 25 are two entries under the same word, 11 are the same
+dialect word under two headwords, and 3 are homographs that stay apart. The
+import already links one entry to several words; a person cannot. #70 lets
+the add form link an existing entry instead of making a new one, and adds a
+fold for admins and moderators. The fold moves the duplicate's links and
+examples (votes, draft marks and `/c/<id>` survive), puts its spelling under
+«كتابات أخرى», and retires it. *Done when:* each of the 39 settles in one step
+on the word page.
 
 ### Next
 
@@ -525,6 +535,10 @@ Newest first. One line each.
   reviewer cut a phrase, added an article, turned «گتلك» into «قتلك», swapped
   a /g/ from ج for the Standard Arabic word, or named a root its own spelling
   contradicted («يگدم», from قضم, written يقدم).
+- 2026-12-30. #70 joins C6 as C6.1: link an existing entry to another word
+  and fold a duplicate entry into it, so the 39 spelling merges are one step
+  each. Homographs stay two entries, and `coda:apply` never folds on its
+  own.
 - 2026-12-30. CODA\* spelling (#46) is back in *Now* the same day, as C6 in
   Track C, restated. A re-run on the live export finds 556 flags on 537
   forms. The 486 on AI drafts go to the model reviewer in batches; what it

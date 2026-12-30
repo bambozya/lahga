@@ -104,6 +104,8 @@ useSeo({
 const kindLabel = { word: '', phrase: 'عبارة', proverb: 'مثل شعبي' } as const
 const site = useRuntimeConfig().public.siteUrl.replace(/\/$/, '')
 const mine = (createdBy: number | null | undefined) => loggedIn.value && (user.value?.id === createdBy || user.value?.role === 'admin')
+// Admins and moderators fold one entry into another of its dialect (#70).
+const staff = computed(() => user.value?.role === 'admin' || user.value?.role === 'moderator')
 
 // Which inline form is open: one at a time keeps the page calm.
 const open = ref<string | null>(null)
@@ -165,6 +167,9 @@ const removeWord = async () => {
             <template v-if="open === `entry-${e.id}`">
               <EntryForm :word-id="word.id" :entry="e" @done="done" @cancel="open = null" />
             </template>
+            <template v-else-if="open === `fold-${e.id}`">
+              <FoldForm :entry="e" @done="done" @cancel="open = null" />
+            </template>
             <template v-else>
               <LineStatus :claim="claimOf(e)" :source="e.source" :cite="{ url: e.url, form: e.form, dialect: e.dialect.nameAr, headword: word.headword }">
                 <ReviewMark v-if="isDraft(e) && !settled.has(e.linkId)" :link-id="e.linkId" :my-vote="drafts.get(e.linkId) ?? 0" :dialect="e.dialect" @confirmed="onConfirmed(e)" />
@@ -189,6 +194,7 @@ const removeWord = async () => {
                 <template v-if="e.author">أضافها <NuxtLink :to="`/u/${e.author.id}`">{{ e.author.displayName }}</NuxtLink></template>
                 <template v-if="mine(e.createdBy)"> · <button type="button" class="link" :aria-expanded="open === `entry-${e.id}`" @click="toggle(`entry-${e.id}`)">تعديل</button> · <button type="button" class="link" @click="remove('entries', e.id, 'المدخل')">حذف</button></template>
                 <template v-if="loggedIn && user?.emailVerified"> · <button type="button" class="link" :aria-expanded="open === `add-example-${e.id}`" @click="toggle(`add-example-${e.id}`)">أضف مثالاً</button></template>
+                <template v-if="staff"> · <button type="button" class="link" :aria-expanded="open === `fold-${e.id}`" @click="toggle(`fold-${e.id}`)">دمج</button></template>
               </small></p>
               <ExampleForm v-if="open === `add-example-${e.id}`" :entry-id="e.id" @done="done" @cancel="open = null" />
               <FlagButton target-type="entry" :target-id="e.id" />

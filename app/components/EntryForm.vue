@@ -24,14 +24,31 @@ const form = reactive({
   exampleGloss: '',
   reason: '',
 })
+// The dialect already has this form under other words (#70): the person says
+// whether it is the same word (one entry, linked here too) or another one.
+type Existing = { id: number, form: string, words: { slug: string | null, headword: string }[] }
+const existing = ref<Existing[] | null>(null)
+const choice = ref<{ link?: number, separate?: boolean }>({})
+watch(() => [form.form, form.dialect], () => { existing.value = null; choice.value = {} })
+const choose = (c: { link?: number, separate?: boolean }) => { choice.value = c; run() }
+
 const { busy, error, run } = useForm(async () => {
   if (props.entry) {
     await $fetch(`/api/entries/${props.entry.id}`, { method: 'PATCH', body: { dialect: form.dialect, form: form.form, pronunciation: form.pronunciation, spellings: splitSpellings(form.spellings), meaning: form.meaning, notes: form.notes, reason: form.reason } })
   } else {
-    await $fetch('/api/entries', { method: 'POST', body: {
-      wordId: props.wordId, dialect: form.dialect, form: form.form, pronunciation: form.pronunciation, spellings: splitSpellings(form.spellings), meaning: form.meaning, notes: form.notes,
-      example: form.exampleText.trim() ? { text: form.exampleText, gloss: form.exampleGloss } : undefined,
-    } })
+    try {
+      await $fetch('/api/entries', { method: 'POST', body: {
+        wordId: props.wordId, dialect: form.dialect, form: form.form, pronunciation: form.pronunciation, spellings: splitSpellings(form.spellings), meaning: form.meaning, notes: form.notes,
+        example: form.exampleText.trim() ? { text: form.exampleText, gloss: form.exampleGloss } : undefined,
+        ...choice.value,
+      } })
+    }
+    catch (e: any) {
+      const found = e?.data?.data?.existing as Existing[] | undefined
+      if (!found?.length) throw e
+      existing.value = found
+      return
+    }
   }
   emit('done')
 })
@@ -85,7 +102,17 @@ const { busy, error, run } = useForm(async () => {
         <label :for="`${uid}-reason`">سبب التعديل <small>(اختياري)</small></label>
         <input :id="`${uid}-reason`" v-model="form.reason" maxlength="200" />
       </p>
-      <p><button type="submit">{{ entry ? 'حفظ' : 'إضافة' }}</button> <button type="button" @click="emit('cancel')">إلغاء</button></p>
+      <div v-if="existing" role="group" :aria-labelledby="`${uid}-existing`">
+        <p :id="`${uid}-existing`"><b>لهذه اللهجة هذا الشكل بالفعل تحت كلمة أخرى.</b> هل هو الكلمة نفسها؟</p>
+        <p v-for="x in existing" :key="x.id">
+          «{{ x.form }}» تحت
+          <template v-for="(w, i) in x.words" :key="i"><template v-if="i">، </template><NuxtLink :to="`/w/${w.slug}`" target="_blank">{{ w.headword }}</NuxtLink></template>
+          <br><button type="button" @click="choose({ link: x.id })">نعم، اربطه بهذه الكلمة أيضاً</button>
+        </p>
+        <p><button type="button" @click="choose({ separate: true })">لا، كلمة أخرى تُكتب مثله</button> <button type="button" @click="emit('cancel')">إلغاء</button></p>
+        <p><small>إن ربطته بقي مدخلاً واحداً تحت الكلمتين، بنطقه ومعناه وكتاباته الأخرى كما هي، ويُضاف إليه مثالك إن كتبته. وما كتبته هنا في الحقول الأخرى لا يُحفظ.</small></p>
+      </div>
+      <p v-else><button type="submit">{{ entry ? 'حفظ' : 'إضافة' }}</button> <button type="button" @click="emit('cancel')">إلغاء</button></p>
     </fieldset>
   </form>
 </template>
