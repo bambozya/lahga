@@ -111,6 +111,28 @@ drafts give them something to correct, and the confirmations are the product.
     2026-12-29 by the maintainer; the model and month stay in the data
     export). It uses the browser's own `<details>`, so it works without
     JavaScript and sits in the cached page.
+20. **Lines go into the JSON-LD as schema.org `Claim` objects** (2026-12-29,
+    #62). Each line is a `Claim`:
+    - `creativeWorkStatus` holds the status: draft, confirmed, cited or
+      disputed.
+    - `isBasedOn` and `license` hold the source.
+    - An `AgreeAction` counter holds the number of speakers.
+    - The address is `/c/<id>`.
+
+    The word page's `DefinedTerm` stays alongside, so what search engines
+    already read does not change.
+21. **Each line has a permanent address, `/c/<id>`** (2026-12-29, #62). The
+    id is the link's. It redirects to the word page at that line's anchor, so
+    it keeps working when a slug changes or two words merge. It is not a page
+    of its own.
+22. **«استشهد» gives an Arabic line and BibTeX** (2026-12-29, #62), for a
+    line or a page. The Arabic sentence names the form, the dialect, the
+    meaning, the status, «لهجة، معجم اللهجات العربية», the address and the
+    access date. BibTeX is for researchers.
+23. **The read API is what already exists, documented** (2026-12-29, #62). A
+    page at /api lists `/api/words/<slug>`, `/api/forms/<slug>`,
+    `/api/dialects/<slug>` and the export files, with the fields promised to
+    stay. There are no new endpoints until someone asks.
 
 ## The claim
 

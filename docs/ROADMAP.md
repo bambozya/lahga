@@ -500,6 +500,17 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-29. The #62 decisions (R5) are taken and recorded as decisions 20
+  to 23 in REFERENCE.md:
+  - Lines go into the JSON-LD as schema.org `Claim` objects (the
+    maintainer's choice over a `DefinedTerm` per line), beside the existing
+    `DefinedTerm`.
+  - Each line has a permanent address, `/c/<id>`, that redirects to its
+    anchor.
+  - «استشهد» gives an Arabic line and BibTeX.
+  - The read API is the existing endpoints, documented.
+
+  #62 is split into #63 to #67.
 - 2026-12-29. First review (#41), three months after the roadmap was written,
   and without Umami. Figures over the last four weeks:
   - 7 accounts besides the maintainer's and the site's; 1 new.
