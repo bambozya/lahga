@@ -395,8 +395,8 @@ Nothing here is *Now*. The site has enough features for its content.
   the player's local midnight instead of 02:00 or 03:00 in Cairo and Riyadh.
   The server accepts today's date plus or minus one. Decided «not now» in
   the 2026-12-29 review: moved to *Later*, trigger: players ask (#36).
-- **One spelling per form, following CODA\*** (shipped 2026-11-15 as code; the review pass is content work; two evenings plus a review
-  pass over weeks, #46): a one-screen Arabic house-style page with the
+- **One spelling per form, following CODA\*** (shipped 2026-11-15 as code; the review pass over 477 flagged forms is
+  paused since 2026-12-30 and waits in *Later*, #46): a one-screen Arabic house-style page with the
   handful of CODA\* rules (etymological ق ث ذ ض ظ, ة kept, clitics attached,
   dialect letters only where no etymological letter exists), the main form
   made canonical, and a script that flags the existing forms that break the
@@ -500,6 +500,14 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-30. C1 (#22) restated for the 2,311-word site:
+  - Definitions for the 135 words that have none.
+  - The proverbs marked.
+  - `check-variety` run on the live export.
+
+  Examples move to C3 (#24), since examples are never invented. CODA\*
+  spelling (#46) is paused by the maintainer and moves to *Later*. Its code
+  is live, but the review pass over 477 flagged forms has not started.
 - 2026-12-30. The cite button is «المرجع», not «استشهد», which also reads as
   martyrdom (decision 22, #65).
 - 2026-12-30. R5.1 (#63) shipped through #68, an outside contribution: a
