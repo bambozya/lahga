@@ -44,11 +44,12 @@ useSeo({
     return [{
       '@context': 'https://schema.org',
       '@type': 'DefinedTerm',
-      name: p.form,
+      // The dialect's tag on the name itself, as the word page tags its
+      // forms: schema.org has no inLanguage on a DefinedTerm.
+      name: { '@value': p.form, '@language': lang.value },
       description: heads.value.join('، '),
-      inLanguage: lang.value,
       url: `https://lahga.fyi/f/${p.slug}`,
-      inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'لهجة، معجم اللهجات العربية', url: 'https://lahga.fyi', license: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'لهجة، معجم اللهجات العربية', url: 'https://lahga.fyi', license: 'https://creativecommons.org/licenses/by-sa/4.0/', inLanguage: 'ar' },
     }, ...(claims ? [claims] : [])]
   },
   image: () => page.value ? `/og/w/${page.value.senses[0]!.word.id}.png` : undefined,

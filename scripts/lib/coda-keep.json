@@ -1,1 +1,1129 @@
-[]
+[
+ {
+  "dialect": "algerian",
+  "form": "أڭرافوز",
+  "rule": "gaf",
+  "why": "أڭرافوز من الفرنسية agrafeuse",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "الباگاج",
+  "rule": "gaf",
+  "why": "الباگاج من الفرنسية bagage",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "الگارسون",
+  "rule": "gaf",
+  "why": "الگارسون من الفرنسية garçon",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "الگارو",
+  "rule": "gaf",
+  "why": "الگارو من أصل أجنبي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "الگري",
+  "rule": "gaf",
+  "why": "الگري من الفرنسية gris",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "بالضبط",
+  "rule": "etymological",
+  "why": "بالضبط من ضبط بالضاد، وليس من ظ",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "خليه",
+  "rule": "taa-marbuta",
+  "why": "خليه ضمير متصل، والهاء أصلية وليست تاء مربوطة",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "سكر گلاصي",
+  "rule": "gaf",
+  "why": "گلاصي من الفرنسية glacé",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "فورڭون",
+  "rule": "gaf",
+  "why": "فورڭون من الفرنسية fourgon",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "كارط گريز",
+  "rule": "gaf",
+  "why": "گريز من الفرنسية grise",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "ڭاراج",
+  "rule": "gaf",
+  "why": "ڭاراج من الفرنسية garage",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "ڭازوز",
+  "rule": "gaf",
+  "why": "ڭازوز من الفرنسية gazeuse",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "ڭان",
+  "rule": "gaf",
+  "why": "ڭان من الفرنسية gant",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "ڭاوري",
+  "rule": "gaf",
+  "why": "ڭاوري من أصل غير عربي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "ڭروب",
+  "rule": "gaf",
+  "why": "ڭروب من الفرنسية groupe",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "گاطو",
+  "rule": "gaf",
+  "why": "گاطو من الفرنسية gâteau",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "گري",
+  "rule": "gaf",
+  "why": "گري من الفرنسية grue",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "گصبة",
+  "rule": "gaf",
+  "why": "گصبة من أصل غير عربي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "گودرون",
+  "rule": "gaf",
+  "why": "گودرون من الفرنسية goudron",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "گيد",
+  "rule": "gaf",
+  "why": "گيد من الفرنسية guide",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "گيشي",
+  "rule": "gaf",
+  "why": "گيشي من الفرنسية guichet",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "لاگار",
+  "rule": "gaf",
+  "why": "لاگار من الفرنسية gare",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "لاگارونتي",
+  "rule": "gaf",
+  "why": "لاگارونتي من الفرنسية la garantie",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "لاگريب",
+  "rule": "gaf",
+  "why": "لاگريب من الفرنسية grippe",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "لانڭوست",
+  "rule": "gaf",
+  "why": "لانڭوست من الفرنسية langouste",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "ميگو",
+  "rule": "gaf",
+  "why": "ميگو من الفرنسية mégot",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "يتبهدل",
+  "rule": "etymological",
+  "why": "يتبهدل من البهدلة، وليس من الإهانة أو جذر بهذل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
+  "form": "يگدم",
+  "rule": "gaf",
+  "why": "يگدم من جذر گدم، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "egyptian",
+  "form": "بعد الضهر",
+  "rule": "etymological",
+  "why": "الضهر من ظهر، لكن الضاد أصلية في التعبير الدارج",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "egyptian",
+  "form": "تعلب",
+  "rule": "etymological",
+  "why": "اللفظ الدارج من تعلب، وليس ثعلب",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "egyptian",
+  "form": "تنضيف",
+  "rule": "etymological",
+  "why": "تنضيف من نظّف، وليس من تنظيف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "egyptian",
+  "form": "دي",
+  "rule": "etymological",
+  "why": "دي من أصل مختلف، وليست نطقاً للكلمة ذي",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "egyptian",
+  "form": "ديب",
+  "rule": "etymological",
+  "why": "ديب من أصل ذئب مع تطور صوتي، وتحتاج مراجعة الأصل المعجمي",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "egyptian",
+  "form": "كده",
+  "rule": "etymological",
+  "why": "كده من تركيب كذا مع تطور صوتي، وليست كذا مباشرة",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "egyptian",
+  "form": "مبهدل",
+  "rule": "etymological",
+  "why": "مبهدل من البهدلة، وليس من بهذل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "egyptian",
+  "form": "نضارة",
+  "rule": "etymological",
+  "why": "نضارة كلمة مختلفة تعني البهاء أو الإشراق",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "egyptian",
+  "form": "يبعتر",
+  "rule": "etymological",
+  "why": "يبعتر من بعثر مع إبدال الثاء تاء في النطق",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "egyptian",
+  "form": "ينضف",
+  "rule": "etymological",
+  "why": "ينضف من نضّف في الاستعمال الدارج",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "gulf",
+  "form": "بالضبط",
+  "rule": "etymological",
+  "why": "بالضبط من ضبط بالضاد",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "gulf",
+  "form": "توه",
+  "rule": "taa-marbuta",
+  "why": "توه، الهاء أصلية في التعبير الخليجي",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "gulf",
+  "form": "شحاد",
+  "rule": "etymological",
+  "why": "شحاد من جذر شحد، وليس شحاذ",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "gulf",
+  "form": "گريب",
+  "rule": "gaf",
+  "why": "گريب من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "gulf",
+  "form": "گلوب",
+  "rule": "gaf",
+  "why": "گلوب من أصل أجنبي، وليس من قلوب",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "gulf",
+  "form": "مبهدل",
+  "rule": "etymological",
+  "why": "مبهدل من البهدلة",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "hassaniya",
+  "form": "الناموسه",
+  "rule": "taa-marbuta",
+  "why": "الناموسة من ناموس، وليست من بعوضة",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "hassaniya",
+  "form": "يعگل",
+  "rule": "gaf",
+  "why": "يعگل من عگَل في الاستعمال الحسّاني، وليس من عقل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "hassaniya",
+  "form": "يوگف",
+  "rule": "gaf",
+  "why": "يوگف من وقف، وليس من قاف أصلية",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "hejazi",
+  "form": "دا",
+  "rule": "etymological",
+  "why": "دا صيغة إشارية حجازية مستقلة، وليست حذفاً صوتياً للذال من ذا",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "hejazi",
+  "form": "دي",
+  "rule": "etymological",
+  "why": "دي صيغة إشارية حجازية مستقلة، وليست ذي",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "hejazi",
+  "form": "كده",
+  "rule": "etymological",
+  "why": "كده صيغة دارجة مستقلة، وليست كذا",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "hejazi",
+  "form": "نضارة",
+  "rule": "etymological",
+  "why": "نضارة تعني الجمال أو الإشراق، أما نظارة فهي النظارات",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "الگاع تزلگ",
+  "rule": "gaf",
+  "why": "الگاع من أصل عراقي، وليس من القاع",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "أنگر",
+  "rule": "gaf",
+  "why": "أنگر من أصل أجنبي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "باگة",
+  "rule": "gaf",
+  "why": "باگة من أصل أجنبي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "باگلة",
+  "rule": "gaf",
+  "why": "باگلة من أصل فارسي باقلا",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "بالضبط",
+  "rule": "etymological",
+  "why": "بالضبط من ضبط بالضاد",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "بهدلة",
+  "rule": "etymological",
+  "why": "بهدلة من جذر بهدل، وليس بهذل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "چنگال",
+  "rule": "gaf",
+  "why": "چنگال من أصل فارسي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "دوشگ",
+  "rule": "gaf",
+  "why": "دوشگ من أصل فارسي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "روگ",
+  "rule": "gaf",
+  "why": "روگ من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "ريوگ",
+  "rule": "gaf",
+  "why": "ريوگ من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "زرگة",
+  "rule": "gaf",
+  "why": "زرگة من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "سگنال",
+  "rule": "gaf",
+  "why": "سگنال من أصل أجنبي signal",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "صدگ أحچي",
+  "rule": "gaf",
+  "why": "صدگ من أصل صدق مع تطور صوتي للقاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "ڭير",
+  "rule": "gaf",
+  "why": "ڭير من أصل أجنبي gear، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "گاع",
+  "rule": "gaf",
+  "why": "گاع من أصل عراقي بمعنى الأرض، وليس من قاع",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "گراج",
+  "rule": "gaf",
+  "why": "گراج من أصل أجنبي garage",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "گرنتي",
+  "rule": "gaf",
+  "why": "گرنتي من أصل أجنبي guarantee",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "گلاص",
+  "rule": "gaf",
+  "why": "گلاص من أصل أجنبي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "گلدان",
+  "rule": "gaf",
+  "why": "گلدان من أصل فارسي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "گلوب",
+  "rule": "gaf",
+  "why": "گلوب من أصل أجنبي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "گونية",
+  "rule": "gaf",
+  "why": "گونية من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "گيزر",
+  "rule": "gaf",
+  "why": "گيزر من أصل أجنبي geyser",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "لگطة",
+  "rule": "gaf",
+  "why": "لگطة من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "لگن",
+  "rule": "gaf",
+  "why": "لگن من أصل فارسي لگن",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "لنگات",
+  "rule": "gaf",
+  "why": "لنگات من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "منگلة بخور",
+  "rule": "gaf",
+  "why": "منگلة من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "نارگيلة",
+  "rule": "gaf",
+  "why": "نارگيلة من أصل فارسي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "باگر",
+  "rule": "gaf",
+  "why": "باگر من أصل أجنبي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "بعد الضهر",
+  "rule": "etymological",
+  "why": "الضهر من ظهر، والضاد أصلية",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "بهدلة",
+  "rule": "etymological",
+  "why": "بهدلة من جذر بهدل، وليس بهذل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "تخين",
+  "rule": "etymological",
+  "why": "تخين من جذر تخن، وليس من ثخن",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "تعلب",
+  "rule": "etymological",
+  "why": "اللفظ الدارج من تعلب، وليس ثعلب",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "خليه",
+  "rule": "taa-marbuta",
+  "why": "خليه، الهاء ضمير متصل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "دان",
+  "rule": "etymological",
+  "why": "الكلمة الدارجة من أصل مختلف عن أذن",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "ضهر",
+  "rule": "etymological",
+  "why": "ضهر بمعنى الواسطة من جذر مختلف، وليس ظهر",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "مبهدل",
+  "rule": "etymological",
+  "why": "مبهدل من البهدلة، وليس من بهذل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "يتبهدل",
+  "rule": "etymological",
+  "why": "يتبهدل من البهدلة",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "levantine",
+  "form": "ينضف",
+  "rule": "etymological",
+  "why": "ينضف من نضّف في الاستعمال الدارج",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "libyan",
+  "form": "بالضبط",
+  "rule": "etymological",
+  "why": "بالضبط من ضبط بالضاد",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "libyan",
+  "form": "توه",
+  "rule": "taa-marbuta",
+  "why": "توه، الهاء أصلية في التعبير المغربي",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "libyan",
+  "form": "خليه",
+  "rule": "taa-marbuta",
+  "why": "خليه، الهاء ضمير متصل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "libyan",
+  "form": "نضارة",
+  "rule": "etymological",
+  "why": "نضارة كلمة مختلفة عن نظارات",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "أڭرافوز",
+  "rule": "gaf",
+  "why": "أڭرافوز من الفرنسية agrafeuse",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "الباگاج",
+  "rule": "gaf",
+  "why": "الباگاج من الفرنسية bagage",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "الحريگ",
+  "rule": "gaf",
+  "why": "الحريگ من حرق، والقاف ليست أصلية",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "الدبانة",
+  "rule": "etymological",
+  "why": "الذال أصلية والتاء المربوطة أصلية",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "الگارسون",
+  "rule": "gaf",
+  "why": "الگارسون من الفرنسية garçon",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "الگارو",
+  "rule": "gaf",
+  "why": "الگارو من أصل أجنبي",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "الگري",
+  "rule": "gaf",
+  "why": "الگري من الفرنسية gris",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "خليه",
+  "rule": "taa-marbuta",
+  "why": "خليه، الهاء ضمير متصل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "دراري",
+  "rule": "etymological",
+  "why": "دراري من أصل مختلف عن ذراري، وليس إبدالاً للذال",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "سكر گلاصي",
+  "rule": "gaf",
+  "why": "گلاصي من الفرنسية glacé",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "عڭوزتي",
+  "rule": "gaf",
+  "why": "عڭوزتي من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "كارط گريز",
+  "rule": "gaf",
+  "why": "گريز من الفرنسية grise",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "ڭاراج",
+  "rule": "gaf",
+  "why": "ڭاراج من الفرنسية garage",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "ڭان",
+  "rule": "gaf",
+  "why": "ڭان من الفرنسية gant",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "ڭاوري",
+  "rule": "gaf",
+  "why": "ڭاوري من أصل غير عربي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "ڭروب",
+  "rule": "gaf",
+  "why": "ڭروب من الفرنسية groupe",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "گازوال",
+  "rule": "gaf",
+  "why": "گازوال من الفرنسية gasoil",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "گاطو",
+  "rule": "gaf",
+  "why": "گاطو من الفرنسية gâteau",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "گرگاع",
+  "rule": "gaf",
+  "why": "گرگاع من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "گودرون",
+  "rule": "gaf",
+  "why": "گودرون من الفرنسية goudron",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "گيد",
+  "rule": "gaf",
+  "why": "گيد من الفرنسية guide",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "گيشي",
+  "rule": "gaf",
+  "why": "گيشي من الفرنسية guichet",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "لاگار",
+  "rule": "gaf",
+  "why": "لاگار من الفرنسية gare",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "لاگارونتي",
+  "rule": "gaf",
+  "why": "لاگارونتي من الفرنسية la garantie",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "لاگريب",
+  "rule": "gaf",
+  "why": "لاگريب من الفرنسية grippe",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "لانڭوست",
+  "rule": "gaf",
+  "why": "لانڭوست من الفرنسية langouste",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "لحم البگري",
+  "rule": "gaf",
+  "why": "البگري من أصل غير ق، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "مانگا",
+  "rule": "gaf",
+  "why": "مانگا من أصل أجنبي mango",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "ميگو",
+  "rule": "gaf",
+  "why": "ميگو من الفرنسية mégot",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "يتبهدل",
+  "rule": "etymological",
+  "why": "يتبهدل من البهدلة",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "يلهت",
+  "rule": "etymological",
+  "why": "يلهت من لهث مع إبدال الثاء تاء في النطق",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "najdi",
+  "form": "بالضبط",
+  "rule": "etymological",
+  "why": "بالضبط من ضبط بالضاد",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "najdi",
+  "form": "توه",
+  "rule": "taa-marbuta",
+  "why": "توه، الهاء أصلية",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "palestinian",
+  "form": "حفاضة",
+  "rule": "etymological",
+  "why": "حفاض من حفظ، وليس حفاظ",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "تخين",
+  "rule": "etymological",
+  "why": "تخين من جذر تخن، وليس ثخن",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "حفاضة",
+  "rule": "etymological",
+  "why": "حفاض من حفظ، وليس حفاظ",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "دا",
+  "rule": "etymological",
+  "why": "دا صيغة إشارية سودانية مستقلة، وليست ذا",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "دي",
+  "rule": "etymological",
+  "why": "دي صيغة إشارية سودانية مستقلة، وليست ذي",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "عشان كده",
+  "rule": "etymological",
+  "why": "كده صيغة دارجة مستقلة، وليست كذا",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "كده",
+  "rule": "etymological",
+  "why": "كده صيغة دارجة مستقلة، وليست كذا",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "لسه",
+  "rule": "taa-marbuta",
+  "why": "لسه تنتهي بهاء أصلية، وليست تاء مربوطة",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "نضارة",
+  "rule": "etymological",
+  "why": "نضارة كلمة مختلفة عن نظارة",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "وكدا",
+  "rule": "etymological",
+  "why": "كدا صيغة دارجة مستقلة، وليست كذا",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "يتبهدل",
+  "rule": "etymological",
+  "why": "يتبهدل من البهدلة، وليس من بهذل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "sudanese",
+  "form": "ينضف",
+  "rule": "etymological",
+  "why": "ينضف من نضّف في الاستعمال الدارج",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "أڭرافوز",
+  "rule": "gaf",
+  "why": "أڭرافوز من الفرنسية agrafeuse",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "الباگاج",
+  "rule": "gaf",
+  "why": "الباگاج من الفرنسية bagage",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "الگري",
+  "rule": "gaf",
+  "why": "الگري من الفرنسية gris",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "باگة",
+  "rule": "gaf",
+  "why": "باگة من أصل أجنبي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "خليه",
+  "rule": "taa-marbuta",
+  "why": "خليه، الهاء ضمير متصل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "كارط گريز",
+  "rule": "gaf",
+  "why": "گريز من الفرنسية grise",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "ڭاراج",
+  "rule": "gaf",
+  "why": "ڭاراج من الفرنسية garage",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "ڭازوز",
+  "rule": "gaf",
+  "why": "ڭازوز من أصل أجنبي",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "ڭان",
+  "rule": "gaf",
+  "why": "ڭان من الفرنسية gant",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "ڭاوري",
+  "rule": "gaf",
+  "why": "ڭاوري من أصل غير عربي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "ڭروب",
+  "rule": "gaf",
+  "why": "ڭروب من الفرنسية groupe",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "گارنتي",
+  "rule": "gaf",
+  "why": "گارنتي من الفرنسية garantie",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "گري",
+  "rule": "gaf",
+  "why": "گري من الفرنسية grue",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "گودرون",
+  "rule": "gaf",
+  "why": "گودرون من الفرنسية goudron",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "گيد",
+  "rule": "gaf",
+  "why": "گيد من الفرنسية guide",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "گيشي",
+  "rule": "gaf",
+  "why": "گيشي من الفرنسية guichet",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "لاگار",
+  "rule": "gaf",
+  "why": "لاگار من الفرنسية gare",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "لاگريب",
+  "rule": "gaf",
+  "why": "لاگريب من الفرنسية grippe",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "لانڭوست",
+  "rule": "gaf",
+  "why": "لانڭوست من الفرنسية langouste",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "مبهدل",
+  "rule": "etymological",
+  "why": "مبهدل من البهدلة، وليس من بهذل",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "ميگو",
+  "rule": "gaf",
+  "why": "ميگو من الفرنسية mégot",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "yemeni",
+  "form": "إيوه",
+  "rule": "taa-marbuta",
+  "why": "إيوه تنتهي بهاء أصلية في الصيغة اليمنية",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "yemeni",
+  "form": "بالضبط",
+  "rule": "etymological",
+  "why": "بالضبط من ضبط بالضاد",
+  "at": "2026-12-30"
+ }
+]

@@ -22,6 +22,14 @@ onMounted(() => { today.value = dayOf(new Date()); ready.value = true })
 const day = computed(() => new Date(...today.value))
 const text = computed(() => props.line ? lineCitation(props.line, day.value) : pageCitation(props.page!, day.value))
 const bib = computed(() => props.line ? lineBibtex(props.line, day.value) : pageBibtex(props.page!, day.value))
+// The address shown left to right in the Arabic sentence: unisolated, one
+// with an Arabic word in it (/w/نافذة) came out as «نافذة/https://lahga.fyi/w».
+// Only the display: what is copied is `text`, unchanged.
+const parts = computed((): [string, string, string] => {
+  const url = props.line?.url ?? props.page!.url
+  const at = text.value.indexOf(url)
+  return at < 0 ? [text.value, '', ''] : [text.value.slice(0, at), url, text.value.slice(at + url.length)]
+})
 
 const copied = ref<'text' | 'bib' | null>(null)
 const textEl = ref<HTMLElement>()
@@ -43,7 +51,7 @@ async function copy(which: 'text' | 'bib') {
 <template>
   <details class="cite">
     <summary><small>المرجع</small></summary>
-    <p ref="textEl" class="copyable">{{ text }}</p>
+    <p ref="textEl" class="copyable">{{ parts[0] }}<bdi v-if="parts[1]" dir="ltr">{{ parts[1] }}</bdi>{{ parts[2] }}</p>
     <p v-if="ready"><small><button type="button" class="link" @click="copy('text')">انسخ</button> <span aria-live="polite">{{ copied === 'text' ? 'نُسخ' : '' }}</span></small></p>
     <pre ref="bibEl" class="copyable" dir="ltr">{{ bib }}</pre>
     <p v-if="ready"><small><button type="button" class="link" @click="copy('bib')">انسخ BibTeX</button> <span aria-live="polite">{{ copied === 'bib' ? 'نُسخ' : '' }}</span></small></p>

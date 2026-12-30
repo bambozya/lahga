@@ -80,9 +80,11 @@ useSeo({
       '@id': term.url,
       name: word.value.headword,
       description: word.value.definition,
-      inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'لهجة، معجم اللهجات العربية', url: 'https://lahga.fyi', license: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      // inLanguage sits on the set, a CreativeWork: schema.org has none on a
+      // DefinedTerm, and the validator warned once per line (each Claim's
+      // `about` is this node).
+      inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'لهجة، معجم اللهجات العربية', url: 'https://lahga.fyi', license: 'https://creativecommons.org/licenses/by-sa/4.0/', inLanguage: 'ar' },
       url: term.url,
-      inLanguage: 'ar',
       // Each form once per dialect, tagged with that dialect's BCP-47 code
       // (shared/utils/dialectTags.ts), so a machine reading this knows إزيك
       // is Egyptian without parsing the Arabic name next to it.
