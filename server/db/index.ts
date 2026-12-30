@@ -6,7 +6,7 @@ import { resolve } from 'node:path'
 import { createError } from 'h3'
 import * as schema from './schema'
 import { seedIfEmpty, ensureDevAdmin } from './seed'
-import { backfillWordSlugs } from './backfill'
+import { backfillMergedInto, backfillWordSlugs } from './backfill'
 
 // Typed as the Postgres flavour; the PGlite handle has the same API and is cast to it,
 // which keeps query builders (insert().returning(), transactions) typed as one thing.
@@ -64,6 +64,7 @@ async function connect(): Promise<Db> {
         await migratePg(db, { migrationsFolder: resolve(process.cwd(), 'drizzle') })
         await seedIfEmpty(db)
         await backfillWordSlugs(db)
+        await backfillMergedInto(db)
       } finally {
         await lock`select pg_advisory_unlock(${MIGRATION_LOCK})`.catch(() => {})
         lock.release()
@@ -89,6 +90,7 @@ async function connect(): Promise<Db> {
     await migratePglite(db as any, { migrationsFolder: resolve(process.cwd(), 'drizzle') })
     await seedIfEmpty(db)
     await backfillWordSlugs(db)
+    await backfillMergedInto(db)
     await ensureDevAdmin(db)
     return db
   } catch (e) {

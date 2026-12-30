@@ -500,6 +500,10 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-30. R5.1 (#63) shipped through #68, an outside contribution: a
+  line's `/c/<id>` follows its word through a slug reset or a merge, and
+  `words.merged_into` records where a merged word went. #69 joins R5 in
+  *Now*: backfill `merged_into` for the merges made before #68.
 - 2026-12-29. The #62 decisions (R5) are taken and recorded as decisions 20
   to 23 in REFERENCE.md:
   - Lines go into the JSON-LD as schema.org `Claim` objects (the
