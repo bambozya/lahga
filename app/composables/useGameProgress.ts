@@ -1,7 +1,9 @@
-// Imported by path rather than auto-imported, so tests/unit can load this file.
+// Imported explicitly rather than auto-imported, so tests/unit can load this
+// file. shared/ only through the ~~ alias: a relative path breaks the build in
+// CI, which builds from node_modules/.cache/nuxt (vitest.config.ts maps ~~).
 import { onMounted, ref, type Ref } from 'vue'
-import { GAME_HISTORY_DAYS } from '../../shared/config/rules'
-import { dayBefore } from '../../shared/utils/daily'
+import { GAME_HISTORY_DAYS } from '~~/shared/config/rules'
+import { dayBefore } from '~~/shared/utils/daily'
 
 /**
  * A daily game's memory in this browser (docs/ROADMAP.md B3): one result per
