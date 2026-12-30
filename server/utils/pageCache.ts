@@ -32,6 +32,7 @@ const CACHED_PATHS: { test: (path: string) => boolean, params: string[] }[] = [
   // entry for a word somebody just added, and dropping it would render the page
   // without the notice and then fight the client over it during hydration.
   { test: p => p.startsWith('/w/') && p.indexOf('/', 3) === -1, params: ['added'] },
+  { test: p => p.startsWith('/c/'), params: [] },
   { test: p => p.startsWith('/d/'), params: [] },
   { test: p => p.startsWith('/f/'), params: [] },
   { test: p => p === '/divergent', params: [] },

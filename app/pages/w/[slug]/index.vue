@@ -149,7 +149,7 @@ const removeWord = async () => {
       <h2><NuxtLink :to="`/d/${g.slug}`">{{ g.nameAr }}</NuxtLink></h2>
       <dl>
         <div v-for="e in g.entries" :id="`entry-${e.id}`" :key="e.id">
-          <dt :data-claim="claimOf(e).status">
+          <dt :id="`c${e.linkId}`" :data-claim="claimOf(e).status">
             <NuxtLink :to="formPath(e.form)"><b :lang="dialectTag(e.dialect.slug)">{{ shown(e) }}</b></NuxtLink>
             <NuxtLink v-if="e.dialect.slug !== g.slug" :to="`/d/${e.dialect.slug}`" rel="tag">{{ e.dialect.nameAr }}</NuxtLink>
           </dt>
@@ -228,7 +228,7 @@ section + section { border-block-start: var(--thin); padding-block-start: var(--
 section + section:last-child { border-block-start: var(--rule); }
 dl > div { border-block-start: 0; padding-block: 0; scroll-margin-block-start: var(--space-s); }
 dl > div + div { margin-block-start: var(--space-m); }
-dt { font: 700 var(--step-1)/1.5 var(--naskh); }
+dt { font: 700 var(--step-1)/1.5 var(--naskh); scroll-margin-block-start: inherit; }
 
 .left { text-align: left; }
 </style>

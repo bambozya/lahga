@@ -47,7 +47,7 @@ export default defineEventHandler(async (event) => {
   const [mine, lines] = await Promise.all([
     myVotes(db, user?.id, 'entry', entries.map(e => e.id)),
     // The status and source of each line (#57): one per word the form says.
-    linesFor(db, entries.flatMap(e => e.links.filter(l => l.status === 'active'))),
+    linesFor(db, entries.flatMap(e => e.links.filter(l => l.status === 'active' && l.word.status === 'active'))),
   ])
   const lastApproved = await db.query.proposals.findFirst({
     where: and(eq(schema.proposals.kind, 'dialect_description'), eq(schema.proposals.targetId, dialect.id), eq(schema.proposals.status, 'approved')),
@@ -61,9 +61,9 @@ export default defineEventHandler(async (event) => {
     entries: entries.map(e => ({
       id: e.id, form: e.form, formVocalized: e.formVocalized, meaning: e.meaning, score: e.score, myVote: mine[e.id] ?? 0, createdBy: e.createdBy,
       dialect: { slug: e.dialect.slug, nameAr: e.dialect.nameAr },
-      words: e.links.filter(l => l.status === 'active').map(l => ({
+      words: e.links.filter(l => l.status === 'active' && l.word.status === 'active').map(l => ({
         id: l.word.id, slug: l.word.slug, headword: l.word.headword,
-        claim: claimOf(lines.get(l.id)!), source: lines.get(l.id)!.source,
+        ...lines.get(l.id)!,
       })),
     })),
   }

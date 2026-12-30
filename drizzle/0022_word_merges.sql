@@ -1,0 +1,2 @@
+ALTER TABLE "words" ADD COLUMN "merged_into" integer;--> statement-breakpoint
+ALTER TABLE "words" ADD CONSTRAINT "words_merged_into_words_id_fk" FOREIGN KEY ("merged_into") REFERENCES "public"."words"("id") ON DELETE no action ON UPDATE no action;
