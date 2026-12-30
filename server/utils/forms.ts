@@ -1,7 +1,5 @@
-import { and, eq, sql } from 'drizzle-orm'
+import { sql } from 'drizzle-orm'
 import type { AnyColumn } from 'drizzle-orm'
-import { schema } from '../db'
-import type { useDb } from '../db'
 import { formKey, slugify, SLUG_PUNCTUATION } from '../../shared/utils/arabic'
 
 /**
@@ -46,34 +44,4 @@ export const formSlug = (form: string) => slugify(form)
  */
 export function isIndexable(key: string, headwords: string[]) {
   return headwords.some(h => formKey(h) !== key)
-}
-
-type Db = Awaited<ReturnType<typeof useDb>>
-
-/** Every form page the sitemap lists: its slug, and only the indexable ones. */
-export async function indexableForms(db: Db) {
-  const rows = await db.select({
-    form: schema.entries.form,
-    score: schema.entries.score,
-    headword: schema.words.headword,
-  })
-    .from(schema.wordEntryLinks)
-    .innerJoin(schema.entries, eq(schema.entries.id, schema.wordEntryLinks.entryId))
-    .innerJoin(schema.words, eq(schema.words.id, schema.wordEntryLinks.wordId))
-    .where(and(
-      eq(schema.wordEntryLinks.status, 'active'),
-      eq(schema.entries.status, 'active'),
-      eq(schema.words.status, 'active'),
-    ))
-
-  const byKey = new Map<string, typeof rows>()
-  for (const r of rows) {
-    const key = formKey(r.form)
-    if (!key) continue
-    const list = byKey.get(key) ?? byKey.set(key, []).get(key)!
-    list.push(r)
-  }
-  return [...byKey.entries()]
-    .filter(([key, list]) => isIndexable(key, list.map(r => r.headword)))
-    .map(([, list]) => formSlug(canonicalForm(list)))
 }

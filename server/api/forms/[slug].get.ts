@@ -122,8 +122,7 @@ export default defineEventHandler(async (event) => {
     if (!link.needsReview) p.draft = false
   }
 
-  // Counted per link, as the sitemap counts them (indexableForms), so the
-  // address listed there is the one this page settles on.
+  // Counted per link, so every link to this form settles on the same address.
   const all = ordered.flatMap(s => s.entries)
   const form = canonicalForm(all)
   return {

@@ -75,6 +75,10 @@ describe('the built app', () => {
     expect(await (await fetch(`${base}/api`)).text()).toContain('/api/words/&lt;slug&gt;')
     expect(await (await fetch(`${base}/data`)).text()).toContain('href="/api"')
     expect(await (await fetch(`${base}/llms.txt`)).text()).toMatch(/\[واجهة القراءة\]\(\S+\/api\)/)
+    // The sitemap lists the hub pages only (#71): no word, form or past-puzzle pages.
+    const sitemap = await (await fetch(`${base}/sitemap.xml`)).text()
+    expect(sitemap).toContain('/d/egyptian</loc>')
+    expect(sitemap).not.toMatch(/\/(w|f)\/|\/daily\/\d/)
   }, 60_000)
 
   it('takes a line from the export to the right place on the word page', async () => {

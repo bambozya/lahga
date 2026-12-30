@@ -10,8 +10,10 @@ distribution, and this file says which is which.
 - **Open to every crawler**, the AI ones included (`server/routes/robots.txt.get.ts`).
   Only account and admin paths are closed. There is no WAF in front that
   could block a bot silently.
-- **A sitemap built from the database** with `lastmod` on every word
-  (`server/routes/sitemap.xml.get.ts`).
+- **A sitemap of the hub pages** (`server/routes/sitemap.xml.get.ts`): the
+  static pages, the dialects and the top comparison pairs. Word, form and
+  past-puzzle pages are left out since #71 (12,000 short pages spent Google's
+  crawl on a young site); they stay indexable and are reached through links.
 - **Structured data on every content page** (`app/composables/useSeo.ts`):
   `DefinedTerm` on a word, `DefinedTermSet` on a dialect, `WebSite` with a
   search action on the home page, `Dataset` on `/data`, and a
