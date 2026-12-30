@@ -65,7 +65,8 @@ export const SHORT_NAMES: Record<string, string> = {
 }
 export const shortName = (s: { slug: string, name: string }) => SHORT_NAMES[s.slug] ?? s.name
 
-const MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول']
+/** The months as the site writes them: a model's drafting month, a citation's access date. */
+export const MONTHS = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول']
 const arabicDigits = (s: string) => s.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]!)
 
 /**

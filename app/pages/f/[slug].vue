@@ -83,7 +83,7 @@ useSeo({
           </dt>
           <dd>
             <!-- Each line's status and source (#58). Answering a draft is the word page's job. -->
-            <LineStatus :claim="e.claim" :source="e.source" />
+            <LineStatus :claim="e.claim" :source="e.source" :cite="{ url: e.url, form: e.form, dialect: e.dialect.nameAr, headword: s.word.headword }" />
             <p v-if="e.spellings?.length" class="spellings"><small>وتُكتب أيضاً: {{ e.spellings.join('، ') }}</small></p>
             <Pronunciation v-if="e.pronunciation" :value="e.pronunciation" />
             <p v-if="e.meaning">{{ e.meaning }}</p>

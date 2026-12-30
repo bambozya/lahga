@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { claimLabel, type Claim } from '~~/shared/utils/claims'
+import type { LineCite } from '~~/shared/utils/cite'
 
 /**
  * A line's status in words, and its source one tap away (#58, decisions 16
@@ -7,11 +8,14 @@ import { claimLabel, type Claim } from '~~/shared/utils/claims'
  * (shared/utils/claims.ts), so it is in the cached page. The source opens in
  * the browser's own <details>, which needs no script. The slot is for what
  * follows the status on the same line: on a word page, a draft's
- * «هل تُقال هكذا؟» (ReviewMark).
+ * «هل تُقال هكذا؟» (ReviewMark). Given `cite`, the panel also offers the
+ * line's «المرجع» (#65), under its source.
  */
 const props = defineProps<{
   claim: Claim
   source: { slug: string, kind: string, name: string, url: string | null, licence: string | null } | null
+  /** What the line's citation names, but its status: that is the label above. */
+  cite?: Omit<LineCite, 'status'>
 }>()
 
 const label = computed(() => claimLabel(props.claim, props.source))
@@ -30,6 +34,7 @@ const label = computed(() => claimLabel(props.claim, props.source))
           من <a v-if="source.url" :href="source.url" rel="noopener external">{{ source.name }}</a><template v-else>{{ source.name }}</template><template v-if="source.licence"> · الرخصة: <span dir="ltr">{{ source.licence }}</span></template>
         </template>
       </small></p>
+      <CiteBox v-if="cite" :line="{ ...cite, status: label }" />
     </details>
     <slot />
   </div>
@@ -45,7 +50,7 @@ const label = computed(() => claimLabel(props.claim, props.source))
   column-gap: 0.3em;
   color: var(--muted);
 }
-details[open] { flex-basis: 100%; }
+details[open] { flex-basis: 100%; min-width: 0; }
 summary {
   display: inline;
   list-style: none;

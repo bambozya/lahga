@@ -3,6 +3,7 @@ import { useDb, schema } from '../db'
 import { entryCounts } from '../utils/dialects'
 import { loadExport } from '../utils/exportData'
 import { MIN_ENTRIES } from '../../shared/config/rules'
+import { LICENCE, lineCitation, pageCitation } from '../../shared/utils/cite'
 
 /**
  * /llms.txt (https://llmstxt.org): a short, plain-text map of the site for
@@ -31,7 +32,9 @@ export default defineEventHandler(async (event) => {
     // Exact counts with their date: a number is what an answer engine quotes.
     `- الحجم: ${meta.words} معنى، ${meta.entries} شكلاً دارجاً، ${meta.examples} مثالاً، في ${meta.dialects_with_forms} لهجة (بتاريخ ${meta.generated.slice(0, 10)}). من الأشكال ${meta.needs_review} لم يتحقق منها متحدّث بعد.`,
     '- اللغة: العربية فقط. الروابط ثابتة: /w/<الكلمة> لصفحة كلمة، /f/<الشكل> لصفحة كلمة دارجة، /d/<اللهجة> لصفحة لهجة، /d/<أ>/vs/<ب> لمقارنة لهجتين.',
-    `- الرخصة: المحتوى كله برخصة CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). الاستشهاد: «لهجة، معجم اللهجات العربية» مع رابط الصفحة، مثلاً ${site}/w/…`,
+    `- الرخصة: المحتوى كله برخصة ${LICENCE} (https://creativecommons.org/licenses/by-sa/4.0/).`,
+    // The same sentence the «المرجع» button gives (shared/utils/cite.ts), with its parts named.
+    `- المرجع: لكل سطر عنوان ثابت ${site}/c/<id> يبقى إذا تغيّر عنوان الكلمة. يُذكر السطر هكذا: ${lineCitation({ url: `${site}/c/<id>`, form: '<الشكل>', dialect: '<اللهجة>', headword: '<الكلمة>', status: '<الحالة>' }, '<تاريخ الاطلاع>')} وتُذكر صفحة الكلمة هكذا: ${pageCitation({ url: `${site}/w/<الكلمة>`, headword: '<الكلمة>' }, '<تاريخ الاطلاع>')} وفي كل صفحة زر «المرجع» يعطي النص جاهزاً، ومعه BibTeX.`,
     '- الصفحات تحمل بيانات منظمة (schema.org DefinedTerm / DefinedTermSet) ووسم لغة BCP-47 لكل شكل (arz، apc، afb، ary…).',
     '- المحتوى من أناس يتكلمون هذه اللهجات ومن مصادر مفتوحة مذكورة في صفحة «عن الموقع». وبعض الأشكال صاغتها نماذج لغوية ولم يتحقق منها متحدّث بعد؛ هذه موسومة بذلك في صفحاتها، وبالحقل needs_review في ملفات البيانات، إلى أن يؤكدها من يتكلم اللهجة.',
     '',

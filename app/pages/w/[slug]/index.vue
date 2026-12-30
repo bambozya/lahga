@@ -100,6 +100,7 @@ useSeo({
 })
 
 const kindLabel = { word: '', phrase: 'عبارة', proverb: 'مثل شعبي' } as const
+const site = useRuntimeConfig().public.siteUrl.replace(/\/$/, '')
 const mine = (createdBy: number | null | undefined) => loggedIn.value && (user.value?.id === createdBy || user.value?.role === 'admin')
 
 // Which inline form is open: one at a time keeps the page calm.
@@ -148,6 +149,7 @@ const removeWord = async () => {
       <small v-if="mine(word.createdBy)"><NuxtLink :to="`/w/${word.slug}/edit`">تعديل الكلمة</NuxtLink> · <button type="button" class="link" @click="removeWord">حذف</button> · </small>
       <FlagButton target-type="word" :target-id="word.id" />
     </p>
+    <CiteBox class="tools" :page="{ id: word.id, url: `${site}/w/${word.slug}`, headword: word.headword }" />
 
     <section v-for="g in word.groups" :key="g.slug">
       <h2><NuxtLink :to="`/d/${g.slug}`">{{ g.nameAr }}</NuxtLink></h2>
@@ -162,7 +164,7 @@ const removeWord = async () => {
               <EntryForm :word-id="word.id" :entry="e" @done="done" @cancel="open = null" />
             </template>
             <template v-else>
-              <LineStatus :claim="claimOf(e)" :source="e.source">
+              <LineStatus :claim="claimOf(e)" :source="e.source" :cite="{ url: e.url, form: e.form, dialect: e.dialect.nameAr, headword: word.headword }">
                 <ReviewMark v-if="isDraft(e) && !settled.has(e.linkId)" :link-id="e.linkId" :my-vote="drafts.get(e.linkId) ?? 0" :dialect="e.dialect" @confirmed="onConfirmed(e)" />
               </LineStatus>
               <p v-if="e.spellings?.length" class="spellings"><small>وتُكتب أيضاً: {{ e.spellings.join('، ') }}</small></p>
