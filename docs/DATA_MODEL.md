@@ -421,4 +421,4 @@ gloss, display_name) must match:
 
 This is the mechanical form of the "Arabic script only" rule
 (`isArabicOnly` in `shared/utils/arabic.ts`). It accepts the letters dialect
-writers add for sounds Standard Arabic lacks: گ ڨ ݣ چ ڤ پ.
+writers add for sounds Standard Arabic lacks: گ ڨ ݣ ڭ چ ڤ پ.

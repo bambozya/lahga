@@ -8,6 +8,8 @@ describe('codaFlags', () => {
     const [f] = codaFlags('گال', { headword: 'قال', forms: ['قال', 'آل'] })
     expect(f).toMatchObject({ rule: 'gaf', suggestion: 'قال', evidence: 'قال' })
     expect(codaFlags('ڨهوة')[0]).toMatchObject({ rule: 'gaf', suggestion: 'قهوة', evidence: null })
+    // ڭ (U+06AD), the Moroccan letter for /g/: a gaf flag, not a ث/ذ one by way of its loose key.
+    expect(codaFlags('ڭعدة', { headword: 'تجمّع', forms: ['قعدة'] })).toEqual([{ rule: 'gaf', suggestion: 'قعدة', evidence: 'قعدة' }])
   })
 
   it('flags ت د ض ز for a historical letter only when the dictionary knows the etymological spelling', () => {

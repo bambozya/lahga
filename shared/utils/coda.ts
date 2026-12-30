@@ -22,8 +22,12 @@ export interface CodaFlag {
   evidence: string | null
 }
 
-/** Letters dialect writers use for /g/ where the origin has ق; CODA* keeps ق and the sound goes to the pronunciation field. */
-export const GAF_LETTERS = /[گڨݣ]/g
+/**
+ * Letters dialect writers use for /g/ where the origin has ق; CODA* keeps ق and
+ * the sound goes to the pronunciation field. گ (Gulf, Iraq), ڨ (Tunisia,
+ * Algeria), and the two Moroccan ones: ݣ (U+0763) and ڭ (U+06AD).
+ */
+export const GAF_LETTERS = /[گڨݣڭ]/g
 
 /** Negated pronouns keep ما attached (CODA* 6.4.4): ما + pronoun stem, no repeated alef. */
 const NEGATED_PRONOUNS = new Set(['مانيش', 'ماهوش', 'ماهيش', 'ماحناش', 'ماهمش', 'مانتاش', 'مانتيش', 'مانتوش', 'مانتمش', 'ماناش', 'ماهياش', 'ماهواش', 'ماحنيش', 'مالناش', 'ماليش', 'مالوش', 'مالهاش', 'مالهمش', 'مالكش', 'مالكمش', 'ماعندوش', 'ماعنديش', 'ماعندهاش', 'ماعندكش', 'ماعندناش', 'ماعندهمش', 'ماعندكمش', 'ماعليش', 'مافيش', 'مافيهش', 'مافيهاش'])
@@ -78,7 +82,7 @@ export function codaFlags(form: string, near: Neighbours = { headword: '', forms
 
 /** The rules, named for a report. */
 export const CODA_RULE_LABELS: Record<CodaRule, string> = {
-  'gaf': 'گ ڨ ݣ for a historical ق',
+  'gaf': 'گ ڨ ݣ ڭ for a historical ق',
   'etymological': 'ت د ض ز for a historical ث ذ ظ ق',
   'taa-marbuta': 'final ه for ة',
   'negation': 'ما attached to the verb',
