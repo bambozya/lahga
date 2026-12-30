@@ -134,6 +134,13 @@
  },
  {
   "dialect": "algerian",
+  "form": "گومة",
+  "rule": "gaf",
+  "why": "كلمة دخيلة من الفرنسية gomme.",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "algerian",
   "form": "گيد",
   "rule": "gaf",
   "why": "گيد من الفرنسية guide",
@@ -309,6 +316,13 @@
  },
  {
   "dialect": "hassaniya",
+  "form": "الحفاضة",
+  "rule": "etymological",
+  "why": "من الجذر حفاض، بالضاد لا بالظاء.",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "hassaniya",
   "form": "الناموسه",
   "rule": "taa-marbuta",
   "why": "الناموسة من ناموس، وليست من بعوضة",
@@ -403,6 +417,13 @@
   "form": "چنگال",
   "rule": "gaf",
   "why": "چنگال من أصل فارسي، وليس من القاف",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "iraqi",
+  "form": "دگمة",
+  "rule": "gaf",
+  "why": "أصلها فارسي دكمة، وليست من قاف.",
   "at": "2026-12-30"
  },
  {
@@ -701,6 +722,13 @@
  },
  {
   "dialect": "moroccan",
+  "form": "بينگلة",
+  "rule": "gaf",
+  "why": "من الفرنسية épingle.",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
   "form": "خليه",
   "rule": "taa-marbuta",
   "why": "خليه، الهاء ضمير متصل",
@@ -732,6 +760,13 @@
   "form": "كارط گريز",
   "rule": "gaf",
   "why": "گريز من الفرنسية grise",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "كوبونگل",
+  "rule": "gaf",
+  "why": "من الفرنسية coupe-ongles.",
   "at": "2026-12-30"
  },
  {
@@ -785,9 +820,37 @@
  },
  {
   "dialect": "moroccan",
+  "form": "گريصون",
+  "rule": "gaf",
+  "why": "من الفرنسية garçon.",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "گلس",
+  "rule": "gaf",
+  "why": "گلس comes from جلس, not ق: گ stays (corrected in review 2026-12-30)",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
   "form": "گودرون",
   "rule": "gaf",
   "why": "گودرون من الفرنسية goudron",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "گورضة",
+  "rule": "gaf",
+  "why": "من الفرنسية gourde.",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
+  "form": "گومة",
+  "rule": "gaf",
+  "why": "كلمة دخيلة من الفرنسية gomme.",
   "at": "2026-12-30"
  },
  {
@@ -1068,6 +1131,13 @@
   "form": "گودرون",
   "rule": "gaf",
   "why": "گودرون من الفرنسية goudron",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "tunisian",
+  "form": "گومة",
+  "rule": "gaf",
+  "why": "كلمة دخيلة من الفرنسية gomme.",
   "at": "2026-12-30"
  },
  {

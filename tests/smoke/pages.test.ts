@@ -102,7 +102,12 @@ describe('the built app', () => {
     const address = line.url.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
     expect(html).toMatch(new RegExp(`<bdi dir="ltr"[^>]*>${address}</bdi>، اطُّلع عليه في`))
     expect(html).toContain(`@misc{lahga-c${entry.linkId},`)
-    expect(await (await fetch(`${base}/llms.txt`)).text()).toContain('/c/<id>، اطُّلع عليه في <تاريخ الاطلاع>.')
+    const llms = await (await fetch(`${base}/llms.txt`)).text()
+    expect(llms).toContain('/c/<id>، اطُّلع عليه في <تاريخ الاطلاع>.')
+    // The live count per status and what each one means (#66).
+    expect(llms).toMatch(/- حالة الأشكال: \d+ مسودة آلية \(\d+٪\)، و\d+ موثّقة من معجم منشور، و\d+ أكّدها متحدثون، و\d+ مختلف عليها\./)
+    expect(llms).toContain('«مسودة آلية» (draft)')
+    expect(llms).toContain('/about#status')
     expect((await fetch(`${base}/c/2147483647`, { redirect: 'manual' })).status).toBe(404)
   })
 
