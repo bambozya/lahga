@@ -98,7 +98,9 @@ describe('the built app', () => {
     // The same line as a Claim in the page's JSON-LD (#64).
     expect(html).toContain(`"@type":"Claim","@id":"${line.url}"`)
     // And in the line's «المرجع», in the cached page itself, so it works without JavaScript (#65).
-    expect(html).toContain(`${line.url}، اطُّلع عليه في`)
+    // The address is isolated left to right, so the Arabic around it cannot reorder it.
+    const address = line.url.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
+    expect(html).toMatch(new RegExp(`<bdi dir="ltr"[^>]*>${address}</bdi>، اطُّلع عليه في`))
     expect(html).toContain(`@misc{lahga-c${entry.linkId},`)
     expect(await (await fetch(`${base}/llms.txt`)).text()).toContain('/c/<id>، اطُّلع عليه في <تاريخ الاطلاع>.')
     expect((await fetch(`${base}/c/2147483647`, { redirect: 'manual' })).status).toBe(404)
