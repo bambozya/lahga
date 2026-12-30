@@ -16,6 +16,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 const root = resolve(__dirname, '../..')
 const entry = join(root, '.output/server/index.mjs')
 
+const admin = { email: 'smoke@lahga.test', password: 'smoke-test-password' }
 let server: ChildProcess
 let base = ''
 let workdir = ''
@@ -36,6 +37,8 @@ beforeAll(async () => {
   base = `http://127.0.0.1:${port}`
 
   const env: NodeJS.ProcessEnv = { ...process.env, PORT: String(port), HOST: '127.0.0.1', NUXT_SESSION_PASSWORD: 'smoke-test-session-password-of-at-least-32-chars' }
+  env.DEV_ADMIN_EMAIL = admin.email
+  env.DEV_ADMIN_PASSWORD = admin.password
   delete env.DATABASE_URL
   server = spawn(process.execPath, [entry], { cwd: workdir, env })
   server.stdout?.on('data', d => (output += d))
@@ -93,5 +96,35 @@ describe('the built app', () => {
     expect(html).toContain(`id="c${entry.linkId}"`)
     expect(html).toContain(`id="entry-${entry.id}"`)
     expect((await fetch(`${base}/c/2147483647`, { redirect: 'manual' })).status).toBe(404)
+  })
+
+  it('takes a cited duplicate to the kept word after a merge', async () => {
+    let cookie = ''
+    const post = async (path: string, body: object) => {
+      const res = await fetch(base + path, {
+        method: 'POST', headers: { 'content-type': 'application/json', origin: base, cookie }, body: JSON.stringify(body),
+      })
+      expect(res.status, path).toBe(200)
+      return res
+    }
+    const login = await post('/api/auth/login', admin)
+    cookie = login.headers.getSetCookie().map(c => c.split(';')[0]).join('; ')
+    const add = async (headword: string) => {
+      const res = await post('/api/words', { headword, dialect: 'egyptian', form: 'بكرة' })
+      return await res.json() as { id: number, slug: string }
+    }
+    const keep = await add('الغد')
+    const absorb = await add('غدا')
+    const word = await (await fetch(`${base}/api/words/${absorb.id}`)).json() as {
+      groups: { entries: { linkId: number }[] }[]
+    }
+    const id = word.groups[0]!.entries[0]!.linkId
+    const visit = () => fetch(`${base}/c/${id}`, { redirect: 'manual' })
+    expect((await visit()).headers.get('location')).toBe(`/w/${encodeURIComponent(absorb.slug)}#c${id}`)
+
+    await post('/api/admin/merge-words', { keepId: keep.id, absorbId: absorb.id })
+    const redirect = await visit()
+    expect(redirect.status).toBe(302)
+    expect(redirect.headers.get('location')).toBe(`/w/${encodeURIComponent(keep.slug)}`)
   })
 })

@@ -1,5 +1,5 @@
 import {
-  pgTable, pgEnum, serial, bigserial, integer, smallint, text, boolean, timestamp, jsonb, uniqueIndex, index,
+  type AnyPgColumn, pgTable, pgEnum, serial, bigserial, integer, smallint, text, boolean, timestamp, jsonb, uniqueIndex, index,
 } from 'drizzle-orm/pg-core'
 import { relations } from 'drizzle-orm'
 import { SOURCE_KINDS } from '../../shared/utils/sources'
@@ -90,6 +90,8 @@ export const words = pgTable('words', {
   // rows need a startup backfill (server/db/index.ts) before every row has
   // one; every code path that creates a word sets it, without exception.
   slug: text('slug').unique(),
+  // Retired lines that could not move in a merge still lead to the kept word.
+  mergedInto: integer('merged_into').references((): AnyPgColumn => words.id),
   // Optional: a headword like «ماء» defines itself, and a definition nobody
   // needs is a field that keeps a word out of the dictionary (see entries.meaning).
   definition: text('definition'),

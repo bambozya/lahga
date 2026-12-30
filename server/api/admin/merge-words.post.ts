@@ -17,7 +17,7 @@ import { readBody$ } from '../../utils/validate'
  * - if the absorbed word holds the plain slug the kept word's numbered slug
  *   was built on, the two swap, so the page moves to the clean address and
  *   the old numbered one now belongs to the retired row (and 404s);
- * - the absorbed word is marked `deleted`.
+ * - the absorbed word is marked `deleted` and points to the kept word.
  * Every change is written to the revision history and the moderation log.
  * Soft delete only, nothing leaves the database. `dryRun` reports instead.
  */
@@ -75,10 +75,10 @@ export default defineEventHandler(async (event) => {
       keepPatch.slug = base
     }
     await tx.update(schema.words).set(keepPatch).where(eq(schema.words.id, keep.id))
-    await tx.update(schema.words).set({ status: 'deleted', updatedAt: now, ...(swapSlugs ? { slug: keep.slug } : {}) }).where(eq(schema.words.id, absorb.id))
+    await tx.update(schema.words).set({ status: 'deleted', mergedInto: keep.id, updatedAt: now, ...(swapSlugs ? { slug: keep.slug } : {}) }).where(eq(schema.words.id, absorb.id))
 
     await recordRevision(tx, 'word', keep.id, { slug: keepPatch.slug ?? keep.slug, definition: keepPatch.definition ?? keep.definition }, admin.id, reason)
-    await recordRevision(tx, 'word', absorb.id, { status: 'deleted', slug: swapSlugs ? keep.slug : absorb.slug }, admin.id, reason)
+    await recordRevision(tx, 'word', absorb.id, { status: 'deleted', mergedInto: keep.id, slug: swapSlugs ? keep.slug : absorb.slug }, admin.id, reason)
     await logModeration(tx, admin.id, 'merge', 'word', keep.id, `${reason}: ${moved.length} مدخل نُقل، ${revived.length} أُعيد`)
   })
   return report
