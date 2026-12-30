@@ -292,15 +292,18 @@ merges where the dialect already has the new spelling, and a few forms whose
 harakat or shadda must be redone by hand. Left: that person part, on the word
 pages.
 
-*C6.1 (#70). Link an entry to another word, and fold a duplicate into it.* Of
+*C6.1 (#70). Link an entry to another word, and fold a duplicate into it.*
+Shipped 2026-12-30 in 6ed0490; #70 closed. Of
 the 39 merges, 25 are two entries under the same word, 11 are the same
 dialect word under two headwords, and 3 are homographs that stay apart. The
 import already links one entry to several words; a person cannot. #70 lets
 the add form link an existing entry instead of making a new one, and adds a
-fold for admins and moderators. The fold moves the duplicate's links and
-examples (votes, draft marks and `/c/<id>` survive), puts its spelling under
-«كتابات أخرى», and retires it. *Done when:* each of the 39 settles in one step
-on the word page.
+fold for admins and moderators («دمج» on the word page). The fold suggests
+the entry a duplicate belongs to, shows a dry run, moves the duplicate's
+links and examples (votes, draft marks and `/c/<id>` survive), puts its
+spelling under «كتابات أخرى», and retires it. The 36 merges that are not
+homographs are now one step each on the word page; settling them is part of
+C6's person work.
 
 ### Next
 
@@ -528,6 +531,11 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-30. C6.1 (#70) shipped in 6ed0490 and #70 is closed: the add form
+  links an existing entry to a second word instead of making a duplicate,
+  and admins and moderators fold a duplicate entry into another from the
+  word page («دمج»), with a dry run first. Creating a new word with a form
+  still makes a new entry without asking.
 - 2026-12-30. C6 (#46): the model-reviewer pass is done the same day. 274
   spellings written live through `coda:apply`, 177 forms kept on purpose,
   127 flags left (7 the reviewer could not settle, 120 for a person). Every
