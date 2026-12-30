@@ -1,4 +1,5 @@
-import { looseArabicKey, normalizeArabic } from './arabic'
+import { bareForm, isArabicOnly, looseArabicKey, normalizeArabic } from './arabic'
+import { resolveSpellings } from './spellings'
 
 /**
  * The house style for `entries.form` (#46): one conventional spelling per
@@ -81,4 +82,96 @@ export const CODA_RULE_LABELS: Record<CodaRule, string> = {
   'etymological': 'ت د ض ز for a historical ث ذ ظ ق',
   'taa-marbuta': 'final ه for ة',
   'negation': 'ما attached to the verb',
+}
+
+// ---------- settling the flags (#46) ----------
+
+/**
+ * What the model reviewer answers on one flag (scripts/coda-flags.ts batch):
+ * take the suggestion, take another spelling, keep the form (the rule
+ * misfires), or not sure. Only the first two change anything.
+ */
+export type CodaVerdict = 'ok' | 'other' | 'keep' | 'unsure'
+
+/** One spelling change: the entry, its form as the reviewer saw it, the form to write. */
+export interface CodaChange { entryId: number, from: string, to: string }
+
+/** Why a change was not made. Each one is left for a person, on the word page. */
+export type CodaSkip =
+  | 'gone' // the entry is hidden or deleted, or no live line uses it
+  | 'changed' // the form is no longer the one the reviewer saw
+  | 'same' // the new spelling is the form already
+  | 'invalid' // not a bare Arabic spelling
+  | 'not-draft' // a line on it is cited or confirmed: a person decides
+  | 'exists' // the dialect already has an entry with that spelling: a merge, by hand
+  | 'vowelled' // its harakat cannot be carried over letter for letter
+
+export const CODA_SKIP_LABELS: Record<CodaSkip, string> = {
+  'gone': 'hidden, deleted or on no live line',
+  'changed': 'the form changed since the batch',
+  'same': 'already spelt that way',
+  'invalid': 'not a bare Arabic spelling',
+  'not-draft': 'a line on it is cited or confirmed',
+  'exists': 'the dialect has an entry with that spelling already (merge by hand)',
+  'vowelled': 'its harakat cannot be carried over',
+}
+
+/**
+ * The vowelled spelling moved onto the new letters: يِگُول → يِقُول. Only
+ * when the two spellings have as many letters and the old harakat sit on the
+ * old form; otherwise null, and the change is left to a person.
+ */
+export function revowel(vocalized: string, from: string, to: string): string | null {
+  const f = [...from]
+  const t = [...to]
+  if (f.length !== t.length) return null
+  let i = 0
+  let out = ''
+  for (const ch of vocalized.normalize('NFKC')) {
+    if (bareForm(ch) === '' && ch.trim()) { out += ch; continue }
+    if (ch !== f[i]) return null
+    out += t[i++]
+  }
+  return i === f.length ? out : null
+}
+
+export interface CodaTarget {
+  /** The entry as it is now, null if there is none. */
+  entry: { form: string, formVocalized: string | null, status: string } | null
+  /** Every line (word_entry_links) that uses the entry. */
+  links: { status: string, needsReview: boolean }[]
+  /** Its other spellings now. */
+  spellings: string[]
+  /** Whether another live entry of the same dialect is already spelt `to`. */
+  clash: boolean
+}
+
+export type CodaPlan =
+  | { skip: CodaSkip }
+  | { form: string, formVocalized: string | null, spellings: string[] }
+
+/**
+ * Whether a reviewed spelling may be written, and what the entry becomes.
+ * It may only on an entry every live line of which is still an AI draft: the
+ * line stays a draft afterwards (a model's verdict confirms nothing), and a
+ * cited or confirmed line is never touched by a script. The old spelling
+ * moves under «كتابات أخرى» so search still finds it; the pronunciation
+ * field is left alone.
+ */
+export function planCodaChange(target: CodaTarget, change: CodaChange): CodaPlan {
+  const { entry } = target
+  const live = target.links.filter(l => l.status === 'active')
+  if (!entry || entry.status !== 'active' || !live.length) return { skip: 'gone' }
+  if (entry.form !== change.from) return { skip: 'changed' }
+  const to = change.to.normalize('NFKC').replace(/\s+/g, ' ').trim()
+  if (!to || to.length > 80 || !isArabicOnly(to) || bareForm(to) !== to) return { skip: 'invalid' }
+  if (to === entry.form) return { skip: 'same' }
+  if (live.some(l => !l.needsReview)) return { skip: 'not-draft' }
+  if (target.clash) return { skip: 'exists' }
+  let formVocalized: string | null = null
+  if (entry.formVocalized) {
+    formVocalized = revowel(entry.formVocalized, entry.form, to)
+    if (!formVocalized) return { skip: 'vowelled' }
+  }
+  return { form: to, formVocalized, spellings: resolveSpellings(to, [...target.spellings, entry.form]) }
 }

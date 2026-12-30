@@ -20,7 +20,7 @@ import { scheduleIndexNow } from '../utils/indexnow'
  * pages changed. Both are no-ops when nothing is configured or nothing is
  * cached.
  */
-const CHANGES_CONTENT = /^\/api\/(words|entries|examples|links\/\d+\/confirm|admin\/(content|revisions|import|prune|tidy|retire-entries|merge-words|reset-slug|proposals|claim-marks|link-sources|review-marks))/
+const CHANGES_CONTENT = /^\/api\/(words|entries|examples|links\/\d+\/confirm|admin\/(content|revisions|import|prune|tidy|retire-entries|merge-words|reset-slug|proposals|claim-marks|coda-apply|link-sources|review-marks))/
 
 export default defineNitroPlugin((nitro) => {
   nitro.hooks.hook('afterResponse', (event) => {
