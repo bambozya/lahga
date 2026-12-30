@@ -64,13 +64,17 @@ describe('the built app', () => {
     const words = await (await fetch(`${base}/api/words?limit=1`)).json() as { slug: string }[]
     expect(words.length, 'the seed should give the dictionary at least one word').toBeGreaterThan(0)
 
-    const pages = ['/', '/about', '/dialects', '/d/egyptian', `/w/${encodeURIComponent(words[0]!.slug)}`, '/daily']
+    const pages = ['/', '/about', '/dialects', '/d/egyptian', `/w/${encodeURIComponent(words[0]!.slug)}`, '/daily', '/data', '/api']
     for (const path of pages) {
       const res = await fetch(base + path)
       const html = await res.text()
       expect(res.status, `${decodeURIComponent(path)} answered ${res.status}`).toBe(200)
       expect(html, `${decodeURIComponent(path)} rendered no heading`).toContain('<h1')
     }
+    // The read API's page (#67): a page, not an API route, and found from /data and llms.txt.
+    expect(await (await fetch(`${base}/api`)).text()).toContain('/api/words/&lt;slug&gt;')
+    expect(await (await fetch(`${base}/data`)).text()).toContain('href="/api"')
+    expect(await (await fetch(`${base}/llms.txt`)).text()).toMatch(/\[واجهة القراءة\]\(\S+\/api\)/)
   }, 60_000)
 
   it('takes a line from the export to the right place on the word page', async () => {

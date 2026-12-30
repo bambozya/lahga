@@ -48,6 +48,7 @@ export default defineEventHandler(async (event) => {
     `- [المعجم كاملاً (JSON)](${site}/data/lahga.json): كل الكلمات وأشكالها وأمثلتها، مع رابط المصدر لكل كلمة.`,
     `- [الأشكال (CSV)](${site}/data/entries.csv): سطر لكل شكل في لهجته.`,
     `- [عن البيانات](${site}/data): الحقول، والرخصة، وكيفية النسبة.`,
+    `- [واجهة القراءة](${site}/api): عناوين JSON للكلمة (/api/words/<slug>) والشكل (/api/forms/<slug>) واللهجة (/api/dialects/<slug>)، والحقول الثابتة فيها ومنها حالة كل سطر (claim) ومصدره (source)، وحدود الطلبات.`,
     '',
     '## اللهجات',
     '',

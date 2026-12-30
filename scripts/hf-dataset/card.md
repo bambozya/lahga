@@ -22,6 +22,8 @@ configs:
   data_files: examples.jsonl
 - config_name: dialects
   data_files: dialects.jsonl
+- config_name: sources
+  data_files: sources.jsonl
 ---
 
 # Lahga: a dictionary of Arabic dialects
@@ -47,7 +49,10 @@ this?*
 |---|---|
 | Headwords (MSA) | {{words}} |
 | Dialect forms | {{entries}} |
-| Forms not yet confirmed by a speaker | {{unconfirmed}} ({{unconfirmed_share}}) |
+| AI drafts no speaker has checked yet | {{drafts}} ({{drafts_share}}) |
+| Cited from a published lexicon | {{cited}} |
+| Confirmed by speakers | {{confirmed}} |
+| Disputed among speakers | {{disputed}} |
 | Example sentences | {{examples}} |
 | Varieties with at least one form | {{dialects}} |
 | Snapshot | {{date}} |
@@ -57,37 +62,36 @@ Everything is in Arabic script. There is no English and no transliteration.
 
 ## Read this before you build on it
 
-**More than half of the forms were first drafted by a language model**, from
-the model's own knowledge of the dialects, and read by the maintainer before
-import. The maintainer is one person, not a speaker of thirty-three varieties.
+**Most forms ({{drafts_share}}) are AI drafts**: a language model wrote them,
+from its own knowledge of the dialects, and no speaker has checked them yet.
+Lahga says so openly, on every page and in every row, and asks its readers to
+correct them. Every row carries a `status`, the same one its page shows:
 
-The forms those drafts were least sure of, and whole batches drafted for
-Najdi, Libyan and Yemeni, carry `needs_review: true`. That is {{unconfirmed}}
-of {{entries}}. On the site, the same forms show a mark and a yes/no question
-that any reader can answer; a form loses the mark when speakers confirm it.
+| `status` | On the site | Means | Rows |
+|---|---|---|---:|
+| `draft` | «مسودة آلية» | A model wrote it and no speaker has answered yet. A guess, not testimony. | {{drafts}} |
+| `cited` | «موثّقة» + the source | Taken from a published lexicon or wiki, named in `line_source`. | {{cited}} |
+| `confirmed` | «أكّدها متحدثون» | Added by a speaker, confirmed by speakers' votes, or by a trusted reviewer. | {{confirmed}} |
+| `disputed` | «مختلف عليها» | Speakers answered both ways in strength; often the word is regional or changing. | {{disputed}} |
 
-`needs_review: false` therefore means *not flagged*, not *verified by a native
-speaker*. It covers forms taken from the published sources below, forms added
-or corrected by contributors, and drafted forms the maintainer saw no reason to
-doubt. The export does not yet say which of these a given row is.
+`people` is how many speakers stood behind the row. A row can be confirmed and
+cited at once; `status` then says `confirmed`. Draft rows also carry
+`needs_review: true`, the older name for the same mark.
 
-If your use needs certainty, treat the whole file as a well-organised list of
-candidates. If you find a wrong form, the fastest fix is the «لا» under it on
-its page at lahga.fyi.
+If your use needs certainty, leave out the drafts:
+`forms.filter(lambda row: row["status"] != "draft")`. If you find a wrong form,
+the fastest fix is the «لا» under it on its page at lahga.fyi.
 
-## Where the rest comes from
+## Where the forms come from
 
-- **[Maknuune](https://sites.google.com/nyu.edu/palestine-lexicon)**, the open
-  Palestinian Arabic lexicon of NYU Abu Dhabi (CC BY-SA 4.0): Palestinian forms
-  and their examples.
-- **[Wiktionary](https://en.wiktionary.org/)**, through the
-  [kaikki.org](https://kaikki.org/dictionary/) extracts (CC BY-SA): Egyptian,
-  Levantine, Hejazi, Gulf, Moroccan and Tunisian forms.
-- **Peace Corps** Jordan language lessons (public domain): a few Jordanian
-  forms.
-- **Speakers**, through the site: additions, corrections and votes.
+Every row names its source in `line_source`, a key into the `sources` table.
+An AI draft's page says only «ذكاء اصطناعي»; the table also names the model
+(`model`) and, for the newer batches, the month (`drafted_on`). `unknown` is a
+line whose origin was not recorded.
 
-An imported source gives a variety at most two forms per headword, so that one
+{{sources}}
+
+An imported lexicon gives a variety at most two forms per headword, so that one
 large lexicon does not drown the others.
 
 ## What the dictionary leaves out, on purpose
@@ -104,13 +108,14 @@ the variety has the word.
 | `entries.jsonl` | `entries` (default) | one dialect form under one headword |
 | `examples.jsonl` | `examples` | one example sentence, with its MSA gloss |
 | `dialects.jsonl` | `dialects` | one variety |
+| `sources.jsonl` | `sources` | one source: a lexicon, a wiki, a language model, or the site's contributors |
 | `lahga.json` | | the site's own export, nested: words → entries → examples |
 
 ```python
 from datasets import load_dataset
 
 forms = load_dataset("{{repo}}", split="train")
-confirmed = forms.filter(lambda row: not row["needs_review"])
+checked = forms.filter(lambda row: row["status"] != "draft")
 egyptian = forms.filter(lambda row: row["dialect_group"] == "egyptian")
 
 examples = load_dataset("{{repo}}", "examples", split="train")
@@ -133,7 +138,11 @@ examples = load_dataset("{{repo}}", "examples", split="train")
 | `language` | a BCP-47 tag: `arz`, `apc-LB`, `afb-KW`, `ary`, … |
 | `meaning` | a narrower meaning, when the form's use differs from the headword's; mostly null |
 | `notes` | usage notes in Arabic: who says it, when, its register; mostly null |
-| `needs_review` | `true` if drafted by a language model and not yet confirmed by a speaker (see above) |
+| `status` | `draft`, `cited`, `confirmed` or `disputed` (see above) |
+| `people` | how many speakers stood behind the row |
+| `line_source` | where the row came from: a `slug` in the `sources` table |
+| `line_url` | the row's permanent address on lahga.fyi (`/c/<id>`): it stays when the headword's address changes, and it is what to cite for one row |
+| `needs_review` | `true` for an AI draft; the older name for `status: draft` |
 | `examples` | how many example sentences the form has |
 | `entry_id`, `word_id` | the site's ids, stable across snapshots |
 | `source` | the headword's page on lahga.fyi, the URL to cite |
@@ -145,13 +154,21 @@ under several headwords.
 ### `examples`
 
 `text` is the sentence in the dialect, `gloss` its meaning in MSA (may be
-null). The other fields repeat the form the sentence illustrates. Some
+null). The other fields repeat the form the sentence illustrates, its `status`
+included. Some
 examples come from Maknuune and Wiktionary; the rest were written for the site.
 
 ### `dialects`
 
 `slug`, `name`, `language`, `parent`, `description` (Arabic), `url`, and
 `forms`, the number of forms filed under it.
+
+### `sources`
+
+`slug` (what `line_source` holds), `kind` (`dictionary`, `wiki`, `model`,
+`contributor` or `unknown`), `name` (as the site shows it), `url`, `licence`,
+and for an AI draft `model` (`Claude`, `ChatGPT`) and, where known,
+`drafted_on`, the month.
 
 ## Coverage
 
@@ -186,7 +203,11 @@ trained on it as well.
 
 > لهجة: معجم اللهجات العربية، {{site}}، برخصة CC BY-SA 4.0.
 
-For a single row, the URL in its `source` field is enough.
+For a single row, the URL in its `line_url` field is enough. Each page on
+lahga.fyi also has a «المرجع» button that gives the citation in Arabic and as
+BibTeX.
+
+The same data, row by row, is at [{{site}}/api]({{site}}/api).
 
 ```bibtex
 @misc{lahga,

@@ -282,6 +282,16 @@ cited or confirmed lines are settled by a person on the word pages. *Done
 when:* `coda:flags` lists only forms kept on purpose and the reviewer's
 «unsure» answers.
 
+*Progress 2026-12-30.* The model-reviewer pass is done: 14 batches, 523
+answers, 274 spellings written to the live site, 177 forms on the keep list
+(mostly French loanwords with گ). Seven answers were corrected by hand
+before applying. 127 flags are left. 7 are forms the reviewer could not
+settle («گطف»، «دنگة»، «لوگي»، «ينگ»، «يگمبز»، «گرنة»، «يگدم»), now for a
+person too. 120 are for a person: the 70 on cited or confirmed lines, 39
+merges where the dialect already has the new spelling (check «ديب»/«ذيب»,
+jackal or wolf, before merging), and a few forms whose harakat or shadda
+must be redone by hand. Left: that person part, on the word pages.
+
 ### Next
 
 **C3. Examples where people look.** Raise example coverage from 28% towards
@@ -508,6 +518,13 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-30. C6 (#46): the model-reviewer pass is done the same day. 274
+  spellings written live through `coda:apply`, 177 forms kept on purpose,
+  127 flags left (7 the reviewer could not settle, 120 for a person). Every
+  accepted answer was read before applying; seven were corrected, because the
+  reviewer cut a phrase, added an article, turned «گتلك» into «قتلك», swapped
+  a /g/ from ج for the Standard Arabic word, or named a root its own spelling
+  contradicted («يگدم», from قضم, written يقدم).
 - 2026-12-30. CODA\* spelling (#46) is back in *Now* the same day, as C6 in
   Track C, restated. A re-run on the live export finds 556 flags on 537
   forms. The 486 on AI drafts go to the model reviewer in batches; what it
