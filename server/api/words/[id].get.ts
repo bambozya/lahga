@@ -44,8 +44,7 @@ export default defineEventHandler(async (event) => {
     .map(l => ({
       linkId: l.id,
       linkScore: l.score,
-      claim: claimOf(lines.get(l.id)!),
-      source: lines.get(l.id)!.source,
+      ...lines.get(l.id)!,
       id: l.entry.id,
       form: l.entry.form,
       formVocalized: l.entry.formVocalized,

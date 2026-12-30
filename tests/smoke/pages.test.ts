@@ -69,4 +69,29 @@ describe('the built app', () => {
       expect(html, `${decodeURIComponent(path)} rendered no heading`).toContain('<h1')
     }
   }, 60_000)
+
+  it('takes a line from the export to the right place on the word page', async () => {
+    const data = await (await fetch(`${base}/data/lahga.json`)).json() as {
+      words: { id: number, slug: string, entries: { id: number, url: string }[] }[]
+    }
+    const word = data.words.find(w => w.entries.length)!
+    const line = word.entries[0]!
+    const detail = await (await fetch(`${base}/api/words/${word.id}`)).json() as {
+      groups: { entries: { id: number, linkId: number, url: string }[] }[]
+    }
+    const entry = detail.groups.flatMap(g => g.entries).find(e => e.id === line.id)!
+    expect(entry.url).toBe(line.url)
+    const path = new URL(line.url).pathname
+    expect(path).toBe(`/c/${entry.linkId}`)
+
+    const redirect = await fetch(base + path, { redirect: 'manual' })
+    expect(redirect.status).toBe(302)
+    expect(redirect.headers.get('cache-control')).toContain('s-maxage')
+    const page = `/w/${encodeURIComponent(word.slug)}`
+    expect(redirect.headers.get('location')).toBe(`${page}#c${entry.linkId}`)
+    const html = await (await fetch(base + page)).text()
+    expect(html).toContain(`id="c${entry.linkId}"`)
+    expect(html).toContain(`id="entry-${entry.id}"`)
+    expect((await fetch(`${base}/c/2147483647`, { redirect: 'manual' })).status).toBe(404)
+  })
 })

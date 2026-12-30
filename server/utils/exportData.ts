@@ -29,7 +29,7 @@ export interface ExportDialect { id: number, slug: string, name: string, languag
 export interface ExportExample { id: number, text: string, gloss: string | null }
 export interface ExportEntry {
   id: number, form: string, form_vocalized: string | null, pronunciation: string | null, spellings: string[], dialect: string, language: string, meaning: string | null, notes: string | null, needs_review: boolean,
-  status: ClaimStatus, confirmed: boolean, cited: boolean, people: number, line_source: string | null,
+  status: ClaimStatus, confirmed: boolean, cited: boolean, people: number, line_source: string | null, url: string,
   examples: ExportExample[]
 }
 export interface ExportSource { slug: string, kind: string, name: string, url: string | null, licence: string | null, model: string | null, drafted_on: string | null }
@@ -95,11 +95,11 @@ export async function loadExport(): Promise<ExportData> {
         exampleCount += examples.length
         if (l.needsReview) reviewCount++
         filled.add(e.dialect.slug)
-        const line = lines.get(l.id)!
-        statuses[line.status]++
+        const { claim, source, url } = lines.get(l.id)!
+        statuses[claim.status]++
         return {
           id: e.id, form: e.form, form_vocalized: e.formVocalized, pronunciation: e.pronunciation, spellings: e.spellings.map(s => s.form), dialect: e.dialect.slug, language: dialectTag(e.dialect.slug), meaning: e.meaning, notes: e.notes, needs_review: l.needsReview,
-          status: line.status, confirmed: line.confirmed, cited: line.cited, people: line.people, line_source: line.source?.slug ?? null,
+          ...claim, line_source: source?.slug ?? null, url,
           examples,
         }
       })
@@ -139,11 +139,11 @@ export function entriesCsv(data: ExportData): string {
     const s = v == null ? '' : String(v)
     return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
   }
-  const header = ['headword', 'kind', 'definition', 'form', 'form_vocalized', 'pronunciation', 'spellings', 'dialect', 'dialect_name', 'language', 'meaning', 'notes', 'entry_id', 'word_id', 'source', 'license', 'needs_review', 'status', 'people', 'line_source', 'line_source_name']
+  const header = ['headword', 'kind', 'definition', 'form', 'form_vocalized', 'pronunciation', 'spellings', 'dialect', 'dialect_name', 'language', 'meaning', 'notes', 'entry_id', 'word_id', 'source', 'license', 'needs_review', 'status', 'people', 'line_source', 'line_source_name', 'url']
   const lines = [header.join(',')]
   for (const w of data.words) {
     for (const e of w.entries) {
-      lines.push([w.headword, w.kind, w.definition, e.form, e.form_vocalized, e.pronunciation, e.spellings.join('، '), e.dialect, names.get(e.dialect) ?? '', e.language, e.meaning, e.notes, e.id, w.id, w.source, 'CC BY-SA 4.0', e.needs_review, e.status, e.people, e.line_source, e.line_source ? sourceNames.get(e.line_source) ?? '' : ''].map(cell).join(','))
+      lines.push([w.headword, w.kind, w.definition, e.form, e.form_vocalized, e.pronunciation, e.spellings.join('، '), e.dialect, names.get(e.dialect) ?? '', e.language, e.meaning, e.notes, e.id, w.id, w.source, 'CC BY-SA 4.0', e.needs_review, e.status, e.people, e.line_source, e.line_source ? sourceNames.get(e.line_source) ?? '' : '', e.url].map(cell).join(','))
     }
   }
   // A byte-order mark, so a spreadsheet opened by double-click reads the Arabic.

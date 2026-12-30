@@ -45,6 +45,7 @@ describe('LruCache', () => {
 describe('normalizeCacheKey (roadmap A4: one cache entry per page)', () => {
   it('drops query parameters that do not change the page', () => {
     expect(normalizeCacheKey('/w/سيارة?n=1')).toBe('/w/سيارة')
+    expect(normalizeCacheKey('/c/41?utm_source=x')).toBe('/c/41')
     expect(normalizeCacheKey('/d/egyptian?utm_source=x')).toBe('/d/egyptian')
   })
 

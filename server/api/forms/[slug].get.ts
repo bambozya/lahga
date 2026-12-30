@@ -41,7 +41,7 @@ export default defineEventHandler(async (event) => {
     draft: boolean
     entries: {
       id: number, form: string, formVocalized: string | null, pronunciation: string | null, spellings: string[], meaning: string | null, notes: string | null, draft: boolean, rank: number, score: number
-      claim: Claim, source: LineSource | null
+      claim: Claim, source: LineSource | null, url: string
       dialect: { slug: string, nameAr: string, top: boolean }
       examples: { id: number, text: string, gloss: string | null }[]
     }[]
@@ -60,7 +60,7 @@ export default defineEventHandler(async (event) => {
       if (!l.needsReview) s.draft = false
       s.entries.push({
         id: e.id, form: e.form, formVocalized: e.formVocalized, pronunciation: e.pronunciation, spellings: e.spellings.map(s => s.form), meaning: e.meaning, notes: e.notes, draft: l.needsReview,
-        claim: claimOf(lines.get(l.id)!), source: lines.get(l.id)!.source,
+        ...lines.get(l.id)!,
         rank: wilson(e.upvotes, e.downvotes), score: e.score,
         // A region (مصري) is named before a city inside it (قاهري).
         dialect: { slug: e.dialect.slug, nameAr: e.dialect.nameAr, top: e.dialect.parentId === null },

@@ -120,6 +120,7 @@ export default defineNuxtConfig({
     // either would serve a stale form or a stale moderation view.
     '/': { swr: PAGE_CACHE_SECONDS.home },
     '/w/*': { swr: PAGE_CACHE_SECONDS.word },
+    '/c/*': { swr: PAGE_CACHE_SECONDS.word },
     '/d/**': { swr: PAGE_CACHE_SECONDS.dialect },
     '/f/*': { swr: PAGE_CACHE_SECONDS.form },
     '/divergent': { swr: PAGE_CACHE_SECONDS.divergent },
