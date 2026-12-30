@@ -274,6 +274,14 @@ stops new drafting waves until correcting is used.
 through `check-variety`, seed the ones that pass. *Done when:* it has happened
 four weeks in a row.
 
+**C6. Settle the spelling flags** (back in *Now* 2026-12-30, #46). 556 flags
+on 537 forms against the CODA\* house style. The 486 on AI drafts go to the
+model reviewer in batches. What it accepts is applied as a revision, with the
+old spelling kept under «كتابات أخرى»; the line stays a draft. The 70 on
+cited or confirmed lines are settled by a person on the word pages. *Done
+when:* `coda:flags` lists only forms kept on purpose and the reviewer's
+«unsure» answers.
+
 ### Next
 
 **C3. Examples where people look.** Raise example coverage from 28% towards
@@ -395,8 +403,8 @@ Nothing here is *Now*. The site has enough features for its content.
   the player's local midnight instead of 02:00 or 03:00 in Cairo and Riyadh.
   The server accepts today's date plus or minus one. Decided «not now» in
   the 2026-12-29 review: moved to *Later*, trigger: players ask (#36).
-- **One spelling per form, following CODA\*** (shipped 2026-11-15 as code; the review pass over 477 flagged forms is
-  paused since 2026-12-30 and waits in *Later*, #46): a one-screen Arabic house-style page with the
+- **One spelling per form, following CODA\*** (shipped 2026-11-15 as code; the review pass over the flagged forms is
+  C6 in Track C *Now*, #46): a one-screen Arabic house-style page with the
   handful of CODA\* rules (etymological ق ث ذ ض ظ, ة kept, clitics attached,
   dialect letters only where no etymological letter exists), the main form
   made canonical, and a script that flags the existing forms that break the
@@ -500,6 +508,13 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-30. CODA\* spelling (#46) is back in *Now* the same day, as C6 in
+  Track C, restated. A re-run on the live export finds 556 flags on 537
+  forms. The 486 on AI drafts go to the model reviewer in batches; what it
+  accepts is applied as a revision, with the old spelling kept as a variant,
+  and the line stays a draft. The 70 on cited or confirmed lines are settled
+  by a person. The rules misfire (توه is not توة), so nothing is applied
+  without a verdict.
 - 2026-12-30. C1 (#22) restated for the 2,311-word site:
   - Definitions for the 135 words that have none.
   - The proverbs marked.
