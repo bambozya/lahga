@@ -862,6 +862,13 @@
  },
  {
   "dialect": "moroccan",
+  "form": "يگلس",
+  "rule": "gaf",
+  "why": "يگلس comes from جلس, not ق (corrected in review 2026-12-30)",
+  "at": "2026-12-30"
+ },
+ {
+  "dialect": "moroccan",
   "form": "يلهت",
   "rule": "etymological",
   "why": "يلهت من لهث مع إبدال الثاء تاء في النطق",
