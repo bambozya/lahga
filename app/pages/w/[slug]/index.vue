@@ -71,19 +71,23 @@ useSeo({
   },
   jsonLd: () => {
     if (!word.value) return undefined
+    const term = { url: `https://lahga.fyi/w/${word.value.slug}`, headword: word.value.headword }
+    // Each line as a Claim beside the term (#64): its status, source and speakers.
+    const claims = claimsBlock(word.value.groups.flatMap(g => g.entries).map(e => lineClaim(e, term)))
     return [{
       '@context': 'https://schema.org',
       '@type': 'DefinedTerm',
+      '@id': term.url,
       name: word.value.headword,
       description: word.value.definition,
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'لهجة، معجم اللهجات العربية', url: 'https://lahga.fyi', license: 'https://creativecommons.org/licenses/by-sa/4.0/' },
-      url: `https://lahga.fyi/w/${word.value.slug}`,
+      url: term.url,
       inLanguage: 'ar',
       // Each form once per dialect, tagged with that dialect's BCP-47 code
       // (shared/utils/dialectTags.ts), so a machine reading this knows إزيك
       // is Egyptian without parsing the Arabic name next to it.
       ...(tagged.value.length ? { alternateName: tagged.value } : {}),
-    }]
+    }, ...(claims ? [claims] : [])]
     // The BreadcrumbList that used to be declared here now comes from the
     // BreadCrumbs component, so the trail search engines read is the same one
     // the page shows rather than a second copy kept in step by hand.

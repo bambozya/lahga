@@ -39,7 +39,9 @@ useSeo({
   jsonLd: () => {
     const p = page.value
     if (!p) return undefined
-    return {
+    // Each line as a Claim about the word it means (#64).
+    const claims = claimsBlock(p.senses.flatMap(s => s.entries.map(e => lineClaim(e, { url: `https://lahga.fyi/w/${s.word.slug}`, headword: s.word.headword }))))
+    return [{
       '@context': 'https://schema.org',
       '@type': 'DefinedTerm',
       name: p.form,
@@ -47,7 +49,7 @@ useSeo({
       inLanguage: lang.value,
       url: `https://lahga.fyi/f/${p.slug}`,
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'لهجة، معجم اللهجات العربية', url: 'https://lahga.fyi', license: 'https://creativecommons.org/licenses/by-sa/4.0/' },
-    }
+    }, ...(claims ? [claims] : [])]
   },
   image: () => page.value ? `/og/w/${page.value.senses[0]!.word.id}.png` : undefined,
   path: () => page.value ? `/f/${page.value.slug}` : undefined,

@@ -500,6 +500,8 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2026-12-30. The cite button is «المرجع», not «استشهد», which also reads as
+  martyrdom (decision 22, #65).
 - 2026-12-30. R5.1 (#63) shipped through #68, an outside contribution: a
   line's `/c/<id>` follows its word through a slug reset or a merge, and
   `words.merged_into` records where a merged word went. #69 joins R5 in

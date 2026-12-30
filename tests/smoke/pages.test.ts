@@ -95,6 +95,8 @@ describe('the built app', () => {
     const html = await (await fetch(base + page)).text()
     expect(html).toContain(`id="c${entry.linkId}"`)
     expect(html).toContain(`id="entry-${entry.id}"`)
+    // The same line as a Claim in the page's JSON-LD (#64).
+    expect(html).toContain(`"@type":"Claim","@id":"${line.url}"`)
     expect((await fetch(`${base}/c/2147483647`, { redirect: 'manual' })).status).toBe(404)
   })
 

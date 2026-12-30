@@ -125,10 +125,12 @@ drafts give them something to correct, and the confirmations are the product.
     id is the link's. It redirects to the word page at that line's anchor, so
     it keeps working when a slug changes or two words merge. It is not a page
     of its own.
-22. **«استشهد» gives an Arabic line and BibTeX** (2026-12-29, #62), for a
+22. **«المرجع» gives an Arabic line and BibTeX** (2026-12-29, #62), for a
     line or a page. The Arabic sentence names the form, the dialect, the
     meaning, the status, «لهجة، معجم اللهجات العربية», the address and the
-    access date. BibTeX is for researchers.
+    access date. BibTeX is for researchers. The button was first called
+    «استشهد»; renamed 2026-12-30 by the maintainer, because the word also
+    reads as martyrdom.
 23. **The read API is what already exists, documented** (2026-12-29, #62). A
     page at /api lists `/api/words/<slug>`, `/api/forms/<slug>`,
     `/api/dialects/<slug>` and the export files, with the fields promised to
@@ -242,7 +244,7 @@ The second half of the one line only counts if machines can read it.
   citations go into the page's JSON-LD (the form page already carries a
   `DefinedTerm`), not only into the visible design.
 - **An address per claim**, stable, so a claim can be cited and linked to.
-- **«استشهد»**, a button that gives a ready citation for a line or a page.
+- **«المرجع»**, a button that gives a ready citation for a line or a page.
 - **A public read API**, and the data export and the Hugging Face dataset
   extended with status and source.
 - **`llms.txt`**, saying what Lahga is, what the statuses mean, and how to cite.
