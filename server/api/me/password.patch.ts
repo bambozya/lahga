@@ -3,7 +3,11 @@ import { eq } from 'drizzle-orm'
 import { useDb, schema } from '../../db'
 import { readBody$, password } from '../../utils/validate'
 
-/** Changes the password. Accounts that came from Google can set a first password without a current one. */
+/**
+ * Changes the password. Accounts that came from Google can set a first
+ * password without a current one. Every other session of the account ends;
+ * this one stays (#12).
+ */
 export default defineEventHandler(async (event) => {
   const user = await requireUser(event)
   const body = await readBody$(event, v.object({ current: v.optional(v.string()), password }))
@@ -13,6 +17,8 @@ export default defineEventHandler(async (event) => {
     }
   }
   const db = await useDb()
-  await db.update(schema.users).set({ passwordHash: await hashPassword(body.password) }).where(eq(schema.users.id, user.id))
+  const [updated] = await db.update(schema.users).set({ passwordHash: await hashPassword(body.password), passwordChangedAt: new Date() })
+    .where(eq(schema.users.id, user.id)).returning()
+  await renewAfterPasswordChange(event, updated!)
   return { ok: true }
 })

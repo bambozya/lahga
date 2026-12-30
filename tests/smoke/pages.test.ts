@@ -144,4 +144,61 @@ describe('the built app', () => {
     expect(redirect.status).toBe(302)
     expect(redirect.headers.get('location')).toBe(`/w/${encodeURIComponent(keep.slug)}`)
   })
+
+  it('links an entry to a second word, and folds two entries of one dialect into one (#70)', async () => {
+    let cookie = ''
+    const send = (path: string, body: object) => fetch(base + path, {
+      method: 'POST', headers: { 'content-type': 'application/json', origin: base, cookie }, body: JSON.stringify(body),
+    })
+    const post = async <T,>(path: string, body: object) => {
+      const res = await send(path, body)
+      expect(res.status, `${path} ${await res.clone().text()}`).toBe(200)
+      return await res.json() as T
+    }
+    const login = await send('/api/auth/login', admin)
+    cookie = login.headers.getSetCookie().map(c => c.split(';')[0]).join('; ')
+    type Detail = { slug: string, groups: { entries: { id: number, linkId: number, form: string, spellings: string[], examples: { text: string }[], dialect: { slug: string } }[] }[] }
+    const detail = async (id: number) => await (await fetch(`${base}/api/words/${id}`)).json() as Detail
+    const gulf = (d: Detail) => d.groups.flatMap(g => g.entries).filter(e => e.dialect.slug === 'gulf')
+
+    // Three words, three Gulf entries: گلب twice, قلب once.
+    const heart = await post<{ id: number }>('/api/words', { headword: 'فؤاد الدمج', dialect: 'gulf', form: 'قلب' })
+    const core = await post<{ id: number }>('/api/words', { headword: 'لب الدمج', dialect: 'gulf', form: 'گلب' })
+    const chest = await post<{ id: number }>('/api/words', { headword: 'صدر الدمج', dialect: 'gulf', form: 'گلب' })
+    const kept = gulf(await detail(heart.id))[0]!
+    const coreLine = gulf(await detail(core.id))[0]!
+    const chestLine = gulf(await detail(chest.id))[0]!
+
+    // Adding قلب under «لب الدمج» finds the entry under «فؤاد الدمج» and asks first.
+    const asked = await send('/api/entries', { wordId: core.id, dialect: 'gulf', form: 'قلب' })
+    expect(asked.status).toBe(409)
+    const existing = (await asked.json() as { data: { existing: { id: number }[] } }).data.existing
+    expect(existing.map(e => e.id)).toContain(kept.id)
+    expect(await post<{ linked: boolean }>('/api/entries', { wordId: core.id, dialect: 'gulf', form: 'قلب', link: kept.id })).toMatchObject({ id: kept.id, linked: true })
+
+    // The candidates for گلب include قلب; a fold across dialects is refused.
+    const candidates = await (await fetch(`${base}/api/admin/fold-entry?entryId=${chestLine.id}`, { headers: { cookie } })).json() as { id: number }[]
+    expect(candidates.map(c => c.id)).toContain(kept.id)
+    const egyptian = await post<{ id: number }>('/api/words', { headword: 'قلب مصري الدمج', dialect: 'egyptian', form: 'قلب' })
+    const egyptianEntry = (await detail(egyptian.id)).groups.flatMap(g => g.entries)[0]!
+    expect((await send('/api/admin/fold-entry', { absorbId: chestLine.id, keepId: egyptianEntry.id, dryRun: false })).status).toBe(409)
+
+    // گلب under «صدر الدمج» moves: the line keeps its id, the form becomes a spelling, the example comes along.
+    await post('/api/examples', { entryId: chestLine.id, text: 'گلبي يعورني' })
+    const dry = await post<{ moved: number }>('/api/admin/fold-entry', { absorbId: chestLine.id, keepId: kept.id })
+    expect(dry.moved).toBe(1)
+    expect(gulf(await detail(chest.id))[0]!.form, 'a dry run changes nothing').toBe('گلب')
+    expect(await post('/api/admin/fold-entry', { absorbId: chestLine.id, keepId: kept.id, dryRun: false })).toMatchObject({ moved: 1, retired: 0, examples: 1 })
+    const chestNow = gulf(await detail(chest.id))
+    expect(chestNow).toHaveLength(1)
+    expect(chestNow[0]).toMatchObject({ id: kept.id, linkId: chestLine.linkId, form: 'قلب', spellings: ['گلب'] })
+    expect(chestNow[0]!.examples.map(x => x.text)).toContain('گلبي يعورني')
+
+    // گلب under «لب الدمج», where قلب now hangs too: its line is retired, and its /c/ still reaches the word.
+    expect(await post('/api/admin/fold-entry', { absorbId: coreLine.id, keepId: kept.id, dryRun: false })).toMatchObject({ moved: 0, retired: 1 })
+    const coreNow = await detail(core.id)
+    expect(gulf(coreNow).map(e => e.id)).toEqual([kept.id])
+    const old = await fetch(`${base}/c/${coreLine.linkId}`, { redirect: 'manual' })
+    expect(old.headers.get('location')).toBe(`/w/${encodeURIComponent(coreNow.slug)}`)
+  }, 60_000)
 })

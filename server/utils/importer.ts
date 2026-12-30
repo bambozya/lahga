@@ -1,6 +1,7 @@
 import type { H3Event } from 'h3'
 import { eq } from 'drizzle-orm'
 import { useDb, schema } from '../db'
+import { sameSecret } from './secrets'
 
 const SYSTEM_EMAIL = 'system@lahga.invalid'
 
@@ -23,6 +24,7 @@ export async function systemUserId(db: Awaited<ReturnType<typeof useDb>>) {
 export async function requireImporter(event: H3Event) {
   const token = process.env.IMPORT_TOKEN
   const auth = getHeader(event, 'authorization') || ''
-  if (token && token.length >= 32 && auth === `Bearer ${token}`) return null
+  if (token && token.length >= 32 && sameSecret(auth, `Bearer ${token}`)) return null
   return requireAdmin(event)
 }
+

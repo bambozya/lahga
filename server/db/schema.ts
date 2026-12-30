@@ -27,6 +27,11 @@ export const users = pgTable('users', {
   reputation: integer('reputation').notNull().default(0),
   // null for accounts that only ever logged in through a provider (Google, …)
   passwordHash: text('password_hash'),
+  // When the password was last set, by the reset link or in settings (#12). A
+  // session cookie that logged in before this is no longer honoured
+  // (sessionOutdated, server/utils/sessionAge.ts): sessions are sealed cookies
+  // with no server-side list, so this is how «end every other session» works.
+  passwordChangedAt: timestamp('password_changed_at', { withTimezone: true }),
   emailVerifiedAt: timestamp('email_verified_at', { withTimezone: true }),
   avatarUrl: text('avatar_url'),
   bio: text('bio'),
@@ -105,6 +110,8 @@ export const words = pgTable('words', {
   status: contentStatus('status').notNull().default('active'),
 }, t => [
   index('words_headword_normalized_idx').on(t.headwordNormalized),
+  // Search (migration 0005): declared here too, so drizzle-kit sees it and never drops it (#12).
+  index('words_headword_trgm_idx').using('gin', t.headwordNormalized.op('gin_trgm_ops')),
   index('words_created_by_idx').on(t.createdBy),
 ])
 
@@ -140,6 +147,8 @@ export const entries = pgTable('entries', {
   status: contentStatus('status').notNull().default('active'),
 }, t => [
   index('entries_form_normalized_idx').on(t.formNormalized),
+  // Search (migration 0005), declared for drizzle-kit as above.
+  index('entries_form_trgm_idx').using('gin', t.formNormalized.op('gin_trgm_ops')),
   index('entries_dialect_idx').on(t.dialectId),
   index('entries_created_by_idx').on(t.createdBy),
 ])
@@ -161,6 +170,8 @@ export const entrySpellings = pgTable('entry_spellings', {
 }, t => [
   uniqueIndex('entry_spellings_unique').on(t.entryId, t.formNormalized),
   index('entry_spellings_form_normalized_idx').on(t.formNormalized),
+  // Search (migration 0020), declared for drizzle-kit as above.
+  index('entry_spellings_form_trgm_idx').using('gin', t.formNormalized.op('gin_trgm_ops')),
 ])
 
 // ---------- sources: where a line came from ----------

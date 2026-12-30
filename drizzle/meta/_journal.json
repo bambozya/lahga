@@ -162,6 +162,20 @@
       "when": 1798622726309,
       "tag": "0022_word_merges",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798666603089,
+      "tag": "0023_trigram_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798666650971,
+      "tag": "0024_password_changed_at",
+      "breakpoints": true
     }
   ]
 }
