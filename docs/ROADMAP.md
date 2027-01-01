@@ -28,6 +28,7 @@ files; the live sitemap lists 555 URLs.
   have under 50.
 - 28% of entries have an example. 20 words have none. 31 words have no
   definition. No row is marked as a proverb, although a sayings file exists.
+  *(2027-01-01: it holds no proverbs, and neither does the site; see C1.)*
 - 7,278 Palestinian-only words and 11 Jordanian-only words wait in
   `docs/seed/candidates/`. By the content rule, one dialect's form is not a
   page, so they cannot be imported as they are.
@@ -264,10 +265,23 @@ stops new drafting waves until correcting is used.
 ### Now
 
 **C1. Finish what exists** (a few evenings).
-- The 20 words with no example and the 31 with no definition.
-- The 10 rows `check-variety` still flags: fix or retire each.
-- Mark the real proverbs in the sayings file as `proverb`, so that kind can
-  become a filter.
+- ~~The 20 words with no example and the 31 with no definition.~~ Restated
+  2026-12-30 for the 2,311-word site (#22): **definitions for the 138 words
+  that have none** (135, and three more the tidy step cleared on 2027-01-01
+  for only repeating their word). Drafted as short MSA glosses 2027-01-01;
+  each is checked by the maintainer before `npm run definitions:apply` writes
+  it, and the step fills only an empty definition. Examples moved to C3 (#24),
+  since examples are never invented.
+- ~~The 10 rows `check-variety` still flags: fix or retire each.~~ Run on the
+  live export 2027-01-01: 9 flagged. Four are real splits and sit on a keep
+  list with the reason (كراث، مِرفق، نذل، نظيف; `scripts/lib/variety-keep.json`).
+  **Five are left to fix or retire:** رأس، يسلق، رقبة، فيسع، فديتك بروحى. The
+  same day, 3 definitions and 147 meanings that only repeated their word were
+  cleared, each as a revision.
+- ~~Mark the real proverbs in the sayings file as `proverb`, so that kind can
+  become a filter.~~ Checked 2027-01-01: the site and the sayings file have
+  none, so nothing to mark. Proverbs come in as new content, each with its
+  equivalents in other dialects, under «Proverbs as their own list» (#26).
 
 **C2. The weekly miss list** (a habit, not code). Once a week, open
 `/settings/admin/search-misses`, take the words people looked for, run them
@@ -531,6 +545,15 @@ machinery for that.
 
 Newest first. One line each.
 
+- 2027-01-01. C1 (#22): the tidy step cleared 3 definitions and 147 meanings
+  that only repeated their word, each as a revision. `check-variety` on the
+  live export flags 9 words: four real splits go on a keep list with the
+  reason (`scripts/lib/variety-keep.json`), five are left to fix or retire.
+  No proverbs on the site or in the sayings file, so none are marked; they
+  wait for #26 as new content. Definitions for the 138 words without one are
+  drafted as short MSA glosses, and a new admin step (`definitions:apply`)
+  writes only the ones the maintainer has checked, and only where a word has
+  none.
 - 2026-12-30. C6.1 (#70) shipped in 6ed0490 and #70 is closed: the add form
   links an existing entry to a second word instead of making a duplicate,
   and admins and moderators fold a duplicate entry into another from the
