@@ -273,15 +273,17 @@ stops new drafting waves until correcting is used.
   only an empty definition. **134 are live** (2027-01-01, each a revision):
   125 as drafted, 9 reworded where the draft leaned on the headword's root.
   **Three wait for the sense to be decided:** يعلم (teaches or knows), يصدق
-  (believes or tells the truth), دوامة (spinning top or whirlpool). رأس gets
-  none, since it is being retired (below). Examples moved to C3 (#24), since
+  (believes or tells the truth), دوامة (spinning top or whirlpool). رأس got
+  none: it was retired (below). Examples moved to C3 (#24), since
   examples are never invented.
 - ~~The 10 rows `check-variety` still flags: fix or retire each.~~ Run on the
   live export 2027-01-01: 9 flagged. Four are real splits and sit on a keep
   list with the reason (كراث، مِرفق، نذل، نظيف; `scripts/lib/variety-keep.json`).
-  **Five are left to fix or retire:** رأس، يسلق، رقبة، فيسع، فديتك بروحى. The
-  same day, 3 definitions and 147 meanings that only repeated their word were
-  cleared, each as a revision.
+  Of the other five, four were retired the same day: رأس، يسلق، رقبة، and
+  فيسع, whose one Yemeni line now sits under «بسرعة». **One is left:** فديتك
+  بروحى, which has only two lines; it needs more dialects and its headword
+  fixed to روحي. The same day, 3 definitions and 147 meanings that only
+  repeated their word were cleared, each as a revision.
 - ~~Mark the real proverbs in the sayings file as `proverb`, so that kind can
   become a filter.~~ Checked 2027-01-01: the site and the sayings file have
   none, so nothing to mark. Proverbs come in as new content, each with its
