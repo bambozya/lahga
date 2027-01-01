@@ -10,11 +10,14 @@
  * article and the usual spelling drift, and flags the ones not worth a page.
  *
  * Exit code 1 if any word in the files falls below the bar, so it can gate an
- * import.
+ * import. The bar is blunt: two forms can be a real split, كوع in the east
+ * and مرفق in the west. Words a person has looked at and kept are listed in
+ * scripts/lib/variety-keep.json, with why, and are not counted (#22).
  */
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { normalizeArabic } from '../shared/utils/arabic'
+import keepList from './lib/variety-keep.json'
 
 type Entry = { dialect: string, form: string }
 type Word = { headword: string, entries: Entry[] }
@@ -32,7 +35,8 @@ if (!files.length) {
   process.exit(1)
 }
 
-let weak = 0, total = 0
+const keep = new Set((keepList as { headword: string }[]).map(k => k.headword))
+let weak = 0, total = 0, kept = 0
 const rows: { forms: number, headword: string, file: string, sample: string }[] = []
 for (const file of files) {
   const doc: { words: Word[] } = JSON.parse(await readFile(resolve(file), 'utf8'))
@@ -40,6 +44,7 @@ for (const file of files) {
     total++
     const distinct = new Set(w.entries.map(e => key(e.form)))
     if (distinct.size <= 2) {
+      if (keep.has(w.headword)) { kept++; continue }
       weak++
       rows.push({
         forms: distinct.size,
@@ -52,7 +57,8 @@ for (const file of files) {
 }
 rows.sort((a, b) => a.forms - b.forms || a.headword.localeCompare(b.headword))
 const shown = showAll ? rows : rows.slice(0, 30)
-console.log(`\n  ${weak} of ${total} words have two or fewer distinct forms across every dialect:\n`)
+const keptNote = kept ? ` (${kept} more kept on purpose, scripts/lib/variety-keep.json)` : ''
+console.log(`\n  ${weak} of ${total} words have two or fewer distinct forms across every dialect${keptNote}${weak ? ':' : '.'}\n`)
 for (const r of shown) console.log(`   ${r.forms} form${r.forms === 1 ? ' ' : 's'}  ${r.headword.padEnd(18)} ${r.sample.padEnd(34)} ${r.file}`)
 if (rows.length > shown.length) console.log(`   …and ${rows.length - shown.length} more (pass --all)`)
 console.log()

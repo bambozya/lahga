@@ -31,7 +31,8 @@
     "retire-extra": "tsx scripts/retire-extra-forms.ts",
     "seed:peace-corps-jordan": "tsx scripts/import-sources/peace-corps-jordan.ts",
     "coda:flags": "tsx scripts/coda-flags.ts",
-    "coda:apply": "tsx scripts/coda-apply.ts"
+    "coda:apply": "tsx scripts/coda-apply.ts",
+    "definitions:apply": "tsx scripts/definitions-apply.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.8",
