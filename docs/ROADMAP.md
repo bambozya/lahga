@@ -280,10 +280,12 @@ stops new drafting waves until correcting is used.
   live export 2027-01-01: 9 flagged. Four are real splits and sit on a keep
   list with the reason (كراث، مِرفق، نذل، نظيف; `scripts/lib/variety-keep.json`).
   Of the other five, four were retired the same day: رأس، يسلق، رقبة، and
-  فيسع, whose one Yemeni line now sits under «بسرعة». **One is left:** فديتك
-  بروحى, which has only two lines; it needs more dialects and its headword
-  fixed to روحي. The same day, 3 definitions and 147 meanings that only
-  repeated their word were cleared, each as a revision.
+  فيسع, whose one Yemeni line now sits under «بسرعة». The fifth, فديتك بروحي,
+  had only two lines and was the same expression as «روحي فداك»: it was
+  folded into that word on 2027-01-02 (`merge-words`), which took its two
+  confirmed lines. **`check-variety` is done.** The same day, 3 definitions
+  and 147 meanings that only repeated their word were cleared, each as a
+  revision.
 - ~~Mark the real proverbs in the sayings file as `proverb`, so that kind can
   become a filter.~~ Checked 2027-01-01: the site and the sayings file have
   none, so nothing to mark. Proverbs come in as new content, each with its
