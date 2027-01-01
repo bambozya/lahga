@@ -4,7 +4,8 @@ useSeo({ title: 'الإدارة: عمليات بحث بلا نتيجة', noindex
 type SortKey = 'date' | 'count'
 const sort = ref<SortKey>('date')
 const dir = ref<'desc' | 'asc'>('desc')
-const hideBots = ref(false)
+// On by default (#75): terms only crawlers searched are noise for the weekly pass (C2, #23). Untick to see them.
+const hideBots = ref(true)
 const { data: misses, refresh } = await useFetch('/api/admin/search-misses', {
   query: computed(() => ({ sort: sort.value, dir: dir.value, bots: hideBots.value ? '0' : undefined })),
 })

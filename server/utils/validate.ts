@@ -76,6 +76,15 @@ export function searchTerm(raw: unknown, max = 100): string {
 }
 
 /**
+ * A search URL template loaded with its placeholder left in, such as
+ * «{search_term_string}» from the home page's JSON-LD `SearchAction` (#75).
+ * Crawlers fetch it as it stands; it is never a word, so it is not a miss.
+ */
+export function isUnfilledTemplate(term: string): boolean {
+  return /[{}]/.test(term)
+}
+
+/**
  * A numeric id from the route, as in /api/entries/12. Anything that is not a
  * positive whole number gets the route's own 404, the same answer as an id
  * that does not exist: passed on as NaN, it reached the database and came

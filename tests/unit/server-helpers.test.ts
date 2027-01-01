@@ -4,7 +4,7 @@ import { IncomingMessage, ServerResponse } from 'node:http'
 import { Socket } from 'node:net'
 import { cardEntries, dialectGroup } from '../../server/utils/ordering'
 import { rowsOf } from '../../server/utils/sql'
-import { clampParam, idParam } from '../../server/utils/validate'
+import { clampParam, idParam, isUnfilledTemplate } from '../../server/utils/validate'
 
 /** An h3 event whose route matched `params`, as the router would leave it. */
 function eventWith(params: Record<string, string>) {
@@ -87,5 +87,18 @@ describe('cardEntries', () => {
     expect(forms.map(f => f.id)).toEqual([2, 3, 1])
     // A card names the form's own dialect, not its region.
     expect(forms[1]!.dialect).toEqual({ slug: 'cairene', nameAr: 'قاهري' })
+  })
+})
+
+describe('isUnfilledTemplate (#75)', () => {
+  it('knows the JSON-LD search template loaded as it stands', () => {
+    expect(isUnfilledTemplate('{search_term_string}')).toBe(true)
+    expect(isUnfilledTemplate('{query}')).toBe(true)
+  })
+
+  it('lets real searches through, Arabic, Arabizi or digits', () => {
+    expect(isUnfilledTemplate('علاه')).toBe(false)
+    expect(isUnfilledTemplate('dilwa2ti')).toBe(false)
+    expect(isUnfilledTemplate('2026')).toBe(false)
   })
 })

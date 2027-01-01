@@ -162,11 +162,12 @@ async function near(db: Awaited<ReturnType<typeof useDb>>, term: string, max: nu
  * Records a search that matched nothing, upserted by normalised term so this
  * stays a ranked list of missing words (docs/REACH.md, Phase R1), plus one
  * event row with coarse facts about who searched (server/utils/searchVisitor.ts).
- * Skipped for very short terms, which are mostly a typo still being typed.
+ * Skipped for very short terms, which are mostly a typo still being typed,
+ * and for a search URL template a crawler loaded unfilled (#75).
  * Never lets a logging failure break the search itself.
  */
 async function logSearchMiss(event: H3Event, db: Awaited<ReturnType<typeof useDb>>, raw: string, term: string) {
-  if (term.length < 2) return
+  if (term.length < 2 || isUnfilledTemplate(raw)) return
   try {
     const [miss] = await db.insert(schema.searchMisses)
       .values({ term: raw.slice(0, 200), termNormalized: term })
