@@ -12,7 +12,8 @@ const route = useRoute()
 const activeQuery = computed(() => String(route.query.q ?? '').trim())
 
 type WordList = { id: number, slug: string, headword: string, definition: string | null, score: number,
-  entries: { id: number, form: string, dialect: { slug: string, nameAr: string } }[] }[]
+  entries: { id: number, form: string, dialect: { slug: string, nameAr: string } }[],
+  spelledAs?: { spelling: string, form: string, dialect: { slug: string, nameAr: string } } | null }[]
 
 const searchHeaders = useSearchHeaders()
 const { data: words, status, refresh } = await useFetch<WordList>('/api/words', {
@@ -56,12 +57,17 @@ const { data: suggestions } = await useAsyncData<WordList>('near', () => (
 // Results the looser second search found (optional ال, ت/ث and the like, see
 // looseArabicPattern): none of them holds the term as it was typed. Said so,
 // so a near-spelling is never passed off as the word itself.
-const loose = computed(() => {
-  if (!activeQuery.value || !count.value) return false
+const direct = computed(() => {
+  if (!activeQuery.value || !count.value) return true
   const t = normalizeArabic(activeQuery.value)
   const has = (s: string) => normalizeArabic(s).includes(t)
-  return !words.value!.some(w => has(w.headword) || w.entries.some(e => has(e.form)))
+  return words.value!.some(w => has(w.headword) || w.entries.some(e => has(e.form)))
 })
+// Found as another spelling of a form (#76): «علاه» is how some write the
+// Algerian علاش. That is the word itself, not a near-spelling, so the page
+// names the form it belongs to instead.
+const spelled = computed(() => direct.value ? null : words.value?.find(w => w.spelledAs)?.spelledAs ?? null)
+const loose = computed(() => !direct.value && !spelled.value)
 
 // «ليست الكلمة التي أبحث عنها»: the search found words, but not the one meant.
 // Only the searcher can tell a near-spelling from a word we lack, so they say
@@ -179,7 +185,8 @@ useSeo({
     </div>
 
     <template v-else-if="words?.length">
-      <p v-if="loose" class="loose">لم نجد «{{ activeQuery }}» بهذا الإملاء، فهذه أقرب الكلمات إليها.</p>
+      <p v-if="spelled" class="loose">«{{ spelled.spelling }}» كتابة أخرى لـ«{{ spelled.form }}» ({{ spelled.dialect.nameAr }}).</p>
+      <p v-else-if="loose" class="loose">لم نجد «{{ activeQuery }}» بهذا الإملاء، فهذه أقرب الكلمات إليها.</p>
       <dl :aria-busy="shuffling">
         <FormCard v-if="formHit && activeQuery" :form="formHit" />
         <WordCard v-for="w in words" :key="w.id" :word="w" />

@@ -72,9 +72,12 @@ export default defineEventHandler(async (event) => {
   const order = new Map(ids.map((r, i) => [r.id, i]))
   const rows = await db.query.words.findMany({
     where: sql`${schema.words.id} in (${sql.join(ids.map(r => sql`${r.id}`), sql`, `)})`,
-    with: { links: { with: { entry: { with: { dialect: { with: { parent: true } } } } } } },
+    with: { links: { with: { entry: { with: { dialect: { with: { parent: true } }, spellings: true } } } } },
   })
-  return shape(rows.sort((a, b) => order.get(a.id)! - order.get(b.id)!))
+  // A word found only through another spelling says which (#76). Not after the
+  // looser second try: that one found a near-spelling, and the page says so.
+  const sorted = rows.sort((a, b) => order.get(a.id)! - order.get(b.id)!)
+  return shape(sorted).map((w, i) => ({ ...w, spelledAs: loose ? null : spellingHit(sorted[i]!, term) }))
 })
 
 /**

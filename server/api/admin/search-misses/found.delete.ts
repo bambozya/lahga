@@ -6,7 +6,8 @@ import { useDb, schema } from '../../../db'
  * added since, as a headword or as a dialect form. "Would now answer" is the
  * search's own rule (server/api/words/index.get.ts): the normalised term found
  * anywhere inside an active headword, or inside an active form actively linked
- * to an active word. Works on the whole table, not only the rows the page shows.
+ * to an active word, or inside one of that form's other spellings (#76).
+ * Works on the whole table, not only the rows the page shows.
  * A term someone reported (POST /api/search-misses) stays: they saw what the
  * search found and said it was not their word, so «found» does not settle it.
  */
@@ -17,6 +18,7 @@ export default defineEventHandler(async (event) => {
   const w = schema.words
   const en = schema.entries
   const l = schema.wordEntryLinks
+  const sp = schema.entrySpellings
 
   // The term as a LIKE pattern, its own % and _ escaped so they match themselves.
   const pattern = sql`'%' || replace(replace(replace(${m.termNormalized}, '\\', '\\\\'), '%', '\\%'), '_', '\\_') || '%'`
@@ -28,6 +30,13 @@ export default defineEventHandler(async (event) => {
       join ${w} on ${w.id} = ${l.wordId}
       where ${en.status} = 'active' and ${l.status} = 'active' and ${w.status} = 'active'
         and ${en.formNormalized} ilike ${pattern}
+    ) or exists (
+      select 1 from ${sp}
+      join ${en} on ${en.id} = ${sp.entryId}
+      join ${l} on ${l.entryId} = ${en.id}
+      join ${w} on ${w.id} = ${l.wordId}
+      where ${en.status} = 'active' and ${l.status} = 'active' and ${w.status} = 'active'
+        and ${sp.formNormalized} ilike ${pattern}
     )`
 
   const rows = await db.transaction(async (tx) => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createEvent } from 'h3'
 import { IncomingMessage, ServerResponse } from 'node:http'
 import { Socket } from 'node:net'
-import { cardEntries, dialectGroup } from '../../server/utils/ordering'
+import { cardEntries, dialectGroup, spellingHit } from '../../server/utils/ordering'
 import { rowsOf } from '../../server/utils/sql'
 import { clampParam, idParam, isUnfilledTemplate } from '../../server/utils/validate'
 
@@ -100,5 +100,33 @@ describe('isUnfilledTemplate (#75)', () => {
     expect(isUnfilledTemplate('علاه')).toBe(false)
     expect(isUnfilledTemplate('dilwa2ti')).toBe(false)
     expect(isUnfilledTemplate('2026')).toBe(false)
+  })
+})
+
+describe('spellingHit (#76)', () => {
+  const algeria = { slug: 'algerian', nameAr: 'جزائري', parent: null }
+  const morocco = { slug: 'moroccan', nameAr: 'مغربي', parent: null }
+  const link = (id: number, form: string, spellings: string[], dialect = algeria, up = 1, status = 'active') => ({
+    status,
+    entry: { id, form, formNormalized: form, score: up, upvotes: up, downvotes: 0, status: 'active', dialect,
+      spellings: spellings.map(s => ({ form: s, formNormalized: s })) },
+  })
+  const word = (links: ReturnType<typeof link>[]) => ({ headwordNormalized: 'لماذا', links })
+
+  it('names the spelling, its form and the dialect', () => {
+    expect(spellingHit(word([link(1, 'علاش', ['علاه'])]), 'علاه'))
+      .toEqual({ spelling: 'علاه', form: 'علاش', dialect: { slug: 'algerian', nameAr: 'جزائري' } })
+  })
+
+  it('says nothing when the headword or a live form holds the term', () => {
+    expect(spellingHit(word([link(1, 'علاش', ['علاه'])]), 'علاش')).toBeNull()
+    expect(spellingHit(word([link(1, 'علاش', ['علاه'])]), 'لماذا')).toBeNull()
+    expect(spellingHit(word([link(1, 'علاش', ['علاه']), link(2, 'علاه', [], morocco)]), 'علاه')).toBeNull()
+  })
+
+  it('ignores hidden links, and takes the first form in card order', () => {
+    expect(spellingHit(word([link(1, 'علاش', ['علاه'], algeria, 1, 'hidden')]), 'علاه')).toBeNull()
+    const two = word([link(1, 'علاش', ['علاه'], algeria, 1), link(2, 'علاش', ['علاه'], morocco, 9)])
+    expect(spellingHit(two, 'علاه')?.dialect.slug).toBe('moroccan')
   })
 })

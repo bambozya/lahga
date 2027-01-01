@@ -60,3 +60,27 @@ export function cardEntries(links: CardLink[]) {
     .flatMap(g => g.entries)
     .map(e => ({ id: e.id, form: e.form, formVocalized: e.formVocalized, dialect: e.dialect }))
 }
+
+type SpelledLink = CardLink & { entry: CardLink['entry'] & { formNormalized: string, spellings?: { form: string, formNormalized: string }[] } }
+
+/**
+ * When a search finds a word only through one of its other spellings
+ * («كتابات أخرى»): which spelling, of which form, in which dialect (#76).
+ * «علاه» finds لماذا through the Algerian علاش, and the page says so instead
+ * of calling the result a near-spelling. Null when the term is in the
+ * headword or a live form itself, since then the card already shows it. The
+ * first form in card order wins. `term` and the stored forms are both
+ * normalised, and the test is the search's own: the term anywhere inside.
+ */
+export function spellingHit(word: { headwordNormalized: string, links: SpelledLink[] }, term: string) {
+  if (!term) return null
+  const live = word.links.filter(l => l.status === 'active' && l.entry.status === 'active')
+  if (word.headwordNormalized.includes(term) || live.some(l => l.entry.formNormalized.includes(term))) return null
+  const byId = new Map(live.map(l => [l.entry.id, l.entry]))
+  for (const card of cardEntries(live)) {
+    const entry = byId.get(card.id)!
+    const spelling = entry.spellings?.find(sp => sp.formNormalized.includes(term))
+    if (spelling) return { spelling: spelling.form, form: entry.form, dialect: card.dialect }
+  }
+  return null
+}
