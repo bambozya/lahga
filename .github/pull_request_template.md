@@ -1,5 +1,7 @@
 Implements the spec in #
 
+<!-- Put the number of an open issue labelled `spec` after the # above: the `spec` check fails without it. See CONTRIBUTING.md. -->
+
 **Acceptance criteria.** Copy them from the spec and give the proof of each.
 - [ ] … `tests/unit/…` passes
 - [ ] … checked on … (width, browser)

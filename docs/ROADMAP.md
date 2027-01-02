@@ -196,6 +196,15 @@ midnight UTC in both games. Reveals re-check that the entry is still visible.
 not happened yet. An alert on the admin page when the curated daily queue
 drops under 14 days.
 
+**A9. Every change names its spec** — spec [#78](https://github.com/bambozya/lahga/issues/78), in progress. (an evening,
+once its decisions are taken). A CI check that fails a change naming no open
+spec, so "no code without a spec" is a rule the repository checks rather
+than a habit. Most work goes straight to `main` without a PR, so the first
+decision is whether pushes are checked too, and whether an unchecked push may
+deploy. *Acceptance criteria, in short:* a PR or push naming no open spec
+fails a check called `spec`, a PR naming one passes, and the exemptions are
+short and written down.
+
 ### Next
 
 - **Precomputed rankings.** — spec [#10](https://github.com/bambozya/lahga/issues/10), open. Divergence scores, dialect pairs and group counts
@@ -571,6 +580,9 @@ right amount of machinery for that.
 
 Newest first. One line each.
 
+- 2027-01-02. A9 (#78) added to Track A *Now*: a CI check that every change
+  names its spec. Its decisions come first, above all whether direct pushes
+  to `main`, which is how almost all work arrives, are checked too.
 - 2027-01-02. «What is deliberately not planned» brought up to date. A public
   API is no longer excluded: the read API exists, documented at /api (#67),
   and what stays excluded is new endpoints. «AI-written content» becomes AI

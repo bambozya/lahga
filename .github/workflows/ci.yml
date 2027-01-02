@@ -28,11 +28,35 @@ jobs:
       - run: npm run build
       - run: npm run test:smoke
 
+  # Every change names its spec (#78, CONTRIBUTING.md). A push to main goes
+  # live only if one of its commits names an open spec (#N), or names a merged
+  # pull request that named one. Pull requests have their own `spec` check,
+  # in spec.yml. Branch protection sends changes through pull requests; this
+  # job is the backstop for a push that bypasses it.
+  spec-push:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx tsx scripts/spec-check.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   # Asks Coolify to build and swap the app, waits for the result, then checks
   # the live site answers. Needs the repository secret COOLIFY_TOKEN: a Coolify
   # API token with the "deploy" and "read" permissions.
   deploy:
-    needs: check
+    needs: [check, spec-push]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25

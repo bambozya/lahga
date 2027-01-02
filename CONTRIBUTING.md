@@ -30,8 +30,9 @@ goes through the same steps, in the open, as a GitHub issue labelled
    criteria and gives the proof of each. If the work departs from the spec,
    the spec is updated first, so the issue always says what was built.
 6. **Verify.** CI runs typecheck, the unit tests, the build and the smoke test
-   on every push. A deploy goes out only when they pass. The live checks are
-   done on lahga.fyi after the deploy.
+   on every push, and the `spec` check on every pull request (see below). A
+   deploy goes out only when they pass. The live checks are done on lahga.fyi
+   after the deploy.
 7. **Close.** The spec closes when every criterion is ticked, with a comment
    naming the commit and what was checked.
 
@@ -45,6 +46,27 @@ goes through the same steps, in the open, as a GitHub issue labelled
   [docs/REFERENCE.md](docs/REFERENCE.md), and specs cite them by number.
 - The product itself is specified in [docs/PROJECT.md](docs/PROJECT.md) and
   the database in [docs/DATA_MODEL.md](docs/DATA_MODEL.md).
+
+## The spec check
+
+The repository enforces "no code without a spec" (#78):
+
+- **`main` changes only through pull requests**, for the maintainer too, and
+  a pull request merges only when the `check` and `spec` checks pass.
+- **`spec`** passes when the PR description names an **open** issue labelled
+  `spec`: «Implements the spec in #N» (the template's first line) or
+  «Closes #N». Editing the description runs it again. A spec that is already
+  closed doesn't count, so a follow-up gets a small spec of its own.
+- **There are no exemptions.** Docs-only changes and Dependabot's dependency
+  bumps name a spec too. On a Dependabot PR, add the line to its description
+  by hand.
+- **A push to `main` goes live only if it names a spec.** Its commits must
+  name an open spec (`#N`), or a merged pull request that named one. A merge
+  through GitHub does this by itself. This is the backstop for a push that
+  gets past branch protection.
+
+The rule is in [scripts/lib/spec-check.ts](scripts/lib/spec-check.ts), with
+its tests in [tests/unit/spec-check.test.ts](tests/unit/spec-check.test.ts).
 
 ## Pull requests from outside
 

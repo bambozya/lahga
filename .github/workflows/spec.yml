@@ -1,0 +1,36 @@
+# Every change names its spec (#78, CONTRIBUTING.md). A pull request passes
+# only if its description names an open issue labelled `spec`, as
+# «Implements the spec in #N» (the PR template) or «Closes #N». There are no
+# exemptions, Dependabot included: its PRs get the line added by hand. `spec`
+# is a required check on main, together with CI's `check`.
+#
+# It runs the checker from the base branch, never the pull request's own copy,
+# so a pull request cannot change the rule it is checked against. It reads
+# only the description, which is why editing it re-runs the check.
+name: Spec
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  spec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx tsx scripts/spec-check.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
