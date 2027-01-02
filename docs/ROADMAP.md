@@ -205,6 +205,15 @@ deploy. *Acceptance criteria, in short:* a PR or push naming no open spec
 fails a check called `spec`, a PR naming one passes, and the exemptions are
 short and written down.
 
+**A10. Every pull request is reviewed against its spec** — spec [#80](https://github.com/bambozya/lahga/issues/80), in progress. (an evening
+or two). The `spec` check proves a PR names its spec, not that it does only
+what the spec asks. Claude reads the spec beside the diff and keeps one
+comment on the PR; the maintainer reads it and ticks «Scope review» in the
+PR template. Advisory, never a required check; PRs from forks are reviewed
+by a run by hand. *Acceptance criteria, in short:* a PR with a change outside
+its spec gets a comment flagging it, one within its spec gets a short
+«within scope», and a new push runs the review again.
+
 ### Next
 
 - **Precomputed rankings.** — spec [#10](https://github.com/bambozya/lahga/issues/10), open. Divergence scores, dialect pairs and group counts
@@ -259,6 +268,17 @@ endpoint with nothing copied.
 of the same guard. `cardEntries` and the group mapping extracted. Shared
 validators for route and query parameters. Constants move out of handler
 files so utilities stop importing from routes.
+
+**B7. Roadmap and docs upkeep** — spec [#79](https://github.com/bambozya/lahga/issues/79), in progress (standing: it stays open). (minutes
+per pull request). Since #78, every change goes through a pull request that
+names an open spec. This is the spec for keeping the documents true:
+decision-log lines, moving items between horizons, status markers, and
+figures or sentences that have gone stale, in `docs/` and README.md. Code,
+process rules and new items need specs of their own. *Acceptance criteria,
+in short:* each pull request under it touches only `docs/**` and README.md,
+and a new decision is also a line in the log. The `spec` check enforces the
+scope: #79 carries the `docs-only` label, and a pull request naming it fails
+if it touches any other file.
 
 ### Next
 
@@ -580,6 +600,16 @@ right amount of machinery for that.
 
 Newest first. One line each.
 
+- 2027-01-02. A10 (#80) added to Track A *Now*: every pull request gets a
+  review against its spec, because a file-path check can't say whether a
+  change stays within what the spec asks. Claude comments and the
+  maintainer ticks «Scope review»; advisory only, since a model's verdict
+  varies from run to run; fork PRs, which get no secrets, are run by hand.
+- 2027-01-02. B7 (#79) added to Track B *Now*: a standing spec for roadmap
+  and docs upkeep, so keeping the documents true stays cheap under the spec
+  rule (#78). The same day, the `spec` check was made to enforce its scope.
+  A spec labelled `docs-only` covers only `docs/**` and README.md, because
+  a spec that never closes could otherwise be named for anything.
 - 2027-01-02. A9 (#78) added to Track A *Now*: a CI check that every change
   names its spec. Its decisions come first, above all whether direct pushes
   to `main`, which is how almost all work arrives, are checked too.

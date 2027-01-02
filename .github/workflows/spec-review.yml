@@ -1,0 +1,61 @@
+# Every pull request is reviewed against its spec (#80, CONTRIBUTING.md).
+# Claude reads the spec the PR names, the description and the diff, and keeps
+# one comment on the PR: changes the spec doesn't ask for, criteria not met
+# or without their proof, anything under «Out of scope», departures the
+# description doesn't list. The maintainer reads it and ticks «Scope review».
+#
+# Advisory: never a required check, and the job passes even when the review
+# could not be made. It runs the reviewer from the base branch and reads the
+# pull request only as text from the API; the PR's own code is never checked
+# out or run.
+#
+# Pull requests from forks get no secrets, so the job skips them. Run it by
+# hand for those: Actions → Spec review → Run workflow, with the PR number
+# (or `gh workflow run spec-review.yml -f pr=N`).
+#
+# Needs the repository secret ANTHROPIC_API_KEY.
+name: Spec review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: spec-review-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Skip fork PRs (no secrets), and description edits that left the body
+    # alone (a title change).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       (github.event.action != 'edited' || github.event.changes.body != null))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx tsx scripts/spec-review.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PR_NUMBER: ${{ inputs.pr }}
