@@ -54,7 +54,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npx tsx scripts/spec-review.ts
+      # Advisory: if the base branch has no reviewer yet (the PR that adds
+      # it), say so and pass.
+      - run: |
+          if [ ! -f scripts/spec-review.ts ]; then
+            echo "The base branch has no scripts/spec-review.ts yet, so there is no review." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          npx tsx scripts/spec-review.ts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
