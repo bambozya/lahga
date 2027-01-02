@@ -212,6 +212,13 @@ spec and ticks the «Scope review» checklist in the PR template. *Acceptance
 criteria, in short:* every merged PR has its «Scope review» ticked, and a
 change outside its spec is caught there.
 
+**A11. The «Scope review» ticks are checked** — spec [#84](https://github.com/bambozya/lahga/issues/84), in progress. (an evening).
+A10's checklist is a habit: #83 merged with its boxes empty. A required
+check, `scope-review`, fails until every box is ticked by someone with write
+access after the latest push. *Acceptance criteria, in short:* a PR with an
+empty box, ticks from an outsider, or ticks older than the last push fails;
+ticking the boxes reruns the check and it passes.
+
 ### Next
 
 - **Precomputed rankings.** — spec [#10](https://github.com/bambozya/lahga/issues/10), open. Divergence scores, dialect pairs and group counts
@@ -598,6 +605,11 @@ right amount of machinery for that.
 
 Newest first. One line each.
 
+- 2027-01-02. A11 (#84) added to Track A *Now*: the «Scope review» ticks
+  are checked, after #83 merged with its boxes empty. A separate required
+  check, ticks only from someone with write access, and only after the
+  latest push, whose time comes from GitHub's own run record rather than a
+  commit date anyone can set.
 - 2027-01-02. A10 (#80) closed: the «Scope review» checklist shipped in
   PR #81. Closed before its live check, which the next merged PR makes.
 - 2027-01-02. A10 (#80) added to Track A *Now*: every pull request is
