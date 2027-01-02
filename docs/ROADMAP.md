@@ -205,7 +205,7 @@ deploy. *Acceptance criteria, in short:* a PR or push naming no open spec
 fails a check called `spec`, a PR naming one passes, and the exemptions are
 short and written down.
 
-**A10. Every pull request is reviewed against its spec** — spec [#80](https://github.com/bambozya/lahga/issues/80), in progress. (minutes
+**A10. Every pull request is reviewed against its spec** — spec [#80](https://github.com/bambozya/lahga/issues/80), done. (minutes
 a PR). The `spec` check proves a PR names its spec, not that it does only
 what the spec asks. Before merging, the maintainer reads the diff beside the
 spec and ticks the «Scope review» checklist in the PR template. *Acceptance
@@ -598,6 +598,8 @@ right amount of machinery for that.
 
 Newest first. One line each.
 
+- 2027-01-02. A10 (#80) closed: the «Scope review» checklist shipped in
+  PR #81. Closed before its live check, which the next merged PR makes.
 - 2027-01-02. A10 (#80) added to Track A *Now*: every pull request is
   reviewed against its spec, because a file-path check can't say whether a
   change stays within what the spec asks. The maintainer does it with a
