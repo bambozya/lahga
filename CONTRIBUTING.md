@@ -29,6 +29,8 @@ goes through the same steps, in the open, as a GitHub issue labelled
    [PR template](.github/pull_request_template.md). It copies the acceptance
    criteria and gives the proof of each. If the work departs from the spec,
    the spec is updated first, so the issue always says what was built.
+   Before merging, the maintainer does the **spec review** (see below) and
+   ticks the template's «Scope review».
 6. **Verify.** CI runs typecheck, the unit tests, the build and the smoke test
    on every push, and the `spec` check on every pull request (see below). A
    deploy goes out only when they pass. The live checks are done on lahga.fyi
@@ -49,7 +51,7 @@ goes through the same steps, in the open, as a GitHub issue labelled
 
 ## The spec check
 
-The repository enforces "no code without a spec" (#78):
+The repository enforces "no code without a spec" ([#78](https://github.com/bambozya/lahga/issues/78)):
 
 - **`main` changes only through pull requests**, for the maintainer too, and
   a pull request merges only when the `check` and `spec` checks pass.
@@ -57,6 +59,10 @@ The repository enforces "no code without a spec" (#78):
   `spec`: «Implements the spec in #N» (the template's first line) or
   «Closes #N». Editing the description runs it again. A spec that is already
   closed doesn't count, so a follow-up gets a small spec of its own.
+- **A spec labelled `docs-only` covers only `docs/**` and README.md.** The
+  standing upkeep spec, [#79](https://github.com/bambozya/lahga/issues/79), is one.
+  A pull request that names it fails if it touches any other file. Name an
+  ordinary spec for the rest, or split the pull request.
 - **There are no exemptions.** Docs-only changes and Dependabot's dependency
   bumps name a spec too. On a Dependabot PR, add the line to its description
   by hand.
@@ -67,6 +73,22 @@ The repository enforces "no code without a spec" (#78):
 
 The rule is in [scripts/lib/spec-check.ts](scripts/lib/spec-check.ts), with
 its tests in [tests/unit/spec-check.test.ts](tests/unit/spec-check.test.ts).
+
+### The spec review
+
+The `spec` check proves a pull request names its spec. It can't tell whether
+the change does only what the spec asks, so a person reads that
+([#80](https://github.com/bambozya/lahga/issues/80)). Before merging, the
+maintainer reads the diff beside the spec (its *Spec*, *Plan* and *Tasks*)
+and ticks the «Scope review» checklist in the PR description:
+
+- every changed file is asked for by the spec, or listed under *Departures*;
+- nothing falls under the spec's *Out of scope*;
+- each criterion ticked in the description has the proof it names.
+
+If a box can't be ticked, the PR changes, or the spec is updated first. The
+review is about scope, not code: style, naming and bugs are a different
+review.
 
 ## Pull requests from outside
 

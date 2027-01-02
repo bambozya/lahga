@@ -34,7 +34,8 @@ async function issue(n: number): Promise<Issue | Missing | { number: number, kin
   const it = await gh(`/issues/${n}`)
   if (!it) return { number: n, kind: 'missing' }
   if (it.pull_request) return { number: n, kind: 'pr-ref' }
-  return { number: n, kind: 'issue', open: it.state === 'open', spec: it.labels.some((l: any) => (l.name ?? l) === 'spec') }
+  const labels: string[] = it.labels.map((l: any) => l.name ?? l)
+  return { number: n, kind: 'issue', open: it.state === 'open', spec: labels.includes('spec'), docsOnly: labels.includes('docs-only') }
 }
 
 async function lookup(n: number): Promise<Found> {
@@ -49,13 +50,29 @@ async function lookup(n: number): Promise<Found> {
   return { number: n, kind: 'pr', merged: !!pr?.merged, names }
 }
 
+/** Every file a pull request touches, the old name of a renamed file included. */
+async function prFiles(n: number): Promise<string[] | null> {
+  const files: string[] = []
+  for (let page = 1; page <= 30; page++) {
+    const batch = await gh(`/pulls/${n}/files?per_page=100&page=${page}`)
+    if (!batch) return null
+    for (const f of batch) files.push(f.filename, ...(f.previous_filename ? [f.previous_filename] : []))
+    if (batch.length < 100) return files
+  }
+  return null // over 3,000 files: GitHub stops listing them
+}
+
 let mode: 'pr' | 'push'
 let numbers: number[]
+// The files are only looked up when a docs-only spec is named.
+let files: () => Promise<string[] | null>
 if (eventName === 'pull_request' || eventName === 'pull_request_target') {
   mode = 'pr'
   numbers = prRefs(event.pull_request?.body)
+  files = () => prFiles(event.pull_request.number)
 } else if (eventName === 'push') {
   mode = 'push'
+  files = async () => (event.commits ?? []).flatMap((c: any) => [...(c.added ?? []), ...(c.modified ?? []), ...(c.removed ?? [])])
   const messages: string[] = (event.commits ?? []).map((c: any) => c.message)
   if (event.head_commit?.message) messages.push(event.head_commit.message)
   numbers = [...new Set(messages.flatMap(commitRefs))]
@@ -70,11 +87,12 @@ if (eventName === 'pull_request' || eventName === 'pull_request_target') {
 
 const found: Found[] = []
 for (const n of numbers) found.push(await lookup(n))
-const verdict = judge(mode, found)
+const needsFiles = found.some(f => f.kind === 'issue' && f.open && f.spec && f.docsOnly)
+const verdict = judge(mode, found, needsFiles ? await files() : null)
 
 const lines = verdict.ok
   ? [`Names spec #${verdict.spec}.`]
-  : ['This change names no open spec.', ...verdict.reasons]
+  : ['This change is not covered by an open spec.', ...verdict.reasons]
 console.log(lines.join('\n'))
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### spec\n\n${lines.join('\n\n')}\n`)
 process.exit(verdict.ok ? 0 : 1)

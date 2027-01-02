@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { commitRefs, judge, MAX_REFS, prRefs, type Found } from '../../scripts/lib/spec-check'
+import { commitRefs, inDocsScope, judge, MAX_REFS, prRefs, type Found } from '../../scripts/lib/spec-check'
 
 const spec = (number: number, open = true): Found => ({ number, kind: 'issue', open, spec: true })
+const docs = (number: number, open = true): Found => ({ number, kind: 'issue', open, spec: true, docsOnly: true })
 const plain = (number: number): Found => ({ number, kind: 'issue', open: true, spec: false })
 const missing = (number: number): Found => ({ number, kind: 'missing' })
 const pull = (number: number, merged: boolean, names: Found[] = []): Found =>
@@ -85,5 +86,38 @@ describe('judge on a push to main (#78)', () => {
 
   it('still refuses a closed spec named directly', () => {
     expect(judge('push', [spec(63, false)]).ok).toBe(false)
+  })
+})
+
+describe('a docs-only spec covers docs/** and README.md only (#79)', () => {
+  it('knows the scope', () => {
+    expect(inDocsScope('docs/ROADMAP.md')).toBe(true)
+    expect(inDocsScope('README.md')).toBe(true)
+    expect(inDocsScope('CONTRIBUTING.md')).toBe(false)
+    expect(inDocsScope('app/docs/x.vue')).toBe(false)
+    expect(inDocsScope('.github/pull_request_template.md')).toBe(false)
+  })
+
+  it('passes a change that stays in scope', () => {
+    expect(judge('pr', [docs(79)], ['docs/ROADMAP.md', 'README.md']).spec).toBe(79)
+    expect(judge('push', [docs(79)], ['docs/PLAN.md']).ok).toBe(true)
+  })
+
+  it('fails a change that leaves it, and names the files', () => {
+    const v = judge('pr', [docs(79)], ['docs/ROADMAP.md', 'scripts/spec-check.ts'])
+    expect(v.ok).toBe(false)
+    expect(v.reasons[0]).toMatch(/docs-only spec.*scripts\/spec-check\.ts/)
+  })
+
+  it('fails when the files could not be listed', () => {
+    expect(judge('pr', [docs(79)], null).reasons[0]).toMatch(/could not be listed/)
+  })
+
+  it('lets an ordinary open spec cover the rest', () => {
+    expect(judge('pr', [docs(79), spec(78)], ['docs/ROADMAP.md', 'scripts/spec-check.ts']).spec).toBe(78)
+  })
+
+  it('still needs it open', () => {
+    expect(judge('pr', [docs(79, false)], ['docs/ROADMAP.md']).ok).toBe(false)
   })
 })
