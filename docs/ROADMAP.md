@@ -264,7 +264,9 @@ stops new drafting waves until correcting is used.
 
 ### Now
 
-**C1. Finish what exists** (a few evenings).
+**C1. Finish what exists** (a few evenings). *Done 2027-01-02, #22 closed:*
+every active word has a definition, and `check-variety` passes on the live
+export (0 of 2,306 flagged, 4 kept on purpose).
 - ~~The 20 words with no example and the 31 with no definition.~~ Restated
   2026-12-30 for the 2,311-word site (#22): **definitions for the 138 words
   that have none** (135, and three more the tidy step cleared on 2027-01-01
@@ -272,9 +274,9 @@ stops new drafting waves until correcting is used.
   and checked before `npm run definitions:apply` wrote them; the step fills
   only an empty definition. **134 are live** (2027-01-01, each a revision):
   125 as drafted, 9 reworded where the draft leaned on the headword's root.
-  **Three wait for the sense to be decided:** يعلم (teaches or knows), يصدق
-  (believes or tells the truth), دوامة (spinning top or whirlpool). رأس got
-  none: it was retired (below). Examples moved to C3 (#24), since
+  The last three, whose sense had to be decided first, went live 2027-01-02:
+  يعلم as «teaches», يصدق as «believes», دوامة as «whirlpool». رأس got none:
+  it was retired (below). Examples moved to C3 (#24), since
   examples are never invented.
 - ~~The 10 rows `check-variety` still flags: fix or retire each.~~ Run on the
   live export 2027-01-01: 9 flagged. Four are real splits and sit on a keep
