@@ -7,6 +7,11 @@
 # It runs the checker from the base branch, never the pull request's own copy,
 # so a pull request cannot change the rule it is checked against. It reads
 # only the description, which is why editing it re-runs the check.
+#
+# `scope-review` (#84), also required, fails until the «Scope review»
+# checklist at the end of the description is ticked, by someone with write
+# access, after the latest push. Ticking a box edits the description, so the
+# check reruns by itself.
 name: Spec
 
 on:
@@ -14,6 +19,7 @@ on:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
+  actions: read
   contents: read
   issues: read
   pull-requests: read
@@ -32,5 +38,28 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npx tsx scripts/spec-check.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  scope-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # The PR that adds this check runs before the base branch has it: say
+      # so and pass. Once merged, a PR can't remove it from the base branch.
+      - run: |
+          if [ ! -f scripts/scope-review.ts ]; then
+            echo "The base branch has no scripts/scope-review.ts yet, so there is nothing to check." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          npx tsx scripts/scope-review.ts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

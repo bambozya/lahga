@@ -54,7 +54,8 @@ goes through the same steps, in the open, as a GitHub issue labelled
 The repository enforces "no code without a spec" ([#78](https://github.com/bambozya/lahga/issues/78)):
 
 - **`main` changes only through pull requests**, for the maintainer too, and
-  a pull request merges only when the `check` and `spec` checks pass.
+  a pull request merges only when the `check`, `spec` and `scope-review`
+  checks pass.
 - **`spec`** passes when the PR description names an **open** issue labelled
   `spec`: «Implements the spec in #N» (the template's first line) or
   «Closes #N». Editing the description runs it again. A spec that is already
@@ -89,6 +90,21 @@ and ticks the «Scope review» checklist in the PR description:
 If a box can't be ticked, the PR changes, or the spec is updated first. The
 review is about scope, not code: style, naming and bugs are a different
 review.
+
+The **`scope-review`** check makes sure the ticks are there
+([#84](https://github.com/bambozya/lahga/issues/84)). It fails until:
+
+- every box in «Scope review» is ticked (a PR without the section fails:
+  copy it from the template);
+- the last edit to the description was made by someone with write access,
+  so the author of an outside PR can't tick their own boxes;
+- that edit came after the latest push. Ticks made when the PR was opened,
+  or before a new commit, don't count. After reading the new commits, edit
+  the description again: tick, or untick and retick one box.
+
+Ticking a box edits the description, so the check reruns by itself. The
+rule is in [scripts/lib/scope-review.ts](scripts/lib/scope-review.ts), with
+its tests in [tests/unit/scope-review.test.ts](tests/unit/scope-review.test.ts).
 
 ## Pull requests from outside
 
