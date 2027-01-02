@@ -87,8 +87,18 @@ From here on it is not, so:
   guess. *Later* items carry a **trigger** instead of a date: a measurable
   condition that says when the item becomes worth doing. Until the trigger
   fires, it is not work.
-- **Every item stands alone.** Each has a reason, a size and a "done when".
-  Dropping one never breaks another.
+- **Every item stands alone.** Each has a reason, a size and acceptance
+  criteria. Dropping one never breaks another.
+- **Every item is a spec.** Each item is a GitHub issue labelled `spec`, in
+  three parts: *Spec* (problem, why, acceptance criteria, out of scope),
+  *Plan* (the decisions it rests on) and *Tasks*. See
+  [CONTRIBUTING.md](../CONTRIBUTING.md). This file is the index. Each item
+  gives its reason, size or trigger in a few lines, links its spec and says
+  where it stands: done, in progress, open, waiting for its trigger, or closed
+  without being built. The full criteria, decisions and tasks live in the
+  issue only (decision 4: one source of truth). A new item gets its spec
+  before it gets a line here. A *Later* item's criteria stay a draft until its
+  trigger fires.
 - **Changing your mind is cheap.** New decisions go in the decision log at the
   bottom as one line with a date. Items move between horizons by cut and
   paste. The document is never rewritten.
@@ -133,78 +143,78 @@ Goal: the site cannot be lost, and cannot fail without someone knowing.
 
 ### Now
 
-**A1. Backups that leave the building, and a restore drill** (half a day,
+**A1. Backups that leave the building, and a restore drill** — spec [#1](https://github.com/bambozya/lahga/issues/1), done. (half a day,
 after you provide a bucket). Coolify can send its nightly dump to any
-S3-compatible storage. *Done when:* last night's dump has been downloaded to
+S3-compatible storage. *Acceptance criteria, in short:* last night's dump has been downloaded to
 the Mac, restored into a scratch Postgres, and the site runs against it. A
 backup nobody has restored is a hope, not a backup. The same bucket later
 serves audio (Track E).
 
-**A2. A start-up that heals itself** (half a day). Do not remember a failed
+**A2. A start-up that heals itself** — spec [#2](https://github.com/bambozya/lahga/issues/2), done. (half a day). Do not remember a failed
 database connection; retry with a growing delay. Take a Postgres advisory lock
 around migrations, because during a deploy the old and new containers briefly
-run together. *Done when:* restarting the database container while the app is
+run together. *Acceptance criteria, in short:* restarting the database container while the app is
 up ends in a working site with no manual restart.
 
-**A3. Eyes** (half a day). Two parts:
+**A3. Eyes** — spec [#3](https://github.com/bambozya/lahga/issues/3), done. (half a day). Two parts:
 - Errors: a Nitro error hook that emails the admin through Brevo, at most once
   per distinct error per hour. No new service to run. Upgrade to a self-hosted
   GlitchTip only if the emails become noise.
 - Uptime: a check from **outside** the server, because a monitor on the same
   machine dies with it. Which service is your call (see "Needs from you").
 
-*Done when:* a deliberately thrown error reaches your inbox, and stopping the
+*Acceptance criteria, in short:* a deliberately thrown error reaches your inbox, and stopping the
 app container produces an alert within five minutes.
 
-**A4. A cache that forgets, and listens** (1 day). Ignore unknown query
+**A4. A cache that forgets, and listens** — spec [#4](https://github.com/bambozya/lahga/issues/4), done. (1 day). Ignore unknown query
 strings in the cache key, cap how long stale pages may be served, cap the
 number of entries. Purge the word's and dialect's pages after an edit, a
-hide, a revert or an import. *Done when:* an entry hidden by an admin is gone
+hide, a revert or an import. *Acceptance criteria, in short:* an entry hidden by an admin is gone
 from the public page within a minute, and ten thousand requests with random
 query strings do not grow memory.
 
-**A5. Limits that mean what they say** (half a day). Fix the sweep so each key
+**A5. Limits that mean what they say** — spec [#5](https://github.com/bambozya/lahga/issues/5), done. (half a day). Fix the sweep so each key
 keeps its own window. Add limits to search and to the share-card routes (each
 card render blocks the server while it draws). Validate query parameters:
-cap the length of `q`, clamp `limit`. *Done when:* a test proves an hourly
+cap the length of `q`, clamp `limit`. *Acceptance criteria, in short:* a test proves an hourly
 limit lasts an hour, and `?limit=-5` answers 400 instead of 500.
 
-**A6. A safety net** (1 day, then a habit). Vitest on the pure rules:
+**A6. A safety net** — spec [#6](https://github.com/bambozya/lahga/issues/6), done. (1 day, then a habit). Vitest on the pure rules:
 `normalizeArabic`, `slugify`, `isArabicOnly`, `echoesWord`, `wilson`,
 `groupByRegion`, the daily date helpers, the rate limiter, the LRU, and the
 divergence score and guess matching once B1 has pulled them out. One smoke
 test boots the app on PGlite and fetches six pages. A GitHub Action runs
-typecheck and tests on every push. *Done when:* a failing test is visible
+typecheck and tests on every push. *Acceptance criteria, in short:* a failing test is visible
 before a deploy. (Blocking the deploy itself shipped as #9, 2026-12-27.)
 
-**A7. A guess knows its day** (2 to 3 hours). The client sends the puzzle's
+**A7. A guess knows its day** — spec [#7](https://github.com/bambozya/lahga/issues/7), done. (2 to 3 hours). The client sends the puzzle's
 date with each guess; the server checks the guess against that day's word and
 refuses dates other than today and yesterday. Fixes wrong results around
 midnight UTC in both games. Reveals re-check that the entry is still visible.
 
-**A8. Housekeeping** (1 hour). Change the netcup root password if that has
+**A8. Housekeeping** — spec [#8](https://github.com/bambozya/lahga/issues/8), done. (1 hour). Change the netcup root password if that has
 not happened yet. An alert on the admin page when the curated daily queue
 drops under 14 days.
 
 ### Next
 
-- **Precomputed rankings.** Divergence scores, dialect pairs and group counts
+- **Precomputed rankings.** — spec [#10](https://github.com/bambozya/lahga/issues/10), open. Divergence scores, dialect pairs and group counts
   move into a table refreshed after imports and hourly. The sitemap is cached
   on the server.
-- **Content-Security-Policy,** report-only first, enforced when the report is
+- **Content-Security-Policy.** — spec [#11](https://github.com/bambozya/lahga/issues/11), open. Report-only first, enforced when the report is
   clean.
-- **Small debts** (pulled into *Now* in the 2026-12-29 review, #12): `tidy`
+- **Small debts** — spec [#12](https://github.com/bambozya/lahga/issues/12), done. (pulled into *Now* in the 2026-12-29 review, #12): `tidy`
   writes revisions; trigram indexes declared in `schema.ts`; timing-safe
   token comparison; a password reset ends other sessions; pagination on
   dialect pages.
 
 ### Later, with triggers
 
-- **Rate limits in Postgres, then a second instance.** Trigger: CPU above
+- **Rate limits in Postgres, then a second instance.** — spec [#13](https://github.com/bambozya/lahga/issues/13), waiting for its trigger. Trigger: CPU above
   70% for an hour on a normal day, or a deploy needs zero downtime.
-- **Meilisearch.** Trigger: search slower than 300 ms at the median, or
+- **Meilisearch.** — spec [#14](https://github.com/bambozya/lahga/issues/14), waiting for its trigger. Trigger: search slower than 300 ms at the median, or
   people ask for typo tolerance trigram cannot give.
-- **Structured logs.** Trigger: a bug that could not be traced from the error
+- **Structured logs.** — spec [#15](https://github.com/bambozya/lahga/issues/15), waiting for its trigger. Trigger: a bug that could not be traced from the error
   emails.
 
 ## Track B: cheap to change
@@ -214,41 +224,41 @@ what "flexible" means in practice.
 
 ### Now
 
-**B1. One rules file** (1 day). `shared/config/rules.ts`: game rules
+**B1. One rules file** — spec [#16](https://github.com/bambozya/lahga/issues/16), done. (1 day). `shared/config/rules.ts`: game rules
 (reveals, rounds, match thresholds, attempts), the rate-limit table, content
 thresholds (minimum forms, minimum shared words for a pair page), cache
 durations, card limits. Named constants, each with a comment saying what
-changes when it changes. Validators and handlers import from it. *Done when:*
+changes when it changes. Validators and handlers import from it. *Acceptance criteria, in short:*
 changing the daily game from six reveals to five is one line, and the tests
 still pass.
 
-**B2. One palette** (half a day). `shared/tokens.ts` holds the colours. The
+**B2. One palette** — spec [#17](https://github.com/bambozya/lahga/issues/17), done. (half a day). `shared/tokens.ts` holds the colours. The
 share cards and emails import it. `main.css` keeps its own copy, because CSS
 should stay plain CSS, and a test reads the file and fails if it disagrees.
-The favicon is corrected to the real accent. *Done when:* changing the accent
+The favicon is corrected to the real accent. *Acceptance criteria, in short:* changing the accent
 is two edits and the test tells you if you forgot one.
 
-**B3. A game kit** (2 days). One `useGameProgress(key)` composable with a
+**B3. A game kit** — spec [#18](https://github.com/bambozya/lahga/issues/18), done. (2 days). One `useGameProgress(key)` composable with a
 version number in the stored shape, a migration step, and a cap on history.
 One share component, one result component. The repeated `.head` block and
 accent panel move into `main.css`. Along the way: the archive page stops
 saying «خمّنتها» for a lost game, the streak is finally shown, and a quiz
-round survives a refresh. *Done when:* a third game would be one page and one
+round survives a refresh. *Acceptance criteria, in short:* a third game would be one page and one
 endpoint with nothing copied.
 
-**B4. Server helpers** (1 day). One `rows()` helper instead of eight copies
+**B4. Server helpers** — spec [#19](https://github.com/bambozya/lahga/issues/19), done. (1 day). One `rows()` helper instead of eight copies
 of the same guard. `cardEntries` and the group mapping extracted. Shared
 validators for route and query parameters. Constants move out of handler
 files so utilities stop importing from routes.
 
 ### Next
 
-**B5. Accessibility pass on the games and forms** (1 day). A live region that
+**B5. Accessibility pass on the games and forms** — spec [#20](https://github.com/bambozya/lahga/issues/20), done. (1 day). A live region that
 exists before the feedback does, focus moved after each guess, the six
 `href="#"` links become buttons, 44px touch targets, `ThemeSwitch` survives a
 private window, the result image's alt text states the score.
 
-**B6. Docs that match the code** (half a day). README and DATA_MODEL brought
+**B6. Docs that match the code** — spec [#21](https://github.com/bambozya/lahga/issues/21), done. (half a day). README and DATA_MODEL brought
 up to date. A short `docs/HOWTO.md` with five recipes: add a dialect, add a
 game, change a rule, add a source, ship a migration. Written for you six
 months from now.
@@ -264,7 +274,7 @@ stops new drafting waves until correcting is used.
 
 ### Now
 
-**C1. Finish what exists** (a few evenings). *Done 2027-01-02, #22 closed:*
+**C1. Finish what exists** — spec [#22](https://github.com/bambozya/lahga/issues/22), done. (a few evenings). *Done 2027-01-02, #22 closed:*
 every active word has a definition, and `check-variety` passes on the live
 export (0 of 2,306 flagged, 4 kept on purpose).
 - ~~The 20 words with no example and the 31 with no definition.~~ Restated
@@ -293,12 +303,12 @@ export (0 of 2,306 flagged, 4 kept on purpose).
   none, so nothing to mark. Proverbs come in as new content, each with its
   equivalents in other dialects, under «Proverbs as their own list» (#26).
 
-**C2. The weekly miss list** (a habit, not code). Once a week, open
+**C2. The weekly miss list** — spec [#23](https://github.com/bambozya/lahga/issues/23), in progress. (a habit, not code). Once a week, open
 `/settings/admin/search-misses`, take the words people looked for, run them
-through `check-variety`, seed the ones that pass. *Done when:* it has happened
+through `check-variety`, seed the ones that pass. *Acceptance criteria, in short:* it has happened
 four weeks in a row.
 
-**C6. Settle the spelling flags** (back in *Now* 2026-12-30, #46). 556 flags
+**C6. Settle the spelling flags** — spec [#46](https://github.com/bambozya/lahga/issues/46), in progress. (back in *Now* 2026-12-30, #46). 556 flags
 on 537 forms against the CODA\* house style. The 486 on AI drafts go to the
 model reviewer in batches. What it accepts is applied as a revision, with the
 old spelling kept under «كتابات أخرى»; the line stays a draft. The 70 on
@@ -316,7 +326,7 @@ merges where the dialect already has the new spelling, and a few forms whose
 harakat or shadda must be redone by hand. Left: that person part, on the word
 pages.
 
-*C6.1 (#70). Link an entry to another word, and fold a duplicate into it.*
+*C6.1 (spec [#70](https://github.com/bambozya/lahga/issues/70), done). Link an entry to another word, and fold a duplicate into it.*
 Shipped 2026-12-30 in 6ed0490; #70 closed. Of
 the 39 merges, 25 are two entries under the same word, 11 are the same
 dialect word under two headwords, and 3 are homographs that stay apart. The
@@ -331,17 +341,17 @@ C6's person work.
 
 ### Next
 
-**C3. Examples where people look.** Raise example coverage from 28% towards
+**C3. Examples where people look.** — spec [#24](https://github.com/bambozya/lahga/issues/24), open. Raise example coverage from 28% towards
 50%, starting with the most-viewed word pages in Umami rather than in
 alphabetical order.
 
-**C4. The next open source.** The candidates need a second and third dialect
+**C4. The next open source.** — spec [#25](https://github.com/bambozya/lahga/issues/25), open. The candidates need a second and third dialect
 to become pages. Tharwa, DiaLEX and MADAR are ruled out or unconfirmed
 (`seed/SOURCES.md`). Finding an openly licensed Egyptian, Gulf, Iraqi or
 Maghrebi lexicon is a research task with an uncertain result, which is why D3
 exists as the other way to complete them.
 
-**C5. Say what Lahga records** (an hour, #44). A paragraph on the about page:
+**C5. Say what Lahga records** — spec [#44](https://github.com/bambozya/lahga/issues/44), done. (an hour, #44). A paragraph on the about page:
 Lahga records which word a dialect uses, not exactly how it sounds; forms are
 written the way speakers write them online; pronunciation is the job of audio.
 One line of the same guidance on the add-word page. It answers the first
@@ -350,10 +360,10 @@ dialect pronunciation.
 
 ### Later, with triggers
 
-- **Proverbs as their own list.** Trigger: 50 rows marked `proverb`.
+- **Proverbs as their own list.** — spec [#26](https://github.com/bambozya/lahga/issues/26), waiting for its trigger. Trigger: 50 rows marked `proverb`.
 - **A few thousand words before a push** (REACH.md's target) stays the goal.
   It is reached through C2, C4 and Track D, not through a seeding sprint.
-- **Core words that every dialect says alike.** About 300 everyday Standard
+- **Core words that every dialect says alike.** — spec [#77](https://github.com/bambozya/lahga/issues/77), waiting for its trigger. About 300 everyday Standard
   Arabic words are ready but not on the site: شمس، كلب، باب، يكتب، أحمر, the
   numbers, most days of the week. They were retired (2026-09) or never added
   because the content rule gives a page only to a word the dialects say
@@ -372,12 +382,12 @@ Today the login wall appears before the form does (`ContributeGate.vue`).
 
 ### Now
 
-**D1. Know the numbers** (half a day). The admin page gains weekly figures:
+**D1. Know the numbers** — spec [#27](https://github.com/bambozya/lahga/issues/27), done. (half a day). The admin page gains weekly figures:
 registrations, verified accounts, contributions by people other than the
-system user, votes, flags. *Done when:* you can say how many strangers
+system user, votes, flags. *Acceptance criteria, in short:* you can say how many strangers
 contributed last week. Everything below is sized by that answer.
 
-**D5. «هل تُقال هكذا؟»: drafts, one at a time** (shipped 2026-11-15, #50).
+**D5. «هل تُقال هكذا؟»: drafts, one at a time** — spec [#50](https://github.com/bambozya/lahga/issues/50), done. (shipped 2026-11-15, #50).
 3,542 forms are language-model drafts no speaker has confirmed, and the
 line under a draft on a word page only reaches whoever happens on that page.
 `/check` hands them out one after another: pick a dialect once (remembered in
@@ -387,10 +397,10 @@ own. Answers go where the word-page line sends them. The queue leaves out what
 the visitor answered, what a member added, and what speakers turned down (net
 −2, the mirror of what confirms), which `/review` lists for staff. Drafts
 with answers come first so they get confirmed instead of spreading thin.
-Guest answer limit 60 → 240 an hour. *Done when:* a signed-out stranger on a
+Guest answer limit 60 → 240 an hour. *Acceptance criteria, in short:* a signed-out stranger on a
 phone answers twenty drafts in a row without leaving the page.
 
-**D6. «هل تُقال هكذا؟» as rounds** (shipped 2026-11-15, #51). D5 gave nothing
+**D6. «هل تُقال هكذا؟» as rounds** — spec [#51](https://github.com/bambozya/lahga/issues/51), done. (shipped 2026-11-15, #51). D5 gave nothing
 back: an endless queue and a grey count, and people left after three cards.
 Now a round is ten cards under a row of nuqtas, then a result panel with a
 daily streak (the games' kit, its own key), a line to share that carries the
@@ -408,32 +418,32 @@ four dialects with thousands, no longer shows a full bar above them.
 
 ### Next
 
-**D2. «كيف تقولها في لهجتك؟»** (closed in the 2026-12-29 review, #28: it
+**D2. «كيف تقولها في لهجتك؟»** — spec [#28](https://github.com/bambozya/lahga/issues/28), closed, not built. (closed in the 2026-12-29 review, #28: it
 continues as part of R2 in docs/REFERENCE.md, guest proposals and «نقول بدلها»). On a word page, a visitor picks
 their dialect once (remembered in the browser). If that dialect has no entry
 for the word, the page asks for it with one field. The form comes first and
 the account second: what they typed is kept through login or registration and
-submitted after. *Done when:* a signed-out stranger can go from a word page to
+submitted after. *Acceptance criteria, in short:* a signed-out stranger can go from a word page to
 a submitted entry without retyping anything.
 
-**D3. The workshop** (3 to 4 days; moved to *Later* in the 2026-12-29 review,
+**D3. The workshop** — spec [#29](https://github.com/bambozya/lahga/issues/29), waiting for its trigger. (3 to 4 days; moved to *Later* in the 2026-12-29 review,
 #29, trigger: 20 contributors. D1 showed 2 contributors ever). The Palestinian-only candidates become a queue at a `noindex` page:
 «الفلسطيني يقول كذا، فكيف تقولها أنت؟». A candidate is promoted to a real word
 automatically once it has three different forms from different groups. First,
 filter out the 3,043 candidates whose form equals the headword, which are
 unlikely to diverge. This turns the content rule from a wall into a task.
 
-**D4. Empty corners ask for help** (half a day). The dialect page already
+**D4. Empty corners ask for help** — spec [#30](https://github.com/bambozya/lahga/issues/30), open. (half a day). The dialect page already
 shows sub-dialects with nothing in them. Each gets a line: «من البصرة؟ أضف
 أول كلمة». Follows decision 6.
 
 ### Later, with triggers
 
-- **Recognition:** counts on the profile, «أول من أضاف من البصرة». Trigger: 20
+- **Recognition.** — spec [#31](https://github.com/bambozya/lahga/issues/31), waiting for its trigger. Counts on the profile, «أول من أضاف من البصرة». Trigger: 20
   contributors.
-- **Email when your entry gets votes.** Trigger: 50 contributors; needs an
+- **Email when your entry gets votes.** — spec [#32](https://github.com/bambozya/lahga/issues/32), waiting for its trigger. Trigger: 50 contributors; needs an
   unsubscribe link and a privacy page update.
-- **Reputation and trusted users** (PLAN.md 6.5). Trigger: more than 20 open
+- **Reputation and trusted users** — spec [#33](https://github.com/bambozya/lahga/issues/33), waiting for its trigger. (PLAN.md 6.5). Trigger: more than 20 open
   flags or proposals per week for a month.
 
 ## Track E: product
@@ -442,15 +452,15 @@ Nothing here is *Now*. The site has enough features for its content.
 
 ### Next
 
-- **Installable** (half a day): a web manifest and icons, so the daily game
+- **Installable** — spec [#34](https://github.com/bambozya/lahga/issues/34), open. (half a day): a web manifest and icons, so the daily game
   can sit on a home screen. No service worker yet.
-- **My dialect** (closed in the 2026-12-29 review, #35: continues as part of
+- **My dialect** — spec [#35](https://github.com/bambozya/lahga/issues/35), closed, not built. (closed in the 2026-12-29 review, #35: continues as part of
   R3 in docs/REFERENCE.md): the chosen dialect is listed first on word pages.
-- **Midnight where you are** (half a day on top of A7): the game rolls over at
+- **Midnight where you are** — spec [#36](https://github.com/bambozya/lahga/issues/36), waiting for its trigger. (half a day on top of A7): the game rolls over at
   the player's local midnight instead of 02:00 or 03:00 in Cairo and Riyadh.
   The server accepts today's date plus or minus one. Decided «not now» in
   the 2026-12-29 review: moved to *Later*, trigger: players ask (#36).
-- **One spelling per form, following CODA\*** (shipped 2026-11-15 as code; the review pass over the flagged forms is
+- **One spelling per form, following CODA\*** — spec [#46](https://github.com/bambozya/lahga/issues/46), in progress. (shipped 2026-11-15 as code; the review pass over the flagged forms is
   C6 in Track C *Now*, #46): a one-screen Arabic house-style page with the
   handful of CODA\* rules (etymological ق ث ذ ض ظ, ة kept, clitics attached,
   dialect letters only where no etymological letter exists), the main form
@@ -459,34 +469,34 @@ Nothing here is *Now*. The site has enough features for its content.
   Pointed to by Nizar Habash (CAMeL Lab) on ARABIC-L, 2026-10-30; promised
   there. The MADAR lexicon is a reference, never a source: its licence is
   non-commercial.
-- **Other spellings of one word** (shipped 2026-11-15, #43): an entry
+- **Other spellings of one word** — spec [#43](https://github.com/bambozya/lahga/issues/43), done. (shipped 2026-11-15, #43): an entry
   carries the other ways speakers spell it (Darija *had*: هذا، هدا، هاد، هاذ،
   هد، هذ) in `entry_spellings`; search and the form pages find every one of
   them, the form page redirects a variant to the main form's address, the
   entry shows «وتُكتب أيضاً», both exports carry the list. The main form is
   the canonical spelling (#46); the rest are variants under it.
-- **Pronunciation in writing** (shipped 2026-11-15, #45): a `pronunciation`
+- **Pronunciation in writing** — spec [#45](https://github.com/bambozya/lahga/issues/45), done. (shipped 2026-11-15, #45): a `pronunciation`
   field per form in CAPHI, the ASCII notation from the same paper (`d i l w a
   2 t i`), validated against the inventory at input, shown under the form on
   the word and form pages, in both exports, with the symbol table at
   /pronunciation. The cheap sibling of audio: it answers "the script cannot
   show the Moroccan schwa" before the bucket exists and stays next to the
   clip afterwards. Promised to Nizar Habash on ARABIC-L.
-- **Short vowels on forms** (shipped 2026-10-31, #47): a `form_vocalized` field
+- **Short vowels on forms** — spec [#47](https://github.com/bambozya/lahga/issues/47), done. (shipped 2026-10-31, #47): a `form_vocalized` field
   (يِغَنِّج) shown as the display form, validated to strip back to the bare
   `form`, which stays canonical and searchable. Asked for at input; the
   existing forms filled in by reviewers over time. Asked for by Nesrine
   Basheer (UBC) on ARABIC-L for learners; promised there. Three layers:
   harakat for readers, CAPHI (#45) for precision, audio (#38) for the sound.
-- **Games: a right answer is green, not red** (shipped 2026-11-15; one evening, #48): the result
+- **Games: a right answer is green, not red** — spec [#48](https://github.com/bambozya/lahga/issues/48), done. (shipped 2026-11-15; one evening, #48): the result
   cards and «من أي لهجة؟» show a right answer in the accent, and red reads as
   wrong. A second colour, `right`, used only for results in the games; wrong
   stays ink, and the emoji line follows (🟩 ⬛ ⬜).
-- **Games: nuqtas instead of squares** (shipped 2026-11-15; one evening, #49): the result row on
+- **Games: nuqtas instead of squares** — spec [#49](https://github.com/bambozya/lahga/issues/49), done. (shipped 2026-11-15; one evening, #49): the result row on
   the cards and the result panels drawn with the nuqta, filled for a used
   attempt and open for one never reached. The share text stays emoji. Check
   first that six in a row still read as a score at preview size.
-- **Audio** (PLAN.md 6.1, a few days, #38): a short clip recorded in the
+- **Audio** — spec [#38](https://github.com/bambozya/lahga/issues/38), open. (PLAN.md 6.1, a few days, #38): a short clip recorded in the
   browser for a dialect form, stored in S3-compatible storage, published at
   once and removable by flag. No trigger: pronunciation is the one thing
   Arabic script cannot carry and the first objection dialectologists raised,
@@ -494,9 +504,9 @@ Nothing here is *Now*. The site has enough features for its content.
 
 ### Later, with triggers
 
-- **A third game.** Trigger: B3 is done and the two games bring back more than
+- **A third game.** — spec [#37](https://github.com/bambozya/lahga/issues/37), waiting for its trigger. Trigger: B3 is done and the two games bring back more than
   a fifth of their players the next day.
-- **Sign in to keep a streak across devices.** Trigger: people ask.
+- **Sign in to keep a streak across devices.** — spec [#39](https://github.com/bambozya/lahga/issues/39), waiting for its trigger. Trigger: people ask.
 
 ## Distribution
 
@@ -535,26 +545,50 @@ None of these blocks A2 to A8 or Track B.
 Half an hour, with four things open: Umami, the search-miss list, the admin
 numbers from D1, and this file.
 
-1. Did any trigger under *Later* fire? Move the item to *Next*.
-2. Is *Now* empty in a track? Pull from *Next*.
-3. Did something on the list stop mattering? Delete it and say so in the log.
+1. Did any trigger under *Later* fire? Move the item to *Next*, and agree
+   its acceptance criteria in the spec.
+2. Is *Now* empty in a track? Pull from *Next*. An item pulled into *Now*
+   needs agreed criteria and no open decision before work starts.
+3. Did something on the list stop mattering? Delete it, close its spec with
+   the reason, and say so in the log.
 4. Write one line in the decision log.
 5. Every third review, once a quarter: rotate the credentials listed in
    README.md, "Rotating credentials".
 
 ## What is deliberately not planned
 
-A mobile app, a public API (the bulk files under /data are a download, not
-an API — docs/DISCOVERY.md), AI-written content, paid acquisition, a
-newsletter, Redis or any second service in front of the app, a rewrite of the
-classless CSS into a component library, component tests, and an i18n layer.
-The site is Arabic only, and inline Arabic strings are the right amount of
-machinery for that.
+A mobile app, new API endpoints (the read API is what already exists,
+documented at /api since #67; nothing new until someone asks, decision 23 in
+REFERENCE.md), AI content that passes for checked (drafts are openly
+labelled «مسودة آلية» and speakers correct them, decision 1 in REFERENCE.md;
+no new drafting waves until correcting is used, decision 11), paid
+acquisition, a newsletter, Redis or any second service in front of the app,
+a rewrite of the classless CSS into a component library, component tests,
+and an i18n layer. The site is Arabic only, and inline Arabic strings are the
+right amount of machinery for that.
 
 ## Decision log
 
 Newest first. One line each.
 
+- 2027-01-02. «What is deliberately not planned» brought up to date. A public
+  API is no longer excluded: the read API exists, documented at /api (#67),
+  and what stays excluded is new endpoints. «AI-written content» becomes AI
+  content that passes for checked: since 2026-12-26 drafts are openly
+  labelled and corrected by speakers (REFERENCE.md).
+- 2027-01-02. Lahga is spec-driven. Every item is a GitHub issue labelled
+  `spec`, with Spec, Plan and Tasks (CONTRIBUTING.md). All 72 issues were
+  rewritten that way: closed ones with a status line, and a criterion ticked
+  only where its proof was recorded. In this file each item now links its
+  spec and says where it stands, and «Done when» reads «Acceptance criteria,
+  in short». The full list is in the issue.
+- 2027-01-02. C1 (#22) is done and closed. Every active word has a
+  definition: 137 went live as revisions, the last three once their sense was
+  decided (يعلم «teaches», يصدق «believes», دوامة «whirlpool»), and رأس got
+  none because it was retired. `check-variety` passes on the live export, with
+  0 of 2,306 words flagged and 4 kept on purpose: رأس، يسلق، رقبة and فيسع
+  were retired, and فديتك بروحي was folded into «روحي فداك» (`merge-words`).
+  Examples stay with C3 (#24).
 - 2027-01-01. C1 (#22): the tidy step cleared 3 definitions and 147 meanings
   that only repeated their word, each as a revision. `check-variety` on the
   live export flags 9 words: four real splits go on a keep list with the

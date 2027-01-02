@@ -1,5 +1,9 @@
 # لهجة — Lahga
 
+[![Spec-driven](https://img.shields.io/badge/development-spec--driven-informational)](CONTRIBUTING.md)
+[![Specs](https://img.shields.io/github/issues/bambozya/lahga/spec?label=open%20specs)](https://github.com/bambozya/lahga/issues?q=is%3Aissue+is%3Aopen+label%3Aspec)
+[![CI](https://github.com/bambozya/lahga/actions/workflows/ci.yml/badge.svg)](https://github.com/bambozya/lahga/actions/workflows/ci.yml)
+
 معجم اللهجات العربية بمشاركة المستخدمين.
 
 A user-driven, concept-based dictionary of Arabic dialects. Every page is one
@@ -13,6 +17,27 @@ meaning and is not the yardstick the dialects are measured against.
 - **Database design:** [docs/DATA_MODEL.md](docs/DATA_MODEL.md)
 - **Plan:** [docs/PLAN.md](docs/PLAN.md), phase by phase
 - **What comes next:** [docs/ROADMAP.md](docs/ROADMAP.md)
+- **How it's built:** [CONTRIBUTING.md](CONTRIBUTING.md), spec first
+
+## Spec-driven development
+
+Every feature and every fix starts as a spec, and no code is written until
+the spec is agreed. A spec is a GitHub issue labelled
+[`spec`](https://github.com/bambozya/lahga/issues?q=label%3Aspec), in three
+parts:
+
+- **Spec:** the problem, why it matters, the **acceptance criteria**, and what
+  is out of scope. Each criterion names its proof: a unit test, the smoke test,
+  or a live check on lahga.fyi.
+- **Plan:** the decisions the work rests on, settled before building.
+- **Tasks:** the steps.
+
+The pull request copies the criteria and proves each one. CI typechecks,
+tests, builds and smoke-tests every push, and blocks the deploy if anything
+fails. The decisions every spec cites are numbered in
+[docs/PLAN.md](docs/PLAN.md), [docs/ROADMAP.md](docs/ROADMAP.md) and
+[docs/REFERENCE.md](docs/REFERENCE.md). The full process is in
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
 
@@ -249,4 +274,5 @@ own SIL Open Font License.
 (foundation, cheap to change, content, community, product), each with Now,
 Next and Later. Every item is also a GitHub issue, grouped by milestone.
 [docs/PLAN.md](docs/PLAN.md) and [docs/REACH.md](docs/REACH.md) are the two
-earlier plans, kept as a record of what was built and why.
+earlier plans, kept as a record of what was built and why. Each item is a spec
+(see [Spec-driven development](#spec-driven-development)).

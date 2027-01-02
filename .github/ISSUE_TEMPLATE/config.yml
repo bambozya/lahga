@@ -1,0 +1,6 @@
+# Every issue is a spec or a report (see CONTRIBUTING.md): no blank issues.
+blank_issues_enabled: false
+contact_links:
+  - name: A word or a correction for the dictionary
+    url: https://lahga.fyi/contact
+    about: Words and corrections are best added on the site itself, or sent through its contact page.
