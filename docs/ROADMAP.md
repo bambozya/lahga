@@ -205,14 +205,12 @@ deploy. *Acceptance criteria, in short:* a PR or push naming no open spec
 fails a check called `spec`, a PR naming one passes, and the exemptions are
 short and written down.
 
-**A10. Every pull request is reviewed against its spec** — spec [#80](https://github.com/bambozya/lahga/issues/80), in progress. (an evening
-or two). The `spec` check proves a PR names its spec, not that it does only
-what the spec asks. Claude reads the spec beside the diff and keeps one
-comment on the PR; the maintainer reads it and ticks «Scope review» in the
-PR template. Advisory, never a required check; PRs from forks are reviewed
-by a run by hand. *Acceptance criteria, in short:* a PR with a change outside
-its spec gets a comment flagging it, one within its spec gets a short
-«within scope», and a new push runs the review again.
+**A10. Every pull request is reviewed against its spec** — spec [#80](https://github.com/bambozya/lahga/issues/80), in progress. (minutes
+a PR). The `spec` check proves a PR names its spec, not that it does only
+what the spec asks. Before merging, the maintainer reads the diff beside the
+spec and ticks the «Scope review» checklist in the PR template. *Acceptance
+criteria, in short:* every merged PR has its «Scope review» ticked, and a
+change outside its spec is caught there.
 
 ### Next
 
@@ -600,11 +598,11 @@ right amount of machinery for that.
 
 Newest first. One line each.
 
-- 2027-01-02. A10 (#80) added to Track A *Now*: every pull request gets a
-  review against its spec, because a file-path check can't say whether a
-  change stays within what the spec asks. Claude comments and the
-  maintainer ticks «Scope review»; advisory only, since a model's verdict
-  varies from run to run; fork PRs, which get no secrets, are run by hand.
+- 2027-01-02. A10 (#80) added to Track A *Now*: every pull request is
+  reviewed against its spec, because a file-path check can't say whether a
+  change stays within what the spec asks. The maintainer does it with a
+  «Scope review» checklist in the PR template. An AI review in CI was built
+  and dropped the same day: it would cost money on every PR.
 - 2027-01-02. B7 (#79) added to Track B *Now*: a standing spec for roadmap
   and docs upkeep, so keeping the documents true stays cheap under the spec
   rule (#78). The same day, the `spec` check was made to enforce its scope.

@@ -14,7 +14,7 @@ Implements the spec in #
 
 **Departures from the spec.** What was done differently, and why. If a criterion changed, the spec issue is updated to match.
 
-**Scope review.** The maintainer ticks these after reading the spec review's comment (for a PR from a fork, after running it by hand).
+**Scope review.** The maintainer ticks these before merging, having read the diff beside the spec.
 - [ ] Every changed file is asked for by the spec, or listed under Departures.
 - [ ] Nothing falls under the spec's *Out of scope*.
 - [ ] Each criterion ticked above has the proof it names.

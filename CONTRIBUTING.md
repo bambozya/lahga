@@ -28,9 +28,9 @@ goes through the same steps, in the open, as a GitHub issue labelled
 5. **Build.** One pull request per spec, using the
    [PR template](.github/pull_request_template.md). It copies the acceptance
    criteria and gives the proof of each. If the work departs from the spec,
-   the spec is updated first, so the issue always says what was built. Each
-   pull request gets a **spec review** (see below), and the maintainer ticks
-   the template's «Scope review» after reading it.
+   the spec is updated first, so the issue always says what was built.
+   Before merging, the maintainer does the **spec review** (see below) and
+   ticks the template's «Scope review».
 6. **Verify.** CI runs typecheck, the unit tests, the build and the smoke test
    on every push, and the `spec` check on every pull request (see below). A
    deploy goes out only when they pass. The live checks are done on lahga.fyi
@@ -77,32 +77,18 @@ its tests in [tests/unit/spec-check.test.ts](tests/unit/spec-check.test.ts).
 ### The spec review
 
 The `spec` check proves a pull request names its spec. It can't tell whether
-the change does only what the spec asks. The spec review reads that
-([#80](https://github.com/bambozya/lahga/issues/80)):
+the change does only what the spec asks, so a person reads that
+([#80](https://github.com/bambozya/lahga/issues/80)). Before merging, the
+maintainer reads the diff beside the spec (its *Spec*, *Plan* and *Tasks*)
+and ticks the «Scope review» checklist in the PR description:
 
-- **On every pull request,** and again on each new push or description edit,
-  Claude reads the spec the PR names (*Spec*, *Plan* and *Tasks*), the
-  description and the diff. It keeps one comment on the PR, listing:
-  - changes the spec doesn't ask for;
-  - acceptance criteria the diff doesn't meet, or meets without the proof
-    the criterion names;
-  - anything under the spec's *Out of scope*;
-  - departures from the spec that the description doesn't list.
+- every changed file is asked for by the spec, or listed under *Departures*;
+- nothing falls under the spec's *Out of scope*;
+- each criterion ticked in the description has the proof it names.
 
-  A PR that stays within its spec gets a one-line «within scope».
-- **It is advisory.** It is never a required check, and it never blocks a
-  merge: a model's verdict can vary from run to run. The maintainer reads the
-  comment and ticks «Scope review» in the PR description before merging.
-- **It reviews scope, not code.** Style, naming and bugs are a different
-  review.
-- **Pull requests from forks get no secrets,** so the review skips them. The
-  maintainer runs it by hand: *Actions → Spec review → Run workflow*, with
-  the PR number. It reads the pull request as text only and never runs its
-  code.
-
-The review is in [scripts/spec-review.ts](scripts/spec-review.ts), its rules
-and prompt in [scripts/lib/spec-review.ts](scripts/lib/spec-review.ts), with
-tests in [tests/unit/spec-review.test.ts](tests/unit/spec-review.test.ts).
+If a box can't be ticked, the PR changes, or the spec is updated first. The
+review is about scope, not code: style, naming and bugs are a different
+review.
 
 ## Pull requests from outside
 
